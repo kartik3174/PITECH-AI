@@ -38852,12 +38852,16 @@ async function requireAuth(req, res, next) {
 
 // server/documentParser.ts
 import mammoth from "mammoth";
-import { PDFParse } from "pdf-parse";
 var MAX_EXTRACTED_CHARS = 55e3;
 async function parseDocumentBuffer(buffer, fileType) {
   let rawText = "";
   let pageCount;
   if (fileType === "pdf") {
+    if (typeof globalThis.DOMMatrix === "undefined") {
+      globalThis.DOMMatrix = class DOMMatrix {
+      };
+    }
+    const { PDFParse } = await import("pdf-parse");
     const parser = new PDFParse({ data: new Uint8Array(buffer) });
     try {
       const result = await parser.getText();

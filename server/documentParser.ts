@@ -1,5 +1,4 @@
 import mammoth from 'mammoth';
-import { PDFParse } from 'pdf-parse';
 import type { VerifiedFileType } from './validation.ts';
 
 export const MAX_EXTRACTED_CHARS = 55000;
@@ -19,6 +18,10 @@ export async function parseDocumentBuffer(
   let pageCount: number | undefined;
 
   if (fileType === 'pdf') {
+    if (typeof (globalThis as Record<string, unknown>).DOMMatrix === 'undefined') {
+      (globalThis as Record<string, unknown>).DOMMatrix = class DOMMatrix {};
+    }
+    const { PDFParse } = await import('pdf-parse');
     const parser = new PDFParse({ data: new Uint8Array(buffer) });
     try {
       const result = await parser.getText();
