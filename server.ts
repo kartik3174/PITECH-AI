@@ -4,7 +4,6 @@ import multer from 'multer';
 import path from 'node:path';
 import fs from 'node:fs';
 import crypto from 'node:crypto';
-import { createServer as createViteServer } from 'vite';
 import { requireAuth } from './server/auth.ts';
 import { parseDocumentBuffer } from './server/documentParser.ts';
 import {
@@ -398,6 +397,7 @@ async function startServer() {
   const app = createApp();
 
   if (!isProduction) {
+    const { createServer: createViteServer } = await import('vite');
     const vite = await createViteServer({
       server: { middlewareMode: true },
       appType: 'spa',
