@@ -38795,7 +38795,29 @@ var getAuth = import_auth.default.getAuth;
 // server/auth.ts
 var import_node_fs2 = __toESM(require("node:fs"), 1);
 var import_node_path2 = __toESM(require("node:path"), 1);
+
+// firebase-applet-config.json
+var firebase_applet_config_default = {
+  projectId: "reliable-root-dgtt6",
+  appId: "1:731785799481:web:d50ac0a4751e2a54b0aae8",
+  apiKey: "AIzaSyBpiTs8YKdE26M7krYBwi-EK7UE_bHLb0k",
+  authDomain: "reliable-root-dgtt6.firebaseapp.com",
+  firestoreDatabaseId: "ai-studio-ee91bf7a-992d-4556-b9cf-faba45b7ec58",
+  storageBucket: "reliable-root-dgtt6.firebasestorage.app",
+  messagingSenderId: "731785799481",
+  measurementId: "",
+  oAuthClientId: "731785799481-0bvusk0t2iaeqn0rq1pu0tq0j8qm9s8k.apps.googleusercontent.com",
+  recaptchaSiteKey: ""
+};
+
+// server/auth.ts
 function loadProjectId() {
+  if (process.env.FIREBASE_PROJECT_ID) {
+    return process.env.FIREBASE_PROJECT_ID;
+  }
+  if (firebase_applet_config_default?.projectId && firebase_applet_config_default.projectId !== "remixed-project-id") {
+    return firebase_applet_config_default.projectId;
+  }
   try {
     const configPath = import_node_path2.default.resolve(process.cwd(), "firebase-applet-config.json");
     if (!import_node_fs2.default.existsSync(configPath)) return null;

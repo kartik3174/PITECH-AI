@@ -19,7 +19,15 @@ declare global {
   }
 }
 
+import firebaseConfig from '../firebase-applet-config.json' with { type: 'json' };
+
 function loadProjectId(): string | null {
+  if (process.env.FIREBASE_PROJECT_ID) {
+    return process.env.FIREBASE_PROJECT_ID;
+  }
+  if (firebaseConfig?.projectId && firebaseConfig.projectId !== 'remixed-project-id') {
+    return firebaseConfig.projectId;
+  }
   try {
     const configPath = path.resolve(process.cwd(), 'firebase-applet-config.json');
     if (!fs.existsSync(configPath)) return null;
