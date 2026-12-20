@@ -4,12 +4,6 @@ var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
 var __getOwnPropNames = Object.getOwnPropertyNames;
 var __getProtoOf = Object.getPrototypeOf;
 var __hasOwnProp = Object.prototype.hasOwnProperty;
-var __require = /* @__PURE__ */ ((x2) => typeof require !== "undefined" ? require : typeof Proxy !== "undefined" ? new Proxy(x2, {
-  get: (a, b) => (typeof require !== "undefined" ? require : a)[b]
-}) : x2)(function(x2) {
-  if (typeof require !== "undefined") return require.apply(this, arguments);
-  throw Error('Dynamic require of "' + x2 + '" is not supported');
-});
 var __esm = (fn, res, err) => function __init() {
   if (err) throw err[0];
   try {
@@ -18,7 +12,7 @@ var __esm = (fn, res, err) => function __init() {
     throw err = [e2], e2;
   }
 };
-var __commonJS = (cb, mod3) => function __require2() {
+var __commonJS = (cb, mod3) => function __require() {
   try {
     return mod3 || (0, cb[__getOwnPropNames(cb)[0]])((mod3 = { exports: {} }).exports, mod3), mod3.exports;
   } catch (e2) {
@@ -49,7 +43,7 @@ var __toCommonJS = (mod3) => __copyProps(__defProp({}, "__esModule", { value: tr
 
 // node_modules/extend/index.js
 var require_extend = __commonJS({
-  "node_modules/extend/index.js"(exports, module) {
+  "node_modules/extend/index.js"(exports2, module2) {
     "use strict";
     var hasOwn = Object.prototype.hasOwnProperty;
     var toStr = Object.prototype.toString;
@@ -97,7 +91,7 @@ var require_extend = __commonJS({
       }
       return obj[name];
     };
-    module.exports = function extend() {
+    module2.exports = function extend() {
       var options, name, src, copy, copyIsArray, clone2;
       var target = arguments[0];
       var i2 = 1;
@@ -140,8 +134,8 @@ var require_extend = __commonJS({
 
 // node_modules/firebase-admin/node_modules/gaxios/package.json
 var require_package = __commonJS({
-  "node_modules/firebase-admin/node_modules/gaxios/package.json"(exports, module) {
-    module.exports = {
+  "node_modules/firebase-admin/node_modules/gaxios/package.json"(exports2, module2) {
+    module2.exports = {
       name: "gaxios",
       version: "8.4.0",
       description: "A simple common HTTP client specifically for Google APIs and services.",
@@ -258,27 +252,27 @@ var require_package = __commonJS({
 
 // node_modules/firebase-admin/node_modules/gaxios/build/cjs/src/util.cjs
 var require_util = __commonJS({
-  "node_modules/firebase-admin/node_modules/gaxios/build/cjs/src/util.cjs"(exports, module) {
+  "node_modules/firebase-admin/node_modules/gaxios/build/cjs/src/util.cjs"(exports2, module2) {
     "use strict";
     var pkg = require_package();
-    module.exports = { pkg };
+    module2.exports = { pkg };
   }
 });
 
 // node_modules/firebase-admin/node_modules/gaxios/build/cjs/src/common.js
 var require_common = __commonJS({
-  "node_modules/firebase-admin/node_modules/gaxios/build/cjs/src/common.js"(exports) {
+  "node_modules/firebase-admin/node_modules/gaxios/build/cjs/src/common.js"(exports2) {
     "use strict";
-    var __importDefault = exports && exports.__importDefault || function(mod3) {
+    var __importDefault = exports2 && exports2.__importDefault || function(mod3) {
       return mod3 && mod3.__esModule ? mod3 : { "default": mod3 };
     };
-    Object.defineProperty(exports, "__esModule", { value: true });
-    exports.GaxiosError = exports.GAXIOS_ERROR_SYMBOL = void 0;
-    exports.defaultErrorRedactor = defaultErrorRedactor;
+    Object.defineProperty(exports2, "__esModule", { value: true });
+    exports2.GaxiosError = exports2.GAXIOS_ERROR_SYMBOL = void 0;
+    exports2.defaultErrorRedactor = defaultErrorRedactor;
     var extend_1 = __importDefault(require_extend());
     var util_cjs_1 = __importDefault(require_util());
     var pkg = util_cjs_1.default.pkg;
-    exports.GAXIOS_ERROR_SYMBOL = /* @__PURE__ */ Symbol.for(`${pkg.name}-gaxios-error`);
+    exports2.GAXIOS_ERROR_SYMBOL = /* @__PURE__ */ Symbol.for(`${pkg.name}-gaxios-error`);
     var GaxiosError = class _GaxiosError extends Error {
       config;
       response;
@@ -332,7 +326,7 @@ var require_common = __commonJS({
        * @see {@link https://stackoverflow.com/questions/46618852/require-and-instanceof}
        * @see {@link https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Function/@@hasInstance#reverting_to_default_instanceof_behavior}
        */
-      [exports.GAXIOS_ERROR_SYMBOL] = pkg.version;
+      [exports2.GAXIOS_ERROR_SYMBOL] = pkg.version;
       /**
        * Support `instanceof` operator for `GaxiosError` across builds/duplicated files.
        *
@@ -340,7 +334,7 @@ var require_common = __commonJS({
        * @see {@link GaxiosError[GAXIOS_ERROR_SYMBOL]}
        */
       static [Symbol.hasInstance](instance) {
-        if (instance && typeof instance === "object" && exports.GAXIOS_ERROR_SYMBOL in instance && instance[exports.GAXIOS_ERROR_SYMBOL] === pkg.version) {
+        if (instance && typeof instance === "object" && exports2.GAXIOS_ERROR_SYMBOL in instance && instance[exports2.GAXIOS_ERROR_SYMBOL] === pkg.version) {
           return true;
         }
         return Function.prototype[Symbol.hasInstance].call(_GaxiosError, instance);
@@ -426,7 +420,7 @@ var require_common = __commonJS({
         };
       }
     };
-    exports.GaxiosError = GaxiosError;
+    exports2.GaxiosError = GaxiosError;
     function translateData(responseType, data) {
       switch (responseType) {
         case "stream":
@@ -509,10 +503,10 @@ var require_common = __commonJS({
 
 // node_modules/firebase-admin/node_modules/gaxios/build/cjs/src/retry.js
 var require_retry = __commonJS({
-  "node_modules/firebase-admin/node_modules/gaxios/build/cjs/src/retry.js"(exports) {
+  "node_modules/firebase-admin/node_modules/gaxios/build/cjs/src/retry.js"(exports2) {
     "use strict";
-    Object.defineProperty(exports, "__esModule", { value: true });
-    exports.getRetryConfig = getRetryConfig;
+    Object.defineProperty(exports2, "__esModule", { value: true });
+    exports2.getRetryConfig = getRetryConfig;
     async function getRetryConfig(err) {
       let config = getConfig(err);
       if (!err || !err.config || !config && !err.config.retry) {
@@ -615,26 +609,26 @@ var require_retry = __commonJS({
 
 // node_modules/firebase-admin/node_modules/gaxios/build/cjs/src/interceptor.js
 var require_interceptor = __commonJS({
-  "node_modules/firebase-admin/node_modules/gaxios/build/cjs/src/interceptor.js"(exports) {
+  "node_modules/firebase-admin/node_modules/gaxios/build/cjs/src/interceptor.js"(exports2) {
     "use strict";
-    Object.defineProperty(exports, "__esModule", { value: true });
-    exports.GaxiosInterceptorManager = void 0;
+    Object.defineProperty(exports2, "__esModule", { value: true });
+    exports2.GaxiosInterceptorManager = void 0;
     var GaxiosInterceptorManager = class extends Set {
     };
-    exports.GaxiosInterceptorManager = GaxiosInterceptorManager;
+    exports2.GaxiosInterceptorManager = GaxiosInterceptorManager;
   }
 });
 
 // node_modules/ms/index.js
 var require_ms = __commonJS({
-  "node_modules/ms/index.js"(exports, module) {
+  "node_modules/ms/index.js"(exports2, module2) {
     var s2 = 1e3;
     var m2 = s2 * 60;
     var h2 = m2 * 60;
     var d = h2 * 24;
     var w = d * 7;
     var y = d * 365.25;
-    module.exports = function(val, options) {
+    module2.exports = function(val, options) {
       options = options || {};
       var type = typeof val;
       if (type === "string" && val.length > 0) {
@@ -743,7 +737,7 @@ var require_ms = __commonJS({
 
 // node_modules/debug/src/common.js
 var require_common2 = __commonJS({
-  "node_modules/debug/src/common.js"(exports, module) {
+  "node_modules/debug/src/common.js"(exports2, module2) {
     function setup(env) {
       createDebug.debug = createDebug;
       createDebug.default = createDebug;
@@ -914,19 +908,19 @@ var require_common2 = __commonJS({
       createDebug.enable(createDebug.load());
       return createDebug;
     }
-    module.exports = setup;
+    module2.exports = setup;
   }
 });
 
 // node_modules/debug/src/browser.js
 var require_browser = __commonJS({
-  "node_modules/debug/src/browser.js"(exports, module) {
-    exports.formatArgs = formatArgs;
-    exports.save = save;
-    exports.load = load;
-    exports.useColors = useColors;
-    exports.storage = localstorage();
-    exports.destroy = /* @__PURE__ */ (() => {
+  "node_modules/debug/src/browser.js"(exports2, module2) {
+    exports2.formatArgs = formatArgs;
+    exports2.save = save;
+    exports2.load = load;
+    exports2.useColors = useColors;
+    exports2.storage = localstorage();
+    exports2.destroy = /* @__PURE__ */ (() => {
       let warned = false;
       return () => {
         if (!warned) {
@@ -935,7 +929,7 @@ var require_browser = __commonJS({
         }
       };
     })();
-    exports.colors = [
+    exports2.colors = [
       "#0000CC",
       "#0000FF",
       "#0033CC",
@@ -1028,7 +1022,7 @@ var require_browser = __commonJS({
       typeof navigator !== "undefined" && navigator.userAgent && navigator.userAgent.toLowerCase().match(/applewebkit\/(\d+)/);
     }
     function formatArgs(args) {
-      args[0] = (this.useColors ? "%c" : "") + this.namespace + (this.useColors ? " %c" : " ") + args[0] + (this.useColors ? "%c " : " ") + "+" + module.exports.humanize(this.diff);
+      args[0] = (this.useColors ? "%c" : "") + this.namespace + (this.useColors ? " %c" : " ") + args[0] + (this.useColors ? "%c " : " ") + "+" + module2.exports.humanize(this.diff);
       if (!this.useColors) {
         return;
       }
@@ -1047,14 +1041,14 @@ var require_browser = __commonJS({
       });
       args.splice(lastC, 0, c);
     }
-    exports.log = console.debug || console.log || (() => {
+    exports2.log = console.debug || console.log || (() => {
     });
     function save(namespaces) {
       try {
         if (namespaces) {
-          exports.storage.setItem("debug", namespaces);
+          exports2.storage.setItem("debug", namespaces);
         } else {
-          exports.storage.removeItem("debug");
+          exports2.storage.removeItem("debug");
         }
       } catch (error) {
       }
@@ -1062,7 +1056,7 @@ var require_browser = __commonJS({
     function load() {
       let r2;
       try {
-        r2 = exports.storage.getItem("debug") || exports.storage.getItem("DEBUG");
+        r2 = exports2.storage.getItem("debug") || exports2.storage.getItem("DEBUG");
       } catch (error) {
       }
       if (!r2 && typeof process !== "undefined" && "env" in process) {
@@ -1076,8 +1070,8 @@ var require_browser = __commonJS({
       } catch (error) {
       }
     }
-    module.exports = require_common2()(exports);
-    var { formatters } = module.exports;
+    module2.exports = require_common2()(exports2);
+    var { formatters } = module2.exports;
     formatters.j = function(v) {
       try {
         return JSON.stringify(v);
@@ -1090,25 +1084,25 @@ var require_browser = __commonJS({
 
 // node_modules/debug/src/node.js
 var require_node = __commonJS({
-  "node_modules/debug/src/node.js"(exports, module) {
-    var tty = __require("tty");
-    var util = __require("util");
-    exports.init = init;
-    exports.log = log;
-    exports.formatArgs = formatArgs;
-    exports.save = save;
-    exports.load = load;
-    exports.useColors = useColors;
-    exports.destroy = util.deprecate(
+  "node_modules/debug/src/node.js"(exports2, module2) {
+    var tty = require("tty");
+    var util = require("util");
+    exports2.init = init;
+    exports2.log = log;
+    exports2.formatArgs = formatArgs;
+    exports2.save = save;
+    exports2.load = load;
+    exports2.useColors = useColors;
+    exports2.destroy = util.deprecate(
       () => {
       },
       "Instance method `debug.destroy()` is deprecated and no longer does anything. It will be removed in the next major version of `debug`."
     );
-    exports.colors = [6, 2, 3, 4, 5, 1];
+    exports2.colors = [6, 2, 3, 4, 5, 1];
     try {
-      const supportsColor = __require("supports-color");
+      const supportsColor = require("supports-color");
       if (supportsColor && (supportsColor.stderr || supportsColor).level >= 2) {
-        exports.colors = [
+        exports2.colors = [
           20,
           21,
           26,
@@ -1189,7 +1183,7 @@ var require_node = __commonJS({
       }
     } catch (error) {
     }
-    exports.inspectOpts = Object.keys(process.env).filter((key) => {
+    exports2.inspectOpts = Object.keys(process.env).filter((key) => {
       return /^debug_/i.test(key);
     }).reduce((obj, key) => {
       const prop = key.substring(6).toLowerCase().replace(/_([a-z])/g, (_, k) => {
@@ -1209,7 +1203,7 @@ var require_node = __commonJS({
       return obj;
     }, {});
     function useColors() {
-      return "colors" in exports.inspectOpts ? Boolean(exports.inspectOpts.colors) : tty.isatty(process.stderr.fd);
+      return "colors" in exports2.inspectOpts ? Boolean(exports2.inspectOpts.colors) : tty.isatty(process.stderr.fd);
     }
     function formatArgs(args) {
       const { namespace: name, useColors: useColors2 } = this;
@@ -1218,19 +1212,19 @@ var require_node = __commonJS({
         const colorCode = "\x1B[3" + (c < 8 ? c : "8;5;" + c);
         const prefix = `  ${colorCode};1m${name} \x1B[0m`;
         args[0] = prefix + args[0].split("\n").join("\n" + prefix);
-        args.push(colorCode + "m+" + module.exports.humanize(this.diff) + "\x1B[0m");
+        args.push(colorCode + "m+" + module2.exports.humanize(this.diff) + "\x1B[0m");
       } else {
         args[0] = getDate() + name + " " + args[0];
       }
     }
     function getDate() {
-      if (exports.inspectOpts.hideDate) {
+      if (exports2.inspectOpts.hideDate) {
         return "";
       }
       return (/* @__PURE__ */ new Date()).toISOString() + " ";
     }
     function log(...args) {
-      return process.stderr.write(util.formatWithOptions(exports.inspectOpts, ...args) + "\n");
+      return process.stderr.write(util.formatWithOptions(exports2.inspectOpts, ...args) + "\n");
     }
     function save(namespaces) {
       if (namespaces) {
@@ -1244,13 +1238,13 @@ var require_node = __commonJS({
     }
     function init(debug) {
       debug.inspectOpts = {};
-      const keys = Object.keys(exports.inspectOpts);
+      const keys = Object.keys(exports2.inspectOpts);
       for (let i2 = 0; i2 < keys.length; i2++) {
-        debug.inspectOpts[keys[i2]] = exports.inspectOpts[keys[i2]];
+        debug.inspectOpts[keys[i2]] = exports2.inspectOpts[keys[i2]];
       }
     }
-    module.exports = require_common2()(exports);
-    var { formatters } = module.exports;
+    module2.exports = require_common2()(exports2);
+    var { formatters } = module2.exports;
     formatters.o = function(v) {
       this.inspectOpts.colors = this.useColors;
       return util.inspect(v, this.inspectOpts).split("\n").map((str) => str.trim()).join(" ");
@@ -1264,20 +1258,20 @@ var require_node = __commonJS({
 
 // node_modules/debug/src/index.js
 var require_src = __commonJS({
-  "node_modules/debug/src/index.js"(exports, module) {
+  "node_modules/debug/src/index.js"(exports2, module2) {
     if (typeof process === "undefined" || process.type === "renderer" || process.browser === true || process.__nwjs) {
-      module.exports = require_browser();
+      module2.exports = require_browser();
     } else {
-      module.exports = require_node();
+      module2.exports = require_node();
     }
   }
 });
 
 // node_modules/agent-base/dist/helpers.js
 var require_helpers = __commonJS({
-  "node_modules/agent-base/dist/helpers.js"(exports) {
+  "node_modules/agent-base/dist/helpers.js"(exports2) {
     "use strict";
-    var __createBinding = exports && exports.__createBinding || (Object.create ? (function(o, m2, k, k2) {
+    var __createBinding = exports2 && exports2.__createBinding || (Object.create ? (function(o, m2, k, k2) {
       if (k2 === void 0) k2 = k;
       var desc = Object.getOwnPropertyDescriptor(m2, k);
       if (!desc || ("get" in desc ? !m2.__esModule : desc.writable || desc.configurable)) {
@@ -1290,12 +1284,12 @@ var require_helpers = __commonJS({
       if (k2 === void 0) k2 = k;
       o[k2] = m2[k];
     }));
-    var __setModuleDefault = exports && exports.__setModuleDefault || (Object.create ? (function(o, v) {
+    var __setModuleDefault = exports2 && exports2.__setModuleDefault || (Object.create ? (function(o, v) {
       Object.defineProperty(o, "default", { enumerable: true, value: v });
     }) : function(o, v) {
       o["default"] = v;
     });
-    var __importStar = exports && exports.__importStar || function(mod3) {
+    var __importStar = exports2 && exports2.__importStar || function(mod3) {
       if (mod3 && mod3.__esModule) return mod3;
       var result = {};
       if (mod3 != null) {
@@ -1304,10 +1298,10 @@ var require_helpers = __commonJS({
       __setModuleDefault(result, mod3);
       return result;
     };
-    Object.defineProperty(exports, "__esModule", { value: true });
-    exports.req = exports.json = exports.toBuffer = void 0;
-    var http3 = __importStar(__require("http"));
-    var https2 = __importStar(__require("https"));
+    Object.defineProperty(exports2, "__esModule", { value: true });
+    exports2.req = exports2.json = exports2.toBuffer = void 0;
+    var http3 = __importStar(require("http"));
+    var https2 = __importStar(require("https"));
     async function toBuffer(stream) {
       let length = 0;
       const chunks = [];
@@ -1317,7 +1311,7 @@ var require_helpers = __commonJS({
       }
       return Buffer.concat(chunks, length);
     }
-    exports.toBuffer = toBuffer;
+    exports2.toBuffer = toBuffer;
     async function json(stream) {
       const buf = await toBuffer(stream);
       const str = buf.toString("utf8");
@@ -1329,7 +1323,7 @@ var require_helpers = __commonJS({
         throw err;
       }
     }
-    exports.json = json;
+    exports2.json = json;
     function req(url, opts = {}) {
       const href = typeof url === "string" ? url : url.href;
       const req2 = (href.startsWith("https:") ? https2 : http3).request(url, opts);
@@ -1339,15 +1333,15 @@ var require_helpers = __commonJS({
       req2.then = promise.then.bind(promise);
       return req2;
     }
-    exports.req = req;
+    exports2.req = req;
   }
 });
 
 // node_modules/agent-base/dist/index.js
 var require_dist = __commonJS({
-  "node_modules/agent-base/dist/index.js"(exports) {
+  "node_modules/agent-base/dist/index.js"(exports2) {
     "use strict";
-    var __createBinding = exports && exports.__createBinding || (Object.create ? (function(o, m2, k, k2) {
+    var __createBinding = exports2 && exports2.__createBinding || (Object.create ? (function(o, m2, k, k2) {
       if (k2 === void 0) k2 = k;
       var desc = Object.getOwnPropertyDescriptor(m2, k);
       if (!desc || ("get" in desc ? !m2.__esModule : desc.writable || desc.configurable)) {
@@ -1360,12 +1354,12 @@ var require_dist = __commonJS({
       if (k2 === void 0) k2 = k;
       o[k2] = m2[k];
     }));
-    var __setModuleDefault = exports && exports.__setModuleDefault || (Object.create ? (function(o, v) {
+    var __setModuleDefault = exports2 && exports2.__setModuleDefault || (Object.create ? (function(o, v) {
       Object.defineProperty(o, "default", { enumerable: true, value: v });
     }) : function(o, v) {
       o["default"] = v;
     });
-    var __importStar = exports && exports.__importStar || function(mod3) {
+    var __importStar = exports2 && exports2.__importStar || function(mod3) {
       if (mod3 && mod3.__esModule) return mod3;
       var result = {};
       if (mod3 != null) {
@@ -1374,15 +1368,15 @@ var require_dist = __commonJS({
       __setModuleDefault(result, mod3);
       return result;
     };
-    var __exportStar = exports && exports.__exportStar || function(m2, exports2) {
-      for (var p in m2) if (p !== "default" && !Object.prototype.hasOwnProperty.call(exports2, p)) __createBinding(exports2, m2, p);
+    var __exportStar = exports2 && exports2.__exportStar || function(m2, exports3) {
+      for (var p in m2) if (p !== "default" && !Object.prototype.hasOwnProperty.call(exports3, p)) __createBinding(exports3, m2, p);
     };
-    Object.defineProperty(exports, "__esModule", { value: true });
-    exports.Agent = void 0;
-    var net = __importStar(__require("net"));
-    var http3 = __importStar(__require("http"));
-    var https_1 = __require("https");
-    __exportStar(require_helpers(), exports);
+    Object.defineProperty(exports2, "__esModule", { value: true });
+    exports2.Agent = void 0;
+    var net = __importStar(require("net"));
+    var http3 = __importStar(require("http"));
+    var https_1 = require("https");
+    __exportStar(require_helpers(), exports2);
     var INTERNAL = /* @__PURE__ */ Symbol("AgentBaseInternalState");
     var Agent = class extends http3.Agent {
       constructor(opts) {
@@ -1495,19 +1489,19 @@ var require_dist = __commonJS({
         }
       }
     };
-    exports.Agent = Agent;
+    exports2.Agent = Agent;
   }
 });
 
 // node_modules/https-proxy-agent/dist/parse-proxy-response.js
 var require_parse_proxy_response = __commonJS({
-  "node_modules/https-proxy-agent/dist/parse-proxy-response.js"(exports) {
+  "node_modules/https-proxy-agent/dist/parse-proxy-response.js"(exports2) {
     "use strict";
-    var __importDefault = exports && exports.__importDefault || function(mod3) {
+    var __importDefault = exports2 && exports2.__importDefault || function(mod3) {
       return mod3 && mod3.__esModule ? mod3 : { "default": mod3 };
     };
-    Object.defineProperty(exports, "__esModule", { value: true });
-    exports.parseProxyResponse = void 0;
+    Object.defineProperty(exports2, "__esModule", { value: true });
+    exports2.parseProxyResponse = void 0;
     var debug_1 = __importDefault(require_src());
     var debug = (0, debug_1.default)("https-proxy-agent:parse-proxy-response");
     function parseProxyResponse(socket) {
@@ -1591,15 +1585,15 @@ var require_parse_proxy_response = __commonJS({
         read();
       });
     }
-    exports.parseProxyResponse = parseProxyResponse;
+    exports2.parseProxyResponse = parseProxyResponse;
   }
 });
 
 // node_modules/https-proxy-agent/dist/index.js
 var require_dist2 = __commonJS({
-  "node_modules/https-proxy-agent/dist/index.js"(exports) {
+  "node_modules/https-proxy-agent/dist/index.js"(exports2) {
     "use strict";
-    var __createBinding = exports && exports.__createBinding || (Object.create ? (function(o, m2, k, k2) {
+    var __createBinding = exports2 && exports2.__createBinding || (Object.create ? (function(o, m2, k, k2) {
       if (k2 === void 0) k2 = k;
       var desc = Object.getOwnPropertyDescriptor(m2, k);
       if (!desc || ("get" in desc ? !m2.__esModule : desc.writable || desc.configurable)) {
@@ -1612,12 +1606,12 @@ var require_dist2 = __commonJS({
       if (k2 === void 0) k2 = k;
       o[k2] = m2[k];
     }));
-    var __setModuleDefault = exports && exports.__setModuleDefault || (Object.create ? (function(o, v) {
+    var __setModuleDefault = exports2 && exports2.__setModuleDefault || (Object.create ? (function(o, v) {
       Object.defineProperty(o, "default", { enumerable: true, value: v });
     }) : function(o, v) {
       o["default"] = v;
     });
-    var __importStar = exports && exports.__importStar || function(mod3) {
+    var __importStar = exports2 && exports2.__importStar || function(mod3) {
       if (mod3 && mod3.__esModule) return mod3;
       var result = {};
       if (mod3 != null) {
@@ -1626,17 +1620,17 @@ var require_dist2 = __commonJS({
       __setModuleDefault(result, mod3);
       return result;
     };
-    var __importDefault = exports && exports.__importDefault || function(mod3) {
+    var __importDefault = exports2 && exports2.__importDefault || function(mod3) {
       return mod3 && mod3.__esModule ? mod3 : { "default": mod3 };
     };
-    Object.defineProperty(exports, "__esModule", { value: true });
-    exports.HttpsProxyAgent = void 0;
-    var net = __importStar(__require("net"));
-    var tls = __importStar(__require("tls"));
-    var assert_1 = __importDefault(__require("assert"));
+    Object.defineProperty(exports2, "__esModule", { value: true });
+    exports2.HttpsProxyAgent = void 0;
+    var net = __importStar(require("net"));
+    var tls = __importStar(require("tls"));
+    var assert_1 = __importDefault(require("assert"));
     var debug_1 = __importDefault(require_src());
     var agent_base_1 = require_dist();
-    var url_1 = __require("url");
+    var url_1 = require("url");
     var parse_proxy_response_1 = require_parse_proxy_response();
     var debug = (0, debug_1.default)("https-proxy-agent");
     var setServernameFromNonIpHost = (options) => {
@@ -1728,7 +1722,7 @@ var require_dist2 = __commonJS({
       }
     };
     HttpsProxyAgent.protocols = ["http", "https"];
-    exports.HttpsProxyAgent = HttpsProxyAgent;
+    exports2.HttpsProxyAgent = HttpsProxyAgent;
     function resume(socket) {
       socket.resume();
     }
@@ -1791,10 +1785,10 @@ var init_dist = __esm({
 
 // node_modules/web-streams-polyfill/dist/ponyfill.es2018.js
 var require_ponyfill_es2018 = __commonJS({
-  "node_modules/web-streams-polyfill/dist/ponyfill.es2018.js"(exports, module) {
+  "node_modules/web-streams-polyfill/dist/ponyfill.es2018.js"(exports2, module2) {
     (function(global2, factory) {
-      typeof exports === "object" && typeof module !== "undefined" ? factory(exports) : typeof define === "function" && define.amd ? define(["exports"], factory) : (global2 = typeof globalThis !== "undefined" ? globalThis : global2 || self, factory(global2.WebStreamsPolyfill = {}));
-    })(exports, (function(exports2) {
+      typeof exports2 === "object" && typeof module2 !== "undefined" ? factory(exports2) : typeof define === "function" && define.amd ? define(["exports"], factory) : (global2 = typeof globalThis !== "undefined" ? globalThis : global2 || self, factory(global2.WebStreamsPolyfill = {}));
+    })(exports2, (function(exports3) {
       "use strict";
       function noop2() {
         return void 0;
@@ -6047,19 +6041,19 @@ var require_ponyfill_es2018 = __commonJS({
       function streamBrandCheckException(name) {
         return new TypeError(`TransformStream.prototype.${name} can only be used on a TransformStream`);
       }
-      exports2.ByteLengthQueuingStrategy = ByteLengthQueuingStrategy;
-      exports2.CountQueuingStrategy = CountQueuingStrategy;
-      exports2.ReadableByteStreamController = ReadableByteStreamController;
-      exports2.ReadableStream = ReadableStream2;
-      exports2.ReadableStreamBYOBReader = ReadableStreamBYOBReader;
-      exports2.ReadableStreamBYOBRequest = ReadableStreamBYOBRequest;
-      exports2.ReadableStreamDefaultController = ReadableStreamDefaultController;
-      exports2.ReadableStreamDefaultReader = ReadableStreamDefaultReader;
-      exports2.TransformStream = TransformStream;
-      exports2.TransformStreamDefaultController = TransformStreamDefaultController;
-      exports2.WritableStream = WritableStream;
-      exports2.WritableStreamDefaultController = WritableStreamDefaultController;
-      exports2.WritableStreamDefaultWriter = WritableStreamDefaultWriter;
+      exports3.ByteLengthQueuingStrategy = ByteLengthQueuingStrategy;
+      exports3.CountQueuingStrategy = CountQueuingStrategy;
+      exports3.ReadableByteStreamController = ReadableByteStreamController;
+      exports3.ReadableStream = ReadableStream2;
+      exports3.ReadableStreamBYOBReader = ReadableStreamBYOBReader;
+      exports3.ReadableStreamBYOBRequest = ReadableStreamBYOBRequest;
+      exports3.ReadableStreamDefaultController = ReadableStreamDefaultController;
+      exports3.ReadableStreamDefaultReader = ReadableStreamDefaultReader;
+      exports3.TransformStream = TransformStream;
+      exports3.TransformStreamDefaultController = TransformStreamDefaultController;
+      exports3.WritableStream = WritableStream;
+      exports3.WritableStreamDefaultController = WritableStreamDefaultController;
+      exports3.WritableStreamDefaultWriter = WritableStreamDefaultWriter;
     }));
   }
 });
@@ -6070,12 +6064,12 @@ var require_streams = __commonJS({
     var POOL_SIZE2 = 65536;
     if (!globalThis.ReadableStream) {
       try {
-        const process2 = __require("node:process");
+        const process2 = require("node:process");
         const { emitWarning } = process2;
         try {
           process2.emitWarning = () => {
           };
-          Object.assign(globalThis, __require("node:stream/web"));
+          Object.assign(globalThis, require("node:stream/web"));
           process2.emitWarning = emitWarning;
         } catch (error) {
           process2.emitWarning = emitWarning;
@@ -6086,7 +6080,7 @@ var require_streams = __commonJS({
       }
     }
     try {
-      const { Blob: Blob4 } = __require("buffer");
+      const { Blob: Blob4 } = require("buffer");
       if (Blob4 && !Blob4.prototype.stream) {
         Blob4.prototype.stream = function name(params) {
           let position = 0;
@@ -6526,33 +6520,33 @@ var init_is = __esm({
 
 // node_modules/node-domexception/index.js
 var require_node_domexception = __commonJS({
-  "node_modules/node-domexception/index.js"(exports, module) {
+  "node_modules/node-domexception/index.js"(exports2, module2) {
     if (!globalThis.DOMException) {
       try {
-        const { MessageChannel } = __require("worker_threads"), port = new MessageChannel().port1, ab = new ArrayBuffer();
+        const { MessageChannel } = require("worker_threads"), port = new MessageChannel().port1, ab = new ArrayBuffer();
         port.postMessage(ab, [ab, ab]);
       } catch (err) {
         err.constructor.name === "DOMException" && (globalThis.DOMException = err.constructor);
       }
     }
-    module.exports = globalThis.DOMException;
+    module2.exports = globalThis.DOMException;
   }
 });
 
 // node_modules/fetch-blob/from.js
-import { statSync, createReadStream, promises as fs } from "node:fs";
-import { basename } from "node:path";
-var import_node_domexception, stat, blobFromSync, blobFrom, fileFrom, fileFromSync, fromBlob, fromFile, BlobDataItem;
+var import_node_fs, import_node_path, import_node_domexception, stat, blobFromSync, blobFrom, fileFrom, fileFromSync, fromBlob, fromFile, BlobDataItem;
 var init_from = __esm({
   "node_modules/fetch-blob/from.js"() {
+    import_node_fs = require("node:fs");
+    import_node_path = require("node:path");
     import_node_domexception = __toESM(require_node_domexception(), 1);
     init_file();
     init_fetch_blob();
-    ({ stat } = fs);
-    blobFromSync = (path3, type) => fromBlob(statSync(path3), path3, type);
+    ({ stat } = import_node_fs.promises);
+    blobFromSync = (path3, type) => fromBlob((0, import_node_fs.statSync)(path3), path3, type);
     blobFrom = (path3, type) => stat(path3).then((stat2) => fromBlob(stat2, path3, type));
     fileFrom = (path3, type) => stat(path3).then((stat2) => fromFile(stat2, path3, type));
-    fileFromSync = (path3, type) => fromFile(statSync(path3), path3, type);
+    fileFromSync = (path3, type) => fromFile((0, import_node_fs.statSync)(path3), path3, type);
     fromBlob = (stat2, path3, type = "") => new fetch_blob_default([new BlobDataItem({
       path: path3,
       size: stat2.size,
@@ -6564,7 +6558,7 @@ var init_from = __esm({
       size: stat2.size,
       lastModified: stat2.mtimeMs,
       start: 0
-    })], basename(path3), { type, lastModified: stat2.mtimeMs });
+    })], (0, import_node_path.basename)(path3), { type, lastModified: stat2.mtimeMs });
     BlobDataItem = class _BlobDataItem {
       #path;
       #start;
@@ -6591,7 +6585,7 @@ var init_from = __esm({
         if (mtimeMs > this.lastModified) {
           throw new import_node_domexception.default("The requested file could not be read, typically due to permission problems that have occurred after a reference to a file was acquired.", "NotReadableError");
         }
-        yield* createReadStream(this.#path, {
+        yield* (0, import_node_fs.createReadStream)(this.#path, {
           start: this.#start,
           end: this.#start + this.size - 1
         });
@@ -6966,9 +6960,6 @@ var init_multipart_parser = __esm({
 });
 
 // node_modules/node-fetch/src/body.js
-import Stream, { PassThrough } from "node:stream";
-import { types, deprecate, promisify } from "node:util";
-import { Buffer as Buffer2 } from "node:buffer";
 async function consumeBody(data) {
   if (data[INTERNALS].disturbed) {
     throw new TypeError(`body used already for: ${data.url}`);
@@ -6979,10 +6970,10 @@ async function consumeBody(data) {
   }
   const { body } = data;
   if (body === null) {
-    return Buffer2.alloc(0);
+    return import_node_buffer.Buffer.alloc(0);
   }
-  if (!(body instanceof Stream)) {
-    return Buffer2.alloc(0);
+  if (!(body instanceof import_node_stream.default)) {
+    return import_node_buffer.Buffer.alloc(0);
   }
   const accum = [];
   let accumBytes = 0;
@@ -7003,9 +6994,9 @@ async function consumeBody(data) {
   if (body.readableEnded === true || body._readableState.ended === true) {
     try {
       if (accum.every((c) => typeof c === "string")) {
-        return Buffer2.from(accum.join(""));
+        return import_node_buffer.Buffer.from(accum.join(""));
       }
-      return Buffer2.concat(accum, accumBytes);
+      return import_node_buffer.Buffer.concat(accum, accumBytes);
     } catch (error) {
       throw new FetchError(`Could not create Buffer from response body for ${data.url}: ${error.message}`, "system", error);
     }
@@ -7013,15 +7004,18 @@ async function consumeBody(data) {
     throw new FetchError(`Premature close of server response while trying to fetch ${data.url}`);
   }
 }
-var pipeline, INTERNALS, Body, clone, getNonSpecFormDataBoundary, extractContentType, getTotalBytes, writeToStream;
+var import_node_stream, import_node_util, import_node_buffer, pipeline, INTERNALS, Body, clone, getNonSpecFormDataBoundary, extractContentType, getTotalBytes, writeToStream;
 var init_body = __esm({
   "node_modules/node-fetch/src/body.js"() {
+    import_node_stream = __toESM(require("node:stream"), 1);
+    import_node_util = require("node:util");
+    import_node_buffer = require("node:buffer");
     init_fetch_blob();
     init_esm_min();
     init_fetch_error();
     init_base();
     init_is();
-    pipeline = promisify(Stream.pipeline);
+    pipeline = (0, import_node_util.promisify)(import_node_stream.default.pipeline);
     INTERNALS = /* @__PURE__ */ Symbol("Body internals");
     Body = class {
       constructor(body, {
@@ -7031,25 +7025,25 @@ var init_body = __esm({
         if (body === null) {
           body = null;
         } else if (isURLSearchParameters(body)) {
-          body = Buffer2.from(body.toString());
+          body = import_node_buffer.Buffer.from(body.toString());
         } else if (isBlob(body)) {
-        } else if (Buffer2.isBuffer(body)) {
-        } else if (types.isAnyArrayBuffer(body)) {
-          body = Buffer2.from(body);
+        } else if (import_node_buffer.Buffer.isBuffer(body)) {
+        } else if (import_node_util.types.isAnyArrayBuffer(body)) {
+          body = import_node_buffer.Buffer.from(body);
         } else if (ArrayBuffer.isView(body)) {
-          body = Buffer2.from(body.buffer, body.byteOffset, body.byteLength);
-        } else if (body instanceof Stream) {
+          body = import_node_buffer.Buffer.from(body.buffer, body.byteOffset, body.byteLength);
+        } else if (body instanceof import_node_stream.default) {
         } else if (body instanceof FormData2) {
           body = formDataToBlob(body);
           boundary = body.type.split("=")[1];
         } else {
-          body = Buffer2.from(String(body));
+          body = import_node_buffer.Buffer.from(String(body));
         }
         let stream = body;
-        if (Buffer2.isBuffer(body)) {
-          stream = Stream.Readable.from(body);
+        if (import_node_buffer.Buffer.isBuffer(body)) {
+          stream = import_node_stream.default.Readable.from(body);
         } else if (isBlob(body)) {
-          stream = Stream.Readable.from(body.stream());
+          stream = import_node_stream.default.Readable.from(body.stream());
         }
         this[INTERNALS] = {
           body,
@@ -7059,7 +7053,7 @@ var init_body = __esm({
           error: null
         };
         this.size = size;
-        if (body instanceof Stream) {
+        if (body instanceof import_node_stream.default) {
           body.on("error", (error_) => {
             const error = error_ instanceof FetchBaseError ? error_ : new FetchError(`Invalid response body while trying to fetch ${this.url}: ${error_.message}`, "system", error_);
             this[INTERNALS].error = error;
@@ -7133,7 +7127,7 @@ var init_body = __esm({
         return consumeBody(this);
       }
     };
-    Body.prototype.buffer = deprecate(Body.prototype.buffer, "Please use 'response.arrayBuffer()' instead of 'response.buffer()'", "node-fetch#buffer");
+    Body.prototype.buffer = (0, import_node_util.deprecate)(Body.prototype.buffer, "Please use 'response.arrayBuffer()' instead of 'response.buffer()'", "node-fetch#buffer");
     Object.defineProperties(Body.prototype, {
       body: { enumerable: true },
       bodyUsed: { enumerable: true },
@@ -7141,7 +7135,7 @@ var init_body = __esm({
       blob: { enumerable: true },
       json: { enumerable: true },
       text: { enumerable: true },
-      data: { get: deprecate(
+      data: { get: (0, import_node_util.deprecate)(
         () => {
         },
         "data doesn't exist, use json(), text(), arrayBuffer(), or body instead",
@@ -7155,9 +7149,9 @@ var init_body = __esm({
       if (instance.bodyUsed) {
         throw new Error("cannot clone body after it is used");
       }
-      if (body instanceof Stream && typeof body.getBoundary !== "function") {
-        p1 = new PassThrough({ highWaterMark });
-        p2 = new PassThrough({ highWaterMark });
+      if (body instanceof import_node_stream.default && typeof body.getBoundary !== "function") {
+        p1 = new import_node_stream.PassThrough({ highWaterMark });
+        p2 = new import_node_stream.PassThrough({ highWaterMark });
         body.pipe(p1);
         body.pipe(p2);
         instance[INTERNALS].stream = p1;
@@ -7165,7 +7159,7 @@ var init_body = __esm({
       }
       return body;
     };
-    getNonSpecFormDataBoundary = deprecate(
+    getNonSpecFormDataBoundary = (0, import_node_util.deprecate)(
       (body) => body.getBoundary(),
       "form-data doesn't follow the spec and requires special treatment. Use alternative package",
       "https://github.com/node-fetch/node-fetch/issues/1167"
@@ -7183,7 +7177,7 @@ var init_body = __esm({
       if (isBlob(body)) {
         return body.type || null;
       }
-      if (Buffer2.isBuffer(body) || types.isAnyArrayBuffer(body) || ArrayBuffer.isView(body)) {
+      if (import_node_buffer.Buffer.isBuffer(body) || import_node_util.types.isAnyArrayBuffer(body) || ArrayBuffer.isView(body)) {
         return null;
       }
       if (body instanceof FormData2) {
@@ -7192,7 +7186,7 @@ var init_body = __esm({
       if (body && typeof body.getBoundary === "function") {
         return `multipart/form-data;boundary=${getNonSpecFormDataBoundary(body)}`;
       }
-      if (body instanceof Stream) {
+      if (body instanceof import_node_stream.default) {
         return null;
       }
       return "text/plain;charset=UTF-8";
@@ -7205,7 +7199,7 @@ var init_body = __esm({
       if (isBlob(body)) {
         return body.size;
       }
-      if (Buffer2.isBuffer(body)) {
+      if (import_node_buffer.Buffer.isBuffer(body)) {
         return body.length;
       }
       if (body && typeof body.getLengthSync === "function") {
@@ -7224,8 +7218,6 @@ var init_body = __esm({
 });
 
 // node_modules/node-fetch/src/headers.js
-import { types as types2 } from "node:util";
-import http from "node:http";
 function fromRawHeaders(headers = []) {
   return new Headers2(
     headers.reduce((result, value, index, array) => {
@@ -7244,17 +7236,19 @@ function fromRawHeaders(headers = []) {
     })
   );
 }
-var validateHeaderName, validateHeaderValue, Headers2;
+var import_node_util2, import_node_http, validateHeaderName, validateHeaderValue, Headers2;
 var init_headers = __esm({
   "node_modules/node-fetch/src/headers.js"() {
-    validateHeaderName = typeof http.validateHeaderName === "function" ? http.validateHeaderName : (name) => {
+    import_node_util2 = require("node:util");
+    import_node_http = __toESM(require("node:http"), 1);
+    validateHeaderName = typeof import_node_http.default.validateHeaderName === "function" ? import_node_http.default.validateHeaderName : (name) => {
       if (!/^[\^`\-\w!#$%&'*+.|~]+$/.test(name)) {
         const error = new TypeError(`Header name must be a valid HTTP token [${name}]`);
         Object.defineProperty(error, "code", { value: "ERR_INVALID_HTTP_TOKEN" });
         throw error;
       }
     };
-    validateHeaderValue = typeof http.validateHeaderValue === "function" ? http.validateHeaderValue : (name, value) => {
+    validateHeaderValue = typeof import_node_http.default.validateHeaderValue === "function" ? import_node_http.default.validateHeaderValue : (name, value) => {
       if (/[^\t\u0020-\u007E\u0080-\u00FF]/.test(value)) {
         const error = new TypeError(`Invalid character in header content ["${name}"]`);
         Object.defineProperty(error, "code", { value: "ERR_INVALID_CHAR" });
@@ -7276,7 +7270,7 @@ var init_headers = __esm({
             result.push(...values.map((value) => [name, value]));
           }
         } else if (init == null) {
-        } else if (typeof init === "object" && !types2.isBoxedPrimitive(init)) {
+        } else if (typeof init === "object" && !import_node_util2.types.isBoxedPrimitive(init)) {
           const method = init[Symbol.iterator];
           if (method == null) {
             result.push(...Object.entries(init));
@@ -7285,7 +7279,7 @@ var init_headers = __esm({
               throw new TypeError("Header pairs must be iterable");
             }
             result = [...init].map((pair) => {
-              if (typeof pair !== "object" || types2.isBoxedPrimitive(pair)) {
+              if (typeof pair !== "object" || import_node_util2.types.isBoxedPrimitive(pair)) {
                 throw new TypeError("Each header pair must be an iterable object");
               }
               return [...pair];
@@ -7567,7 +7561,6 @@ var init_get_search = __esm({
 });
 
 // node_modules/node-fetch/src/utils/referrer.js
-import { isIP } from "node:net";
 function stripURLForUseAsAReferrer(url, originOnly = false) {
   if (url == null) {
     return "no-referrer";
@@ -7596,7 +7589,7 @@ function isOriginPotentiallyTrustworthy(url) {
     return true;
   }
   const hostIp = url.host.replace(/(^\[)|(]$)/g, "");
-  const hostIPVersion = isIP(hostIp);
+  const hostIPVersion = (0, import_node_net.isIP)(hostIp);
   if (hostIPVersion === 4 && /^127\./.test(hostIp)) {
     return true;
   }
@@ -7693,9 +7686,10 @@ function parseReferrerPolicyFromHeader(headers) {
   }
   return policy;
 }
-var ReferrerPolicy, DEFAULT_REFERRER_POLICY;
+var import_node_net, ReferrerPolicy, DEFAULT_REFERRER_POLICY;
 var init_referrer = __esm({
   "node_modules/node-fetch/src/utils/referrer.js"() {
+    import_node_net = require("node:net");
     ReferrerPolicy = /* @__PURE__ */ new Set([
       "",
       "no-referrer",
@@ -7712,11 +7706,11 @@ var init_referrer = __esm({
 });
 
 // node_modules/node-fetch/src/request.js
-import { format as formatUrl } from "node:url";
-import { deprecate as deprecate2 } from "node:util";
-var INTERNALS3, isRequest, doBadDataWarn, Request, getNodeRequestOptions;
+var import_node_url, import_node_util3, INTERNALS3, isRequest, doBadDataWarn, Request, getNodeRequestOptions;
 var init_request = __esm({
   "node_modules/node-fetch/src/request.js"() {
+    import_node_url = require("node:url");
+    import_node_util3 = require("node:util");
     init_headers();
     init_body();
     init_is();
@@ -7726,7 +7720,7 @@ var init_request = __esm({
     isRequest = (object) => {
       return typeof object === "object" && typeof object[INTERNALS3] === "object";
     };
-    doBadDataWarn = deprecate2(
+    doBadDataWarn = (0, import_node_util3.deprecate)(
       () => {
       },
       ".data is not a valid RequestInit property, use .body instead",
@@ -7803,7 +7797,7 @@ var init_request = __esm({
       }
       /** @returns {string} */
       get url() {
-        return formatUrl(this[INTERNALS3].parsedURL);
+        return (0, import_node_url.format)(this[INTERNALS3].parsedURL);
       }
       /** @returns {Headers} */
       get headers() {
@@ -7947,11 +7941,6 @@ __export(src_exports, {
   fileFromSync: () => fileFromSync,
   isRedirect: () => isRedirect
 });
-import http2 from "node:http";
-import https from "node:https";
-import zlib from "node:zlib";
-import Stream2, { PassThrough as PassThrough2, pipeline as pump } from "node:stream";
-import { Buffer as Buffer3 } from "node:buffer";
 async function fetch2(url, options_) {
   return new Promise((resolve, reject) => {
     const request = new Request(url, options_);
@@ -7965,13 +7954,13 @@ async function fetch2(url, options_) {
       resolve(response2);
       return;
     }
-    const send = (parsedURL.protocol === "https:" ? https : http2).request;
+    const send = (parsedURL.protocol === "https:" ? import_node_https.default : import_node_http2.default).request;
     const { signal } = request;
     let response = null;
     const abort = () => {
       const error = new AbortError("The operation was aborted.");
       reject(error);
-      if (request.body && request.body instanceof Stream2.Readable) {
+      if (request.body && request.body instanceof import_node_stream2.default.Readable) {
         request.body.destroy(error);
       }
       if (!response || !response.body) {
@@ -8070,7 +8059,7 @@ async function fetch2(url, options_) {
                 requestOptions.headers.delete(name);
               }
             }
-            if (response_.statusCode !== 303 && request.body && options_.body instanceof Stream2.Readable) {
+            if (response_.statusCode !== 303 && request.body && options_.body instanceof import_node_stream2.default.Readable) {
               reject(new FetchError("Cannot follow redirect with body being a readable stream", "unsupported-redirect"));
               finalize();
               return;
@@ -8097,7 +8086,7 @@ async function fetch2(url, options_) {
           signal.removeEventListener("abort", abortAndFinalize);
         });
       }
-      let body = pump(response_, new PassThrough2(), (error) => {
+      let body = (0, import_node_stream2.pipeline)(response_, new import_node_stream2.PassThrough(), (error) => {
         if (error) {
           reject(error);
         }
@@ -8121,11 +8110,11 @@ async function fetch2(url, options_) {
         return;
       }
       const zlibOptions = {
-        flush: zlib.Z_SYNC_FLUSH,
-        finishFlush: zlib.Z_SYNC_FLUSH
+        flush: import_node_zlib.default.Z_SYNC_FLUSH,
+        finishFlush: import_node_zlib.default.Z_SYNC_FLUSH
       };
       if (codings === "gzip" || codings === "x-gzip") {
-        body = pump(body, zlib.createGunzip(zlibOptions), (error) => {
+        body = (0, import_node_stream2.pipeline)(body, import_node_zlib.default.createGunzip(zlibOptions), (error) => {
           if (error) {
             reject(error);
           }
@@ -8135,20 +8124,20 @@ async function fetch2(url, options_) {
         return;
       }
       if (codings === "deflate" || codings === "x-deflate") {
-        const raw = pump(response_, new PassThrough2(), (error) => {
+        const raw = (0, import_node_stream2.pipeline)(response_, new import_node_stream2.PassThrough(), (error) => {
           if (error) {
             reject(error);
           }
         });
         raw.once("data", (chunk) => {
           if ((chunk[0] & 15) === 8) {
-            body = pump(body, zlib.createInflate(), (error) => {
+            body = (0, import_node_stream2.pipeline)(body, import_node_zlib.default.createInflate(), (error) => {
               if (error) {
                 reject(error);
               }
             });
           } else {
-            body = pump(body, zlib.createInflateRaw(), (error) => {
+            body = (0, import_node_stream2.pipeline)(body, import_node_zlib.default.createInflateRaw(), (error) => {
               if (error) {
                 reject(error);
               }
@@ -8166,7 +8155,7 @@ async function fetch2(url, options_) {
         return;
       }
       if (codings === "br") {
-        body = pump(body, zlib.createBrotliDecompress(), (error) => {
+        body = (0, import_node_stream2.pipeline)(body, import_node_zlib.default.createBrotliDecompress(), (error) => {
           if (error) {
             reject(error);
           }
@@ -8182,7 +8171,7 @@ async function fetch2(url, options_) {
   });
 }
 function fixResponseChunkedTransferBadEnding(request, errorCallback) {
-  const LAST_CHUNK = Buffer3.from("0\r\n\r\n");
+  const LAST_CHUNK = import_node_buffer2.Buffer.from("0\r\n\r\n");
   let isChunkedTransfer = false;
   let properLastChunkReceived = false;
   let previousChunk;
@@ -8199,9 +8188,9 @@ function fixResponseChunkedTransferBadEnding(request, errorCallback) {
       }
     };
     const onData = (buf) => {
-      properLastChunkReceived = Buffer3.compare(buf.slice(-5), LAST_CHUNK) === 0;
+      properLastChunkReceived = import_node_buffer2.Buffer.compare(buf.slice(-5), LAST_CHUNK) === 0;
       if (!properLastChunkReceived && previousChunk) {
-        properLastChunkReceived = Buffer3.compare(previousChunk.slice(-3), LAST_CHUNK.slice(0, 3)) === 0 && Buffer3.compare(buf.slice(-2), LAST_CHUNK.slice(3)) === 0;
+        properLastChunkReceived = import_node_buffer2.Buffer.compare(previousChunk.slice(-3), LAST_CHUNK.slice(0, 3)) === 0 && import_node_buffer2.Buffer.compare(buf.slice(-2), LAST_CHUNK.slice(3)) === 0;
       }
       previousChunk = buf;
     };
@@ -8213,9 +8202,14 @@ function fixResponseChunkedTransferBadEnding(request, errorCallback) {
     });
   });
 }
-var supportedSchemas;
+var import_node_http2, import_node_https, import_node_zlib, import_node_stream2, import_node_buffer2, supportedSchemas;
 var init_src = __esm({
   "node_modules/node-fetch/src/index.js"() {
+    import_node_http2 = __toESM(require("node:http"), 1);
+    import_node_https = __toESM(require("node:https"), 1);
+    import_node_zlib = __toESM(require("node:zlib"), 1);
+    import_node_stream2 = __toESM(require("node:stream"), 1);
+    import_node_buffer2 = require("node:buffer");
     init_dist();
     init_body();
     init_response();
@@ -8234,19 +8228,19 @@ var init_src = __esm({
 
 // node_modules/firebase-admin/node_modules/gaxios/build/cjs/src/gaxios.js
 var require_gaxios = __commonJS({
-  "node_modules/firebase-admin/node_modules/gaxios/build/cjs/src/gaxios.js"(exports) {
+  "node_modules/firebase-admin/node_modules/gaxios/build/cjs/src/gaxios.js"(exports2) {
     "use strict";
-    var __importDefault = exports && exports.__importDefault || function(mod3) {
+    var __importDefault = exports2 && exports2.__importDefault || function(mod3) {
       return mod3 && mod3.__esModule ? mod3 : { "default": mod3 };
     };
     var _a;
-    Object.defineProperty(exports, "__esModule", { value: true });
-    exports.Gaxios = void 0;
+    Object.defineProperty(exports2, "__esModule", { value: true });
+    exports2.Gaxios = void 0;
     var extend_1 = __importDefault(require_extend());
-    var https_1 = __require("https");
+    var https_1 = require("https");
     var common_js_1 = require_common();
     var retry_js_1 = require_retry();
-    var stream_1 = __require("stream");
+    var stream_1 = require("stream");
     var interceptor_js_1 = require_interceptor();
     var randomUUID = async () => globalThis.crypto?.randomUUID() || (await import("crypto")).randomUUID();
     var HTTP_STATUS_NO_CONTENT = 204;
@@ -8838,16 +8832,16 @@ Content-Type: ${partContentType}\r
         return base;
       }
     };
-    exports.Gaxios = Gaxios;
+    exports2.Gaxios = Gaxios;
     _a = Gaxios;
   }
 });
 
 // node_modules/firebase-admin/node_modules/gaxios/build/cjs/src/index.js
 var require_src2 = __commonJS({
-  "node_modules/firebase-admin/node_modules/gaxios/build/cjs/src/index.js"(exports) {
+  "node_modules/firebase-admin/node_modules/gaxios/build/cjs/src/index.js"(exports2) {
     "use strict";
-    var __createBinding = exports && exports.__createBinding || (Object.create ? (function(o, m2, k, k2) {
+    var __createBinding = exports2 && exports2.__createBinding || (Object.create ? (function(o, m2, k, k2) {
       if (k2 === void 0) k2 = k;
       var desc = Object.getOwnPropertyDescriptor(m2, k);
       if (!desc || ("get" in desc ? !m2.__esModule : desc.writable || desc.configurable)) {
@@ -8860,31 +8854,31 @@ var require_src2 = __commonJS({
       if (k2 === void 0) k2 = k;
       o[k2] = m2[k];
     }));
-    var __exportStar = exports && exports.__exportStar || function(m2, exports2) {
-      for (var p in m2) if (p !== "default" && !Object.prototype.hasOwnProperty.call(exports2, p)) __createBinding(exports2, m2, p);
+    var __exportStar = exports2 && exports2.__exportStar || function(m2, exports3) {
+      for (var p in m2) if (p !== "default" && !Object.prototype.hasOwnProperty.call(exports3, p)) __createBinding(exports3, m2, p);
     };
-    Object.defineProperty(exports, "__esModule", { value: true });
-    exports.instance = exports.Gaxios = exports.GaxiosError = void 0;
-    exports.request = request;
+    Object.defineProperty(exports2, "__esModule", { value: true });
+    exports2.instance = exports2.Gaxios = exports2.GaxiosError = void 0;
+    exports2.request = request;
     var gaxios_js_1 = require_gaxios();
-    Object.defineProperty(exports, "Gaxios", { enumerable: true, get: function() {
+    Object.defineProperty(exports2, "Gaxios", { enumerable: true, get: function() {
       return gaxios_js_1.Gaxios;
     } });
     var common_js_1 = require_common();
-    Object.defineProperty(exports, "GaxiosError", { enumerable: true, get: function() {
+    Object.defineProperty(exports2, "GaxiosError", { enumerable: true, get: function() {
       return common_js_1.GaxiosError;
     } });
-    __exportStar(require_interceptor(), exports);
-    exports.instance = new gaxios_js_1.Gaxios();
+    __exportStar(require_interceptor(), exports2);
+    exports2.instance = new gaxios_js_1.Gaxios();
     async function request(opts) {
-      return exports.instance.request(opts);
+      return exports2.instance.request(opts);
     }
   }
 });
 
 // node_modules/bignumber.js/bignumber.js
 var require_bignumber = __commonJS({
-  "node_modules/bignumber.js/bignumber.js"(exports, module) {
+  "node_modules/bignumber.js/bignumber.js"(exports2, module2) {
     (function(globalObject) {
       "use strict";
       var BigNumber, isNumeric = /^-?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?$/i, mathceil = Math.ceil, mathfloor = Math.floor, bignumberError = "[BigNumber Error] ", tooManyDigits = bignumberError + "Number primitive has more than 15 significant digits: ", BASE = 1e14, LOG_BASE = 14, MAX_SAFE_INTEGER = 9007199254740991, POWS_TEN = [1, 10, 100, 1e3, 1e4, 1e5, 1e6, 1e7, 1e8, 1e9, 1e10, 1e11, 1e12, 1e13], SQRT_BASE = 1e7, MAX = 1e9;
@@ -10221,23 +10215,23 @@ var require_bignumber = __commonJS({
         define(function() {
           return BigNumber;
         });
-      } else if (typeof module != "undefined" && module.exports) {
-        module.exports = BigNumber;
+      } else if (typeof module2 != "undefined" && module2.exports) {
+        module2.exports = BigNumber;
       } else {
         if (!globalObject) {
           globalObject = typeof self != "undefined" && self ? self : window;
         }
         globalObject.BigNumber = BigNumber;
       }
-    })(exports);
+    })(exports2);
   }
 });
 
 // node_modules/json-bigint/lib/stringify.js
 var require_stringify = __commonJS({
-  "node_modules/json-bigint/lib/stringify.js"(exports, module) {
+  "node_modules/json-bigint/lib/stringify.js"(exports2, module2) {
     var BigNumber = require_bignumber();
-    var JSON2 = module.exports;
+    var JSON2 = module2.exports;
     (function() {
       "use strict";
       function f3(n) {
@@ -10347,7 +10341,7 @@ var require_stringify = __commonJS({
 
 // node_modules/json-bigint/lib/parse.js
 var require_parse = __commonJS({
-  "node_modules/json-bigint/lib/parse.js"(exports, module) {
+  "node_modules/json-bigint/lib/parse.js"(exports2, module2) {
     var BigNumber = null;
     var suspectProtoRx = /(?:_|\\u005[Ff])(?:_|\\u005[Ff])(?:p|\\u0070)(?:r|\\u0072)(?:o|\\u006[Ff])(?:t|\\u0074)(?:o|\\u006[Ff])(?:_|\\u005[Ff])(?:_|\\u005[Ff])/;
     var suspectConstructorRx = /(?:c|\\u0063)(?:o|\\u006[Ff])(?:n|\\u006[Ee])(?:s|\\u0073)(?:t|\\u0074)(?:r|\\u0072)(?:u|\\u0075)(?:c|\\u0063)(?:t|\\u0074)(?:o|\\u006[Ff])(?:r|\\u0072)/;
@@ -10622,40 +10616,40 @@ var require_parse = __commonJS({
         })({ "": result }, "") : result;
       };
     };
-    module.exports = json_parse;
+    module2.exports = json_parse;
   }
 });
 
 // node_modules/json-bigint/index.js
 var require_json_bigint = __commonJS({
-  "node_modules/json-bigint/index.js"(exports, module) {
+  "node_modules/json-bigint/index.js"(exports2, module2) {
     var json_stringify = require_stringify().stringify;
     var json_parse = require_parse();
-    module.exports = function(options) {
+    module2.exports = function(options) {
       return {
         parse: json_parse(options),
         stringify: json_stringify
       };
     };
-    module.exports.parse = json_parse();
-    module.exports.stringify = json_stringify;
+    module2.exports.parse = json_parse();
+    module2.exports.stringify = json_stringify;
   }
 });
 
 // node_modules/firebase-admin/node_modules/gcp-metadata/build/src/gcp-residency.js
 var require_gcp_residency = __commonJS({
-  "node_modules/firebase-admin/node_modules/gcp-metadata/build/src/gcp-residency.js"(exports) {
+  "node_modules/firebase-admin/node_modules/gcp-metadata/build/src/gcp-residency.js"(exports2) {
     "use strict";
-    Object.defineProperty(exports, "__esModule", { value: true });
-    exports.GCE_LINUX_BIOS_PATHS = void 0;
-    exports.isGoogleCloudServerless = isGoogleCloudServerless;
-    exports.isGoogleComputeEngineLinux = isGoogleComputeEngineLinux;
-    exports.isGoogleComputeEngineMACAddress = isGoogleComputeEngineMACAddress;
-    exports.isGoogleComputeEngine = isGoogleComputeEngine;
-    exports.detectGCPResidency = detectGCPResidency;
-    var fs_1 = __require("fs");
-    var os_1 = __require("os");
-    exports.GCE_LINUX_BIOS_PATHS = {
+    Object.defineProperty(exports2, "__esModule", { value: true });
+    exports2.GCE_LINUX_BIOS_PATHS = void 0;
+    exports2.isGoogleCloudServerless = isGoogleCloudServerless;
+    exports2.isGoogleComputeEngineLinux = isGoogleComputeEngineLinux;
+    exports2.isGoogleComputeEngineMACAddress = isGoogleComputeEngineMACAddress;
+    exports2.isGoogleComputeEngine = isGoogleComputeEngine;
+    exports2.detectGCPResidency = detectGCPResidency;
+    var fs_1 = require("fs");
+    var os_1 = require("os");
+    exports2.GCE_LINUX_BIOS_PATHS = {
       BIOS_DATE: "/sys/class/dmi/id/bios_date",
       BIOS_VENDOR: "/sys/class/dmi/id/bios_vendor"
     };
@@ -10673,8 +10667,8 @@ var require_gcp_residency = __commonJS({
       if ((0, os_1.platform)() !== "linux")
         return false;
       try {
-        (0, fs_1.statSync)(exports.GCE_LINUX_BIOS_PATHS.BIOS_DATE);
-        const biosVendor = (0, fs_1.readFileSync)(exports.GCE_LINUX_BIOS_PATHS.BIOS_VENDOR, "utf8");
+        (0, fs_1.statSync)(exports2.GCE_LINUX_BIOS_PATHS.BIOS_DATE);
+        const biosVendor = (0, fs_1.readFileSync)(exports2.GCE_LINUX_BIOS_PATHS.BIOS_VENDOR, "utf8");
         return /Google/.test(biosVendor);
       } catch {
         return false;
@@ -10704,10 +10698,10 @@ var require_gcp_residency = __commonJS({
 
 // node_modules/firebase-admin/node_modules/google-logging-utils/build/src/colours.js
 var require_colours = __commonJS({
-  "node_modules/firebase-admin/node_modules/google-logging-utils/build/src/colours.js"(exports) {
+  "node_modules/firebase-admin/node_modules/google-logging-utils/build/src/colours.js"(exports2) {
     "use strict";
-    Object.defineProperty(exports, "__esModule", { value: true });
-    exports.Colours = void 0;
+    Object.defineProperty(exports2, "__esModule", { value: true });
+    exports2.Colours = void 0;
     var Colours = class _Colours {
       static enabled = false;
       static reset = "";
@@ -10758,17 +10752,17 @@ var require_colours = __commonJS({
         }
       }
     };
-    exports.Colours = Colours;
+    exports2.Colours = Colours;
     Colours.refresh();
   }
 });
 
 // node_modules/firebase-admin/node_modules/google-logging-utils/build/src/types.js
 var require_types = __commonJS({
-  "node_modules/firebase-admin/node_modules/google-logging-utils/build/src/types.js"(exports) {
+  "node_modules/firebase-admin/node_modules/google-logging-utils/build/src/types.js"(exports2) {
     "use strict";
-    Object.defineProperty(exports, "__esModule", { value: true });
-    exports.LogSeverity = void 0;
+    Object.defineProperty(exports2, "__esModule", { value: true });
+    exports2.LogSeverity = void 0;
     var LogSeverity;
     (function(LogSeverity2) {
       LogSeverity2["DEFAULT"] = "DEFAULT";
@@ -10776,15 +10770,15 @@ var require_types = __commonJS({
       LogSeverity2["INFO"] = "INFO";
       LogSeverity2["WARNING"] = "WARNING";
       LogSeverity2["ERROR"] = "ERROR";
-    })(LogSeverity || (exports.LogSeverity = LogSeverity = {}));
+    })(LogSeverity || (exports2.LogSeverity = LogSeverity = {}));
   }
 });
 
 // node_modules/firebase-admin/node_modules/google-logging-utils/build/src/logging-utils.js
 var require_logging_utils = __commonJS({
-  "node_modules/firebase-admin/node_modules/google-logging-utils/build/src/logging-utils.js"(exports) {
+  "node_modules/firebase-admin/node_modules/google-logging-utils/build/src/logging-utils.js"(exports2) {
     "use strict";
-    var __createBinding = exports && exports.__createBinding || (Object.create ? (function(o, m2, k, k2) {
+    var __createBinding = exports2 && exports2.__createBinding || (Object.create ? (function(o, m2, k, k2) {
       if (k2 === void 0) k2 = k;
       var desc = Object.getOwnPropertyDescriptor(m2, k);
       if (!desc || ("get" in desc ? !m2.__esModule : desc.writable || desc.configurable)) {
@@ -10797,12 +10791,12 @@ var require_logging_utils = __commonJS({
       if (k2 === void 0) k2 = k;
       o[k2] = m2[k];
     }));
-    var __setModuleDefault = exports && exports.__setModuleDefault || (Object.create ? (function(o, v) {
+    var __setModuleDefault = exports2 && exports2.__setModuleDefault || (Object.create ? (function(o, v) {
       Object.defineProperty(o, "default", { enumerable: true, value: v });
     }) : function(o, v) {
       o["default"] = v;
     });
-    var __importStar = exports && exports.__importStar || /* @__PURE__ */ (function() {
+    var __importStar = exports2 && exports2.__importStar || /* @__PURE__ */ (function() {
       var ownKeys = function(o) {
         ownKeys = Object.getOwnPropertyNames || function(o2) {
           var ar = [];
@@ -10821,17 +10815,17 @@ var require_logging_utils = __commonJS({
         return result;
       };
     })();
-    Object.defineProperty(exports, "__esModule", { value: true });
-    exports.env = exports.DebugLogBackendBase = exports.placeholder = exports.AdhocDebugLogger = void 0;
-    exports.getNodeBackend = getNodeBackend;
-    exports.getDebugBackend = getDebugBackend;
-    exports.getStructuredBackend = getStructuredBackend;
-    exports.setBackend = setBackend;
-    exports.getBackend = getBackend;
-    exports.log = log;
-    var events_1 = __require("events");
-    var process2 = __importStar(__require("process"));
-    var util = __importStar(__require("util"));
+    Object.defineProperty(exports2, "__esModule", { value: true });
+    exports2.env = exports2.DebugLogBackendBase = exports2.placeholder = exports2.AdhocDebugLogger = void 0;
+    exports2.getNodeBackend = getNodeBackend;
+    exports2.getDebugBackend = getDebugBackend;
+    exports2.getStructuredBackend = getStructuredBackend;
+    exports2.setBackend = setBackend;
+    exports2.getBackend = getBackend;
+    exports2.log = log;
+    var events_1 = require("events");
+    var process2 = __importStar(require("process"));
+    var util = __importStar(require("util"));
     var colours_1 = require_colours();
     var types_1 = require_types();
     var AdhocDebugLogger = class extends events_1.EventEmitter {
@@ -10878,8 +10872,8 @@ var require_logging_utils = __commonJS({
         this.invoke({ severity }, ...args);
       }
     };
-    exports.AdhocDebugLogger = AdhocDebugLogger;
-    exports.placeholder = new AdhocDebugLogger("", () => {
+    exports2.AdhocDebugLogger = AdhocDebugLogger;
+    exports2.placeholder = new AdhocDebugLogger("", () => {
     }).func;
     var DebugLogBackendBase = class _DebugLogBackendBase {
       cached = /* @__PURE__ */ new Map();
@@ -10892,7 +10886,7 @@ var require_logging_utils = __commonJS({
       initialFiltersRef;
       initialFiltersSnapshot;
       constructor() {
-        this.initialEnvValue = process2.env[exports.env.nodeEnables];
+        this.initialEnvValue = process2.env[exports2.env.nodeEnables];
         this.filters = _DebugLogBackendBase.parseEnvFilters(this.initialEnvValue);
         this.initialFiltersRef = this.filters;
         this.initialFiltersSnapshot = [...this.filters];
@@ -10931,7 +10925,7 @@ var require_logging_utils = __commonJS({
        * variable changed after backend instantiation.
        */
       refreshFiltersFromEnv() {
-        const currentEnvValue = process2.env[exports.env.nodeEnables];
+        const currentEnvValue = process2.env[exports2.env.nodeEnables];
         if (!this.hasManualFiltersOverride() && currentEnvValue !== this.initialEnvValue) {
           this.filters = _DebugLogBackendBase.parseEnvFilters(currentEnvValue);
           this.initialEnvValue = currentEnvValue;
@@ -10957,7 +10951,7 @@ var require_logging_utils = __commonJS({
         }
       }
     };
-    exports.DebugLogBackendBase = DebugLogBackendBase;
+    exports2.DebugLogBackendBase = DebugLogBackendBase;
     var NodeBackend = class extends DebugLogBackendBase {
       makeLogger(namespace) {
         if (!this.isEnabled(namespace)) {
@@ -11114,7 +11108,7 @@ var require_logging_utils = __commonJS({
     function getStructuredBackend(upstream) {
       return new StructuredBackend(upstream);
     }
-    exports.env = {
+    exports2.env = {
       /**
        * Filter wildcards specific to the Node syntax, and similar to the built-in
        * utils.debuglog() environment variable. If missing, disables logging.
@@ -11132,13 +11126,13 @@ var require_logging_utils = __commonJS({
     }
     function log(namespace, parent) {
       if (!cachedBackend) {
-        const enablesFlag = process2.env[exports.env.nodeEnables];
+        const enablesFlag = process2.env[exports2.env.nodeEnables];
         if (!enablesFlag) {
-          return exports.placeholder;
+          return exports2.placeholder;
         }
       }
       if (!namespace) {
-        return exports.placeholder;
+        return exports2.placeholder;
       }
       if (parent) {
         namespace = `${parent.instance.namespace}:${namespace}`;
@@ -11148,7 +11142,7 @@ var require_logging_utils = __commonJS({
         return existing.func;
       }
       if (cachedBackend === null) {
-        return exports.placeholder;
+        return exports2.placeholder;
       } else if (cachedBackend === void 0) {
         cachedBackend = getNodeBackend();
       }
@@ -11175,9 +11169,9 @@ var require_logging_utils = __commonJS({
 
 // node_modules/firebase-admin/node_modules/google-logging-utils/build/src/index.js
 var require_src3 = __commonJS({
-  "node_modules/firebase-admin/node_modules/google-logging-utils/build/src/index.js"(exports) {
+  "node_modules/firebase-admin/node_modules/google-logging-utils/build/src/index.js"(exports2) {
     "use strict";
-    var __createBinding = exports && exports.__createBinding || (Object.create ? (function(o, m2, k, k2) {
+    var __createBinding = exports2 && exports2.__createBinding || (Object.create ? (function(o, m2, k, k2) {
       if (k2 === void 0) k2 = k;
       var desc = Object.getOwnPropertyDescriptor(m2, k);
       if (!desc || ("get" in desc ? !m2.__esModule : desc.writable || desc.configurable)) {
@@ -11190,14 +11184,14 @@ var require_src3 = __commonJS({
       if (k2 === void 0) k2 = k;
       o[k2] = m2[k];
     }));
-    var __exportStar = exports && exports.__exportStar || function(m2, exports2) {
-      for (var p in m2) if (p !== "default" && !Object.prototype.hasOwnProperty.call(exports2, p)) __createBinding(exports2, m2, p);
+    var __exportStar = exports2 && exports2.__exportStar || function(m2, exports3) {
+      for (var p in m2) if (p !== "default" && !Object.prototype.hasOwnProperty.call(exports3, p)) __createBinding(exports3, m2, p);
     };
-    Object.defineProperty(exports, "__esModule", { value: true });
-    exports.LogSeverity = void 0;
-    __exportStar(require_logging_utils(), exports);
+    Object.defineProperty(exports2, "__esModule", { value: true });
+    exports2.LogSeverity = void 0;
+    __exportStar(require_logging_utils(), exports2);
     var types_1 = require_types();
-    Object.defineProperty(exports, "LogSeverity", { enumerable: true, get: function() {
+    Object.defineProperty(exports2, "LogSeverity", { enumerable: true, get: function() {
       return types_1.LogSeverity;
     } });
   }
@@ -11205,9 +11199,9 @@ var require_src3 = __commonJS({
 
 // node_modules/firebase-admin/node_modules/gcp-metadata/build/src/index.js
 var require_src4 = __commonJS({
-  "node_modules/firebase-admin/node_modules/gcp-metadata/build/src/index.js"(exports) {
+  "node_modules/firebase-admin/node_modules/gcp-metadata/build/src/index.js"(exports2) {
     "use strict";
-    var __createBinding = exports && exports.__createBinding || (Object.create ? (function(o, m2, k, k2) {
+    var __createBinding = exports2 && exports2.__createBinding || (Object.create ? (function(o, m2, k, k2) {
       if (k2 === void 0) k2 = k;
       var desc = Object.getOwnPropertyDescriptor(m2, k);
       if (!desc || ("get" in desc ? !m2.__esModule : desc.writable || desc.configurable)) {
@@ -11220,12 +11214,12 @@ var require_src4 = __commonJS({
       if (k2 === void 0) k2 = k;
       o[k2] = m2[k];
     }));
-    var __setModuleDefault = exports && exports.__setModuleDefault || (Object.create ? (function(o, v) {
+    var __setModuleDefault = exports2 && exports2.__setModuleDefault || (Object.create ? (function(o, v) {
       Object.defineProperty(o, "default", { enumerable: true, value: v });
     }) : function(o, v) {
       o["default"] = v;
     });
-    var __importStar = exports && exports.__importStar || /* @__PURE__ */ (function() {
+    var __importStar = exports2 && exports2.__importStar || /* @__PURE__ */ (function() {
       var ownKeys = function(o) {
         ownKeys = Object.getOwnPropertyNames || function(o2) {
           var ar = [];
@@ -11244,32 +11238,32 @@ var require_src4 = __commonJS({
         return result;
       };
     })();
-    var __exportStar = exports && exports.__exportStar || function(m2, exports2) {
-      for (var p in m2) if (p !== "default" && !Object.prototype.hasOwnProperty.call(exports2, p)) __createBinding(exports2, m2, p);
+    var __exportStar = exports2 && exports2.__exportStar || function(m2, exports3) {
+      for (var p in m2) if (p !== "default" && !Object.prototype.hasOwnProperty.call(exports3, p)) __createBinding(exports3, m2, p);
     };
-    Object.defineProperty(exports, "__esModule", { value: true });
-    exports.gcpResidencyCache = exports.METADATA_SERVER_DETECTION = exports.HEADERS = exports.HEADER_VALUE = exports.HEADER_NAME = exports.SECONDARY_HOST_ADDRESS = exports.HOST_ADDRESS = exports.BASE_PATH = void 0;
-    exports.instance = instance;
-    exports.project = project;
-    exports.universe = universe;
-    exports.bulk = bulk;
-    exports.isAvailable = isAvailable;
-    exports.resetIsAvailableCache = resetIsAvailableCache;
-    exports.getGCPResidency = getGCPResidency;
-    exports.setGCPResidency = setGCPResidency;
-    exports.requestTimeout = requestTimeout;
+    Object.defineProperty(exports2, "__esModule", { value: true });
+    exports2.gcpResidencyCache = exports2.METADATA_SERVER_DETECTION = exports2.HEADERS = exports2.HEADER_VALUE = exports2.HEADER_NAME = exports2.SECONDARY_HOST_ADDRESS = exports2.HOST_ADDRESS = exports2.BASE_PATH = void 0;
+    exports2.instance = instance;
+    exports2.project = project;
+    exports2.universe = universe;
+    exports2.bulk = bulk;
+    exports2.isAvailable = isAvailable;
+    exports2.resetIsAvailableCache = resetIsAvailableCache;
+    exports2.getGCPResidency = getGCPResidency;
+    exports2.setGCPResidency = setGCPResidency;
+    exports2.requestTimeout = requestTimeout;
     var gaxios_1 = require_src2();
     var jsonBigint = require_json_bigint();
     var gcp_residency_1 = require_gcp_residency();
     var logger = __importStar(require_src3());
-    exports.BASE_PATH = "/computeMetadata/v1";
-    exports.HOST_ADDRESS = "http://169.254.169.254";
-    exports.SECONDARY_HOST_ADDRESS = "http://metadata.google.internal.";
-    exports.HEADER_NAME = "Metadata-Flavor";
-    exports.HEADER_VALUE = "Google";
-    exports.HEADERS = Object.freeze({ [exports.HEADER_NAME]: exports.HEADER_VALUE });
+    exports2.BASE_PATH = "/computeMetadata/v1";
+    exports2.HOST_ADDRESS = "http://169.254.169.254";
+    exports2.SECONDARY_HOST_ADDRESS = "http://metadata.google.internal.";
+    exports2.HEADER_NAME = "Metadata-Flavor";
+    exports2.HEADER_VALUE = "Google";
+    exports2.HEADERS = Object.freeze({ [exports2.HEADER_NAME]: exports2.HEADER_VALUE });
     var log = logger.log("gcp-metadata");
-    exports.METADATA_SERVER_DETECTION = Object.freeze({
+    exports2.METADATA_SERVER_DETECTION = Object.freeze({
       "assume-present": "don't try to ping the metadata server, but assume it's present",
       none: "don't try to ping the metadata server, but don't try to use it either",
       "bios-only": "treat the result of a BIOS probe as canonical (don't fall back to pinging)",
@@ -11277,12 +11271,12 @@ var require_src4 = __commonJS({
     });
     function getBaseUrl(baseUrl) {
       if (!baseUrl) {
-        baseUrl = process.env.GCE_METADATA_IP || process.env.GCE_METADATA_HOST || exports.HOST_ADDRESS;
+        baseUrl = process.env.GCE_METADATA_IP || process.env.GCE_METADATA_HOST || exports2.HOST_ADDRESS;
       }
       if (!/^https?:\/\//.test(baseUrl)) {
         baseUrl = `http://${baseUrl}`;
       }
-      return new URL(exports.BASE_PATH, baseUrl).href;
+      return new URL(exports2.BASE_PATH, baseUrl).href;
     }
     function validate(options) {
       Object.keys(options).forEach((key) => {
@@ -11299,7 +11293,7 @@ var require_src4 = __commonJS({
       });
     }
     async function metadataAccessor(type, options = {}, noResponseRetries = 3, fastFail = false) {
-      const headers = new Headers(exports.HEADERS);
+      const headers = new Headers(exports2.HEADERS);
       let metadataKey = "";
       let params = {};
       if (typeof type === "object") {
@@ -11334,9 +11328,9 @@ var require_src4 = __commonJS({
       log.debug("instance request %j", req);
       const res = await requestMethod(req);
       log.debug("instance metadata is %s", res.data);
-      const metadataFlavor = res.headers.get(exports.HEADER_NAME);
-      if (metadataFlavor !== exports.HEADER_VALUE) {
-        throw new RangeError(`Invalid response from metadata service: incorrect ${exports.HEADER_NAME} header. Expected '${exports.HEADER_VALUE}', got ${metadataFlavor ? `'${metadataFlavor}'` : "no header"}`);
+      const metadataFlavor = res.headers.get(exports2.HEADER_NAME);
+      if (metadataFlavor !== exports2.HEADER_VALUE) {
+        throw new RangeError(`Invalid response from metadata service: incorrect ${exports2.HEADER_NAME} header. Expected '${exports2.HEADER_VALUE}', got ${metadataFlavor ? `'${metadataFlavor}'` : "no header"}`);
       }
       if (typeof res.data === "string") {
         try {
@@ -11349,7 +11343,7 @@ var require_src4 = __commonJS({
     async function fastFailMetadataRequest(options) {
       const secondaryOptions = {
         ...options,
-        url: options.url?.toString().replace(getBaseUrl(), getBaseUrl(exports.SECONDARY_HOST_ADDRESS))
+        url: options.url?.toString().replace(getBaseUrl(), getBaseUrl(exports2.SECONDARY_HOST_ADDRESS))
       };
       const r1 = (0, gaxios_1.request)(options);
       const r2 = (0, gaxios_1.request)(secondaryOptions);
@@ -11434,8 +11428,8 @@ var require_src4 = __commonJS({
     async function isAvailable() {
       if (process.env.METADATA_SERVER_DETECTION) {
         const value = process.env.METADATA_SERVER_DETECTION.trim().toLocaleLowerCase();
-        if (!(value in exports.METADATA_SERVER_DETECTION)) {
-          throw new RangeError(`Unknown \`METADATA_SERVER_DETECTION\` env variable. Got \`${value}\`, but it should be \`${Object.keys(exports.METADATA_SERVER_DETECTION).join("`, `")}\`, or unset`);
+        if (!(value in exports2.METADATA_SERVER_DETECTION)) {
+          throw new RangeError(`Unknown \`METADATA_SERVER_DETECTION\` env variable. Got \`${value}\`, but it should be \`${Object.keys(exports2.METADATA_SERVER_DETECTION).join("`, `")}\`, or unset`);
         }
         switch (value) {
           case "assume-present":
@@ -11490,30 +11484,30 @@ var require_src4 = __commonJS({
     function resetIsAvailableCache() {
       cachedIsAvailableResponse = void 0;
     }
-    exports.gcpResidencyCache = null;
+    exports2.gcpResidencyCache = null;
     function getGCPResidency() {
-      if (exports.gcpResidencyCache === null) {
+      if (exports2.gcpResidencyCache === null) {
         setGCPResidency();
       }
-      return exports.gcpResidencyCache;
+      return exports2.gcpResidencyCache;
     }
     function setGCPResidency(value = null) {
-      exports.gcpResidencyCache = value !== null ? value : (0, gcp_residency_1.detectGCPResidency)();
+      exports2.gcpResidencyCache = value !== null ? value : (0, gcp_residency_1.detectGCPResidency)();
     }
     function requestTimeout() {
       return getGCPResidency() ? 0 : 3e3;
     }
-    __exportStar(require_gcp_residency(), exports);
+    __exportStar(require_gcp_residency(), exports2);
   }
 });
 
 // node_modules/base64-js/index.js
 var require_base64_js = __commonJS({
-  "node_modules/base64-js/index.js"(exports) {
+  "node_modules/base64-js/index.js"(exports2) {
     "use strict";
-    exports.byteLength = byteLength;
-    exports.toByteArray = toByteArray;
-    exports.fromByteArray = fromByteArray;
+    exports2.byteLength = byteLength;
+    exports2.toByteArray = toByteArray;
+    exports2.fromByteArray = fromByteArray;
     var lookup = [];
     var revLookup = [];
     var Arr = typeof Uint8Array !== "undefined" ? Uint8Array : Array;
@@ -11610,10 +11604,10 @@ var require_base64_js = __commonJS({
 
 // node_modules/firebase-admin/node_modules/google-auth-library/build/src/crypto/shared.js
 var require_shared = __commonJS({
-  "node_modules/firebase-admin/node_modules/google-auth-library/build/src/crypto/shared.js"(exports) {
+  "node_modules/firebase-admin/node_modules/google-auth-library/build/src/crypto/shared.js"(exports2) {
     "use strict";
-    Object.defineProperty(exports, "__esModule", { value: true });
-    exports.fromArrayBufferToHex = fromArrayBufferToHex;
+    Object.defineProperty(exports2, "__esModule", { value: true });
+    exports2.fromArrayBufferToHex = fromArrayBufferToHex;
     function fromArrayBufferToHex(arrayBuffer) {
       const byteArray = Array.from(new Uint8Array(arrayBuffer));
       return byteArray.map((byte) => {
@@ -11625,10 +11619,10 @@ var require_shared = __commonJS({
 
 // node_modules/firebase-admin/node_modules/google-auth-library/build/src/crypto/browser/crypto.js
 var require_crypto = __commonJS({
-  "node_modules/firebase-admin/node_modules/google-auth-library/build/src/crypto/browser/crypto.js"(exports) {
+  "node_modules/firebase-admin/node_modules/google-auth-library/build/src/crypto/browser/crypto.js"(exports2) {
     "use strict";
-    Object.defineProperty(exports, "__esModule", { value: true });
-    exports.BrowserCrypto = void 0;
+    Object.defineProperty(exports2, "__esModule", { value: true });
+    exports2.BrowserCrypto = void 0;
     var base64js = require_base64_js();
     var shared_1 = require_shared();
     var BrowserCrypto = class _BrowserCrypto {
@@ -11715,17 +11709,17 @@ var require_crypto = __commonJS({
         return window.crypto.subtle.sign("HMAC", cryptoKey, enc.encode(msg));
       }
     };
-    exports.BrowserCrypto = BrowserCrypto;
+    exports2.BrowserCrypto = BrowserCrypto;
   }
 });
 
 // node_modules/firebase-admin/node_modules/google-auth-library/build/src/crypto/node/crypto.js
 var require_crypto2 = __commonJS({
-  "node_modules/firebase-admin/node_modules/google-auth-library/build/src/crypto/node/crypto.js"(exports) {
+  "node_modules/firebase-admin/node_modules/google-auth-library/build/src/crypto/node/crypto.js"(exports2) {
     "use strict";
-    Object.defineProperty(exports, "__esModule", { value: true });
-    exports.NodeCrypto = void 0;
-    var crypto3 = __require("crypto");
+    Object.defineProperty(exports2, "__esModule", { value: true });
+    exports2.NodeCrypto = void 0;
+    var crypto3 = require("crypto");
     var NodeCrypto = class {
       async sha256DigestBase64(str) {
         return crypto3.createHash("sha256").update(str).digest("base64");
@@ -11773,7 +11767,7 @@ var require_crypto2 = __commonJS({
         return toArrayBuffer(crypto3.createHmac("sha256", cryptoKey).update(msg).digest());
       }
     };
-    exports.NodeCrypto = NodeCrypto;
+    exports2.NodeCrypto = NodeCrypto;
     function toArrayBuffer(buffer) {
       const ab = new ArrayBuffer(buffer.length);
       const view = new Uint8Array(ab);
@@ -11790,9 +11784,9 @@ var require_crypto2 = __commonJS({
 
 // node_modules/firebase-admin/node_modules/google-auth-library/build/src/crypto/crypto.js
 var require_crypto3 = __commonJS({
-  "node_modules/firebase-admin/node_modules/google-auth-library/build/src/crypto/crypto.js"(exports) {
+  "node_modules/firebase-admin/node_modules/google-auth-library/build/src/crypto/crypto.js"(exports2) {
     "use strict";
-    var __createBinding = exports && exports.__createBinding || (Object.create ? (function(o, m2, k, k2) {
+    var __createBinding = exports2 && exports2.__createBinding || (Object.create ? (function(o, m2, k, k2) {
       if (k2 === void 0) k2 = k;
       var desc = Object.getOwnPropertyDescriptor(m2, k);
       if (!desc || ("get" in desc ? !m2.__esModule : desc.writable || desc.configurable)) {
@@ -11805,15 +11799,15 @@ var require_crypto3 = __commonJS({
       if (k2 === void 0) k2 = k;
       o[k2] = m2[k];
     }));
-    var __exportStar = exports && exports.__exportStar || function(m2, exports2) {
-      for (var p in m2) if (p !== "default" && !Object.prototype.hasOwnProperty.call(exports2, p)) __createBinding(exports2, m2, p);
+    var __exportStar = exports2 && exports2.__exportStar || function(m2, exports3) {
+      for (var p in m2) if (p !== "default" && !Object.prototype.hasOwnProperty.call(exports3, p)) __createBinding(exports3, m2, p);
     };
-    Object.defineProperty(exports, "__esModule", { value: true });
-    exports.createCrypto = createCrypto;
-    exports.hasBrowserCrypto = hasBrowserCrypto;
+    Object.defineProperty(exports2, "__esModule", { value: true });
+    exports2.createCrypto = createCrypto;
+    exports2.hasBrowserCrypto = hasBrowserCrypto;
     var crypto_1 = require_crypto();
     var crypto_2 = require_crypto2();
-    __exportStar(require_shared(), exports);
+    __exportStar(require_shared(), exports2);
     function createCrypto() {
       if (hasBrowserCrypto()) {
         return new crypto_1.BrowserCrypto();
@@ -11828,8 +11822,8 @@ var require_crypto3 = __commonJS({
 
 // node_modules/safe-buffer/index.js
 var require_safe_buffer = __commonJS({
-  "node_modules/safe-buffer/index.js"(exports, module) {
-    var buffer = __require("buffer");
+  "node_modules/safe-buffer/index.js"(exports2, module2) {
+    var buffer = require("buffer");
     var Buffer4 = buffer.Buffer;
     function copyProps(src, dst) {
       for (var key in src) {
@@ -11837,10 +11831,10 @@ var require_safe_buffer = __commonJS({
       }
     }
     if (Buffer4.from && Buffer4.alloc && Buffer4.allocUnsafe && Buffer4.allocUnsafeSlow) {
-      module.exports = buffer;
+      module2.exports = buffer;
     } else {
-      copyProps(buffer, exports);
-      exports.Buffer = SafeBuffer;
+      copyProps(buffer, exports2);
+      exports2.Buffer = SafeBuffer;
     }
     function SafeBuffer(arg, encodingOrOffset, length) {
       return Buffer4(arg, encodingOrOffset, length);
@@ -11886,7 +11880,7 @@ var require_safe_buffer = __commonJS({
 
 // node_modules/ecdsa-sig-formatter/src/param-bytes-for-alg.js
 var require_param_bytes_for_alg = __commonJS({
-  "node_modules/ecdsa-sig-formatter/src/param-bytes-for-alg.js"(exports, module) {
+  "node_modules/ecdsa-sig-formatter/src/param-bytes-for-alg.js"(exports2, module2) {
     "use strict";
     function getParamSize(keySize) {
       var result = (keySize / 8 | 0) + (keySize % 8 === 0 ? 0 : 1);
@@ -11904,13 +11898,13 @@ var require_param_bytes_for_alg = __commonJS({
       }
       throw new Error('Unknown algorithm "' + alg + '"');
     }
-    module.exports = getParamBytesForAlg;
+    module2.exports = getParamBytesForAlg;
   }
 });
 
 // node_modules/ecdsa-sig-formatter/src/ecdsa-sig-formatter.js
 var require_ecdsa_sig_formatter = __commonJS({
-  "node_modules/ecdsa-sig-formatter/src/ecdsa-sig-formatter.js"(exports, module) {
+  "node_modules/ecdsa-sig-formatter/src/ecdsa-sig-formatter.js"(exports2, module2) {
     "use strict";
     var Buffer4 = require_safe_buffer().Buffer;
     var getParamBytesForAlg = require_param_bytes_for_alg();
@@ -12041,7 +12035,7 @@ var require_ecdsa_sig_formatter = __commonJS({
       }
       return dst;
     }
-    module.exports = {
+    module2.exports = {
       derToJose,
       joseToDer
     };
@@ -12050,22 +12044,22 @@ var require_ecdsa_sig_formatter = __commonJS({
 
 // node_modules/firebase-admin/node_modules/google-auth-library/build/src/util.js
 var require_util2 = __commonJS({
-  "node_modules/firebase-admin/node_modules/google-auth-library/build/src/util.js"(exports) {
+  "node_modules/firebase-admin/node_modules/google-auth-library/build/src/util.js"(exports2) {
     "use strict";
-    Object.defineProperty(exports, "__esModule", { value: true });
-    exports.LRUCache = void 0;
-    exports.snakeToCamel = snakeToCamel;
-    exports.originalOrCamelOptions = originalOrCamelOptions;
-    exports.removeUndefinedValuesInObject = removeUndefinedValuesInObject;
-    exports.isValidFile = isValidFile;
-    exports.getWellKnownCertificateConfigFileLocation = getWellKnownCertificateConfigFileLocation;
-    exports.isAdcWarningSuppressed = isAdcWarningSuppressed;
-    exports.suppressAdcWarning = suppressAdcWarning;
-    exports.isFromJsonWarningSuppressed = isFromJsonWarningSuppressed;
-    exports.suppressFromJsonWarning = suppressFromJsonWarning;
-    var fs4 = __require("fs");
-    var os = __require("os");
-    var path3 = __require("path");
+    Object.defineProperty(exports2, "__esModule", { value: true });
+    exports2.LRUCache = void 0;
+    exports2.snakeToCamel = snakeToCamel;
+    exports2.originalOrCamelOptions = originalOrCamelOptions;
+    exports2.removeUndefinedValuesInObject = removeUndefinedValuesInObject;
+    exports2.isValidFile = isValidFile;
+    exports2.getWellKnownCertificateConfigFileLocation = getWellKnownCertificateConfigFileLocation;
+    exports2.isAdcWarningSuppressed = isAdcWarningSuppressed;
+    exports2.suppressAdcWarning = suppressAdcWarning;
+    exports2.isFromJsonWarningSuppressed = isFromJsonWarningSuppressed;
+    exports2.suppressFromJsonWarning = suppressFromJsonWarning;
+    var fs4 = require("fs");
+    var os = require("os");
+    var path3 = require("path");
     var WELL_KNOWN_CERTIFICATE_CONFIG_FILE = "certificate_config.json";
     var CLOUDSDK_CONFIG_DIRECTORY = "gcloud";
     function snakeToCamel(str) {
@@ -12140,7 +12134,7 @@ var require_util2 = __commonJS({
         }
       }
     };
-    exports.LRUCache = LRUCache;
+    exports2.LRUCache = LRUCache;
     function removeUndefinedValuesInObject(object) {
       Object.entries(object).forEach(([key, value]) => {
         if (value === void 0 || value === "undefined") {
@@ -12193,8 +12187,8 @@ var require_util2 = __commonJS({
 
 // node_modules/firebase-admin/node_modules/google-auth-library/package.json
 var require_package2 = __commonJS({
-  "node_modules/firebase-admin/node_modules/google-auth-library/package.json"(exports, module) {
-    module.exports = {
+  "node_modules/firebase-admin/node_modules/google-auth-library/package.json"(exports2, module2) {
+    module2.exports = {
       name: "google-auth-library",
       version: "11.4.1",
       author: "Google Inc.",
@@ -12287,32 +12281,32 @@ var require_package2 = __commonJS({
 
 // node_modules/firebase-admin/node_modules/google-auth-library/build/src/shared.cjs
 var require_shared2 = __commonJS({
-  "node_modules/firebase-admin/node_modules/google-auth-library/build/src/shared.cjs"(exports) {
+  "node_modules/firebase-admin/node_modules/google-auth-library/build/src/shared.cjs"(exports2) {
     "use strict";
-    Object.defineProperty(exports, "__esModule", { value: true });
-    exports.USER_AGENT = exports.PRODUCT_NAME = exports.pkg = void 0;
+    Object.defineProperty(exports2, "__esModule", { value: true });
+    exports2.USER_AGENT = exports2.PRODUCT_NAME = exports2.pkg = void 0;
     var pkg = require_package2();
-    exports.pkg = pkg;
+    exports2.pkg = pkg;
     var PRODUCT_NAME = "google-api-nodejs-client";
-    exports.PRODUCT_NAME = PRODUCT_NAME;
+    exports2.PRODUCT_NAME = PRODUCT_NAME;
     var USER_AGENT2 = `${PRODUCT_NAME}/${pkg.version}`;
-    exports.USER_AGENT = USER_AGENT2;
+    exports2.USER_AGENT = USER_AGENT2;
   }
 });
 
 // node_modules/firebase-admin/node_modules/google-auth-library/build/src/auth/authclient.js
 var require_authclient = __commonJS({
-  "node_modules/firebase-admin/node_modules/google-auth-library/build/src/auth/authclient.js"(exports) {
+  "node_modules/firebase-admin/node_modules/google-auth-library/build/src/auth/authclient.js"(exports2) {
     "use strict";
-    Object.defineProperty(exports, "__esModule", { value: true });
-    exports.AuthClient = exports.DEFAULT_EAGER_REFRESH_THRESHOLD_MILLIS = exports.DEFAULT_UNIVERSE = void 0;
-    var events_1 = __require("events");
+    Object.defineProperty(exports2, "__esModule", { value: true });
+    exports2.AuthClient = exports2.DEFAULT_EAGER_REFRESH_THRESHOLD_MILLIS = exports2.DEFAULT_UNIVERSE = void 0;
+    var events_1 = require("events");
     var gaxios_1 = require_src2();
     var util_1 = require_util2();
     var google_logging_utils_1 = require_src3();
     var shared_cjs_1 = require_shared2();
-    exports.DEFAULT_UNIVERSE = "googleapis.com";
-    exports.DEFAULT_EAGER_REFRESH_THRESHOLD_MILLIS = 5 * 60 * 1e3;
+    exports2.DEFAULT_UNIVERSE = "googleapis.com";
+    exports2.DEFAULT_EAGER_REFRESH_THRESHOLD_MILLIS = 5 * 60 * 1e3;
     var AuthClient = class _AuthClient extends events_1.EventEmitter {
       apiKey;
       projectId;
@@ -12326,9 +12320,9 @@ var require_authclient = __commonJS({
        */
       transporter;
       credentials = {};
-      eagerRefreshThresholdMillis = exports.DEFAULT_EAGER_REFRESH_THRESHOLD_MILLIS;
+      eagerRefreshThresholdMillis = exports2.DEFAULT_EAGER_REFRESH_THRESHOLD_MILLIS;
       forceRefreshOnFailure = false;
-      universeDomain = exports.DEFAULT_UNIVERSE;
+      universeDomain = exports2.DEFAULT_UNIVERSE;
       /**
        * Symbols that can be added to GaxiosOptions to specify the method name that is
        * making an RPC call, for logging purposes, as well as a string ID that can be
@@ -12343,7 +12337,7 @@ var require_authclient = __commonJS({
         this.projectId = options.get("project_id") ?? null;
         this.quotaProjectId = options.get("quota_project_id");
         this.credentials = options.get("credentials") ?? {};
-        this.universeDomain = options.get("universe_domain") ?? exports.DEFAULT_UNIVERSE;
+        this.universeDomain = options.get("universe_domain") ?? exports2.DEFAULT_UNIVERSE;
         this.transporter = opts.transporter ?? new gaxios_1.Gaxios(opts.transporterOptions);
         if (options.get("useAuthRequestParameters") !== false) {
           this.transporter.interceptors.request.add(_AuthClient.DEFAULT_REQUEST_INTERCEPTOR);
@@ -12531,16 +12525,16 @@ var require_authclient = __commonJS({
         };
       }
     };
-    exports.AuthClient = AuthClient;
+    exports2.AuthClient = AuthClient;
   }
 });
 
 // node_modules/firebase-admin/node_modules/google-auth-library/build/src/auth/loginticket.js
 var require_loginticket = __commonJS({
-  "node_modules/firebase-admin/node_modules/google-auth-library/build/src/auth/loginticket.js"(exports) {
+  "node_modules/firebase-admin/node_modules/google-auth-library/build/src/auth/loginticket.js"(exports2) {
     "use strict";
-    Object.defineProperty(exports, "__esModule", { value: true });
-    exports.LoginTicket = void 0;
+    Object.defineProperty(exports2, "__esModule", { value: true });
+    exports2.LoginTicket = void 0;
     var LoginTicket = class {
       envelope;
       payload;
@@ -12583,19 +12577,19 @@ var require_loginticket = __commonJS({
         return { envelope: this.getEnvelope(), payload: this.getPayload() };
       }
     };
-    exports.LoginTicket = LoginTicket;
+    exports2.LoginTicket = LoginTicket;
   }
 });
 
 // node_modules/firebase-admin/node_modules/google-auth-library/build/src/auth/oauth2client.js
 var require_oauth2client = __commonJS({
-  "node_modules/firebase-admin/node_modules/google-auth-library/build/src/auth/oauth2client.js"(exports) {
+  "node_modules/firebase-admin/node_modules/google-auth-library/build/src/auth/oauth2client.js"(exports2) {
     "use strict";
-    Object.defineProperty(exports, "__esModule", { value: true });
-    exports.OAuth2Client = exports.ClientAuthentication = exports.CertificateFormat = exports.CodeChallengeMethod = void 0;
+    Object.defineProperty(exports2, "__esModule", { value: true });
+    exports2.OAuth2Client = exports2.ClientAuthentication = exports2.CertificateFormat = exports2.CodeChallengeMethod = void 0;
     var gaxios_1 = require_src2();
-    var querystring = __require("querystring");
-    var stream = __require("stream");
+    var querystring = require("querystring");
+    var stream = require("stream");
     var formatEcdsa = require_ecdsa_sig_formatter();
     var util_1 = require_util2();
     var crypto_1 = require_crypto3();
@@ -12605,18 +12599,18 @@ var require_oauth2client = __commonJS({
     (function(CodeChallengeMethod2) {
       CodeChallengeMethod2["Plain"] = "plain";
       CodeChallengeMethod2["S256"] = "S256";
-    })(CodeChallengeMethod || (exports.CodeChallengeMethod = CodeChallengeMethod = {}));
+    })(CodeChallengeMethod || (exports2.CodeChallengeMethod = CodeChallengeMethod = {}));
     var CertificateFormat;
     (function(CertificateFormat2) {
       CertificateFormat2["PEM"] = "PEM";
       CertificateFormat2["JWK"] = "JWK";
-    })(CertificateFormat || (exports.CertificateFormat = CertificateFormat = {}));
+    })(CertificateFormat || (exports2.CertificateFormat = CertificateFormat = {}));
     var ClientAuthentication;
     (function(ClientAuthentication2) {
       ClientAuthentication2["ClientSecretPost"] = "ClientSecretPost";
       ClientAuthentication2["ClientSecretBasic"] = "ClientSecretBasic";
       ClientAuthentication2["None"] = "None";
-    })(ClientAuthentication || (exports.ClientAuthentication = ClientAuthentication = {}));
+    })(ClientAuthentication || (exports2.ClientAuthentication = ClientAuthentication = {}));
     var DEFAULT_ENDPOINTS = {
       tokenInfoUrl: "https://oauth2.googleapis.com/tokeninfo",
       oauth2AuthBaseUrl: "https://accounts.google.com/o/oauth2/v2/auth",
@@ -13292,16 +13286,16 @@ var require_oauth2client = __commonJS({
         return expiryDate ? expiryDate <= (/* @__PURE__ */ new Date()).getTime() + this.eagerRefreshThresholdMillis : false;
       }
     };
-    exports.OAuth2Client = OAuth2Client;
+    exports2.OAuth2Client = OAuth2Client;
   }
 });
 
 // node_modules/firebase-admin/node_modules/google-auth-library/build/src/auth/computeclient.js
 var require_computeclient = __commonJS({
-  "node_modules/firebase-admin/node_modules/google-auth-library/build/src/auth/computeclient.js"(exports) {
+  "node_modules/firebase-admin/node_modules/google-auth-library/build/src/auth/computeclient.js"(exports2) {
     "use strict";
-    Object.defineProperty(exports, "__esModule", { value: true });
-    exports.Compute = void 0;
+    Object.defineProperty(exports2, "__esModule", { value: true });
+    exports2.Compute = void 0;
     var gaxios_1 = require_src2();
     var gcpMetadata = require_src4();
     var oauth2client_1 = require_oauth2client();
@@ -13384,16 +13378,16 @@ var require_computeclient = __commonJS({
         }
       }
     };
-    exports.Compute = Compute;
+    exports2.Compute = Compute;
   }
 });
 
 // node_modules/firebase-admin/node_modules/google-auth-library/build/src/auth/idtokenclient.js
 var require_idtokenclient = __commonJS({
-  "node_modules/firebase-admin/node_modules/google-auth-library/build/src/auth/idtokenclient.js"(exports) {
+  "node_modules/firebase-admin/node_modules/google-auth-library/build/src/auth/idtokenclient.js"(exports2) {
     "use strict";
-    Object.defineProperty(exports, "__esModule", { value: true });
-    exports.IdTokenClient = void 0;
+    Object.defineProperty(exports2, "__esModule", { value: true });
+    exports2.IdTokenClient = void 0;
     var oauth2client_1 = require_oauth2client();
     var IdTokenClient = class extends oauth2client_1.OAuth2Client {
       targetAudience;
@@ -13430,18 +13424,18 @@ var require_idtokenclient = __commonJS({
         }
       }
     };
-    exports.IdTokenClient = IdTokenClient;
+    exports2.IdTokenClient = IdTokenClient;
   }
 });
 
 // node_modules/firebase-admin/node_modules/google-auth-library/build/src/auth/envDetect.js
 var require_envDetect = __commonJS({
-  "node_modules/firebase-admin/node_modules/google-auth-library/build/src/auth/envDetect.js"(exports) {
+  "node_modules/firebase-admin/node_modules/google-auth-library/build/src/auth/envDetect.js"(exports2) {
     "use strict";
-    Object.defineProperty(exports, "__esModule", { value: true });
-    exports.GCPEnv = void 0;
-    exports.clear = clear;
-    exports.getEnv = getEnv;
+    Object.defineProperty(exports2, "__esModule", { value: true });
+    exports2.GCPEnv = void 0;
+    exports2.clear = clear;
+    exports2.getEnv = getEnv;
     var gcpMetadata = require_src4();
     var GCPEnv;
     (function(GCPEnv2) {
@@ -13452,7 +13446,7 @@ var require_envDetect = __commonJS({
       GCPEnv2["CLOUD_RUN"] = "CLOUD_RUN";
       GCPEnv2["CLOUD_RUN_JOBS"] = "CLOUD_RUN_JOBS";
       GCPEnv2["NONE"] = "NONE";
-    })(GCPEnv || (exports.GCPEnv = GCPEnv = {}));
+    })(GCPEnv || (exports2.GCPEnv = GCPEnv = {}));
     var envPromise;
     function clear() {
       envPromise = void 0;
@@ -13513,10 +13507,10 @@ var require_envDetect = __commonJS({
 
 // node_modules/jws/lib/data-stream.js
 var require_data_stream = __commonJS({
-  "node_modules/jws/lib/data-stream.js"(exports, module) {
+  "node_modules/jws/lib/data-stream.js"(exports2, module2) {
     var Buffer4 = require_safe_buffer().Buffer;
-    var Stream3 = __require("stream");
-    var util = __require("util");
+    var Stream3 = require("stream");
+    var util = require("util");
     function DataStream(data) {
       this.buffer = null;
       this.writable = true;
@@ -13555,17 +13549,17 @@ var require_data_stream = __commonJS({
       this.writable = false;
       this.readable = false;
     };
-    module.exports = DataStream;
+    module2.exports = DataStream;
   }
 });
 
 // node_modules/buffer-equal-constant-time/index.js
 var require_buffer_equal_constant_time = __commonJS({
-  "node_modules/buffer-equal-constant-time/index.js"(exports, module) {
+  "node_modules/buffer-equal-constant-time/index.js"(exports2, module2) {
     "use strict";
-    var Buffer4 = __require("buffer").Buffer;
-    var SlowBuffer = __require("buffer").SlowBuffer;
-    module.exports = bufferEq;
+    var Buffer4 = require("buffer").Buffer;
+    var SlowBuffer = require("buffer").SlowBuffer;
+    module2.exports = bufferEq;
     function bufferEq(a, b) {
       if (!Buffer4.isBuffer(a) || !Buffer4.isBuffer(b)) {
         return false;
@@ -13595,11 +13589,11 @@ var require_buffer_equal_constant_time = __commonJS({
 
 // node_modules/jwa/index.js
 var require_jwa = __commonJS({
-  "node_modules/jwa/index.js"(exports, module) {
+  "node_modules/jwa/index.js"(exports2, module2) {
     var Buffer4 = require_safe_buffer().Buffer;
-    var crypto3 = __require("crypto");
+    var crypto3 = require("crypto");
     var formatEcdsa = require_ecdsa_sig_formatter();
-    var util = __require("util");
+    var util = require("util");
     var MSG_INVALID_ALGORITHM = '"%s" is not a valid algorithm.\n  Supported algorithms are:\n  "HS256", "HS384", "HS512", "RS256", "RS384", "RS512", "PS256", "PS384", "PS512", "ES256", "ES384", "ES512" and "none".';
     var MSG_INVALID_SECRET = "secret must be a string or buffer";
     var MSG_INVALID_VERIFIER_KEY = "key must be a string or a buffer";
@@ -13789,7 +13783,7 @@ var require_jwa = __commonJS({
         return signature === "";
       };
     }
-    module.exports = function jwa(algorithm) {
+    module2.exports = function jwa(algorithm) {
       var signerFactories = {
         hs: createHmacSigner,
         rs: createKeySigner,
@@ -13819,9 +13813,9 @@ var require_jwa = __commonJS({
 
 // node_modules/jws/lib/tostring.js
 var require_tostring = __commonJS({
-  "node_modules/jws/lib/tostring.js"(exports, module) {
-    var Buffer4 = __require("buffer").Buffer;
-    module.exports = function toString(obj) {
+  "node_modules/jws/lib/tostring.js"(exports2, module2) {
+    var Buffer4 = require("buffer").Buffer;
+    module2.exports = function toString(obj) {
       if (typeof obj === "string")
         return obj;
       if (typeof obj === "number" || Buffer4.isBuffer(obj))
@@ -13833,13 +13827,13 @@ var require_tostring = __commonJS({
 
 // node_modules/jws/lib/sign-stream.js
 var require_sign_stream = __commonJS({
-  "node_modules/jws/lib/sign-stream.js"(exports, module) {
+  "node_modules/jws/lib/sign-stream.js"(exports2, module2) {
     var Buffer4 = require_safe_buffer().Buffer;
     var DataStream = require_data_stream();
     var jwa = require_jwa();
-    var Stream3 = __require("stream");
+    var Stream3 = require("stream");
     var toString = require_tostring();
-    var util = __require("util");
+    var util = require("util");
     function base64url(string, encoding) {
       return Buffer4.from(string, encoding).toString("base64").replace(/=/g, "").replace(/\+/g, "-").replace(/\//g, "_");
     }
@@ -13902,19 +13896,19 @@ var require_sign_stream = __commonJS({
       }
     };
     SignStream.sign = jwsSign;
-    module.exports = SignStream;
+    module2.exports = SignStream;
   }
 });
 
 // node_modules/jws/lib/verify-stream.js
 var require_verify_stream = __commonJS({
-  "node_modules/jws/lib/verify-stream.js"(exports, module) {
+  "node_modules/jws/lib/verify-stream.js"(exports2, module2) {
     var Buffer4 = require_safe_buffer().Buffer;
     var DataStream = require_data_stream();
     var jwa = require_jwa();
-    var Stream3 = __require("stream");
+    var Stream3 = require("stream");
     var toString = require_tostring();
-    var util = __require("util");
+    var util = require("util");
     var JWS_REGEX = /^[a-zA-Z0-9\-_]+?\.[a-zA-Z0-9\-_]+?\.([a-zA-Z0-9\-_]+)?$/;
     function isObject2(thing) {
       return Object.prototype.toString.call(thing) === "[object Object]";
@@ -14017,13 +14011,13 @@ var require_verify_stream = __commonJS({
     VerifyStream.decode = jwsDecode;
     VerifyStream.isValid = isValidJws;
     VerifyStream.verify = jwsVerify;
-    module.exports = VerifyStream;
+    module2.exports = VerifyStream;
   }
 });
 
 // node_modules/jws/index.js
 var require_jws = __commonJS({
-  "node_modules/jws/index.js"(exports) {
+  "node_modules/jws/index.js"(exports2) {
     var SignStream = require_sign_stream();
     var VerifyStream = require_verify_stream();
     var ALGORITHMS = [
@@ -14040,15 +14034,15 @@ var require_jws = __commonJS({
       "ES384",
       "ES512"
     ];
-    exports.ALGORITHMS = ALGORITHMS;
-    exports.sign = SignStream.sign;
-    exports.verify = VerifyStream.verify;
-    exports.decode = VerifyStream.decode;
-    exports.isValid = VerifyStream.isValid;
-    exports.createSign = function createSign(opts) {
+    exports2.ALGORITHMS = ALGORITHMS;
+    exports2.sign = SignStream.sign;
+    exports2.verify = VerifyStream.verify;
+    exports2.decode = VerifyStream.decode;
+    exports2.isValid = VerifyStream.isValid;
+    exports2.createSign = function createSign(opts) {
       return new SignStream(opts);
     };
-    exports.createVerify = function createVerify(opts) {
+    exports2.createVerify = function createVerify(opts) {
       return new VerifyStream(opts);
     };
   }
@@ -14056,11 +14050,11 @@ var require_jws = __commonJS({
 
 // node_modules/firebase-admin/node_modules/google-auth-library/build/src/gtoken/jwsSign.js
 var require_jwsSign = __commonJS({
-  "node_modules/firebase-admin/node_modules/google-auth-library/build/src/gtoken/jwsSign.js"(exports) {
+  "node_modules/firebase-admin/node_modules/google-auth-library/build/src/gtoken/jwsSign.js"(exports2) {
     "use strict";
-    Object.defineProperty(exports, "__esModule", { value: true });
-    exports.buildPayloadForJwsSign = buildPayloadForJwsSign;
-    exports.getJwsSign = getJwsSign;
+    Object.defineProperty(exports2, "__esModule", { value: true });
+    exports2.buildPayloadForJwsSign = buildPayloadForJwsSign;
+    exports2.getJwsSign = getJwsSign;
     var jws_1 = require_jws();
     var ALG_RS256 = "RS256";
     var GOOGLE_TOKEN_URL = "https://oauth2.googleapis.com/token";
@@ -14090,10 +14084,10 @@ var require_jwsSign = __commonJS({
 
 // node_modules/firebase-admin/node_modules/google-auth-library/build/src/gtoken/getToken.js
 var require_getToken = __commonJS({
-  "node_modules/firebase-admin/node_modules/google-auth-library/build/src/gtoken/getToken.js"(exports) {
+  "node_modules/firebase-admin/node_modules/google-auth-library/build/src/gtoken/getToken.js"(exports2) {
     "use strict";
-    Object.defineProperty(exports, "__esModule", { value: true });
-    exports.getToken = getToken;
+    Object.defineProperty(exports2, "__esModule", { value: true });
+    exports2.getToken = getToken;
     var jwsSign_1 = require_jwsSign();
     var GOOGLE_TOKEN_URL = "https://oauth2.googleapis.com/token";
     var GOOGLE_GRANT_TYPE = "urn:ietf:params:oauth:grant-type:jwt-bearer";
@@ -14134,10 +14128,10 @@ var require_getToken = __commonJS({
 
 // node_modules/firebase-admin/node_modules/google-auth-library/build/src/gtoken/errorWithCode.js
 var require_errorWithCode = __commonJS({
-  "node_modules/firebase-admin/node_modules/google-auth-library/build/src/gtoken/errorWithCode.js"(exports) {
+  "node_modules/firebase-admin/node_modules/google-auth-library/build/src/gtoken/errorWithCode.js"(exports2) {
     "use strict";
-    Object.defineProperty(exports, "__esModule", { value: true });
-    exports.ErrorWithCode = void 0;
+    Object.defineProperty(exports2, "__esModule", { value: true });
+    exports2.ErrorWithCode = void 0;
     var ErrorWithCode = class extends Error {
       code;
       constructor(message2, code) {
@@ -14145,19 +14139,19 @@ var require_errorWithCode = __commonJS({
         this.code = code;
       }
     };
-    exports.ErrorWithCode = ErrorWithCode;
+    exports2.ErrorWithCode = ErrorWithCode;
   }
 });
 
 // node_modules/firebase-admin/node_modules/google-auth-library/build/src/gtoken/getCredentials.js
 var require_getCredentials = __commonJS({
-  "node_modules/firebase-admin/node_modules/google-auth-library/build/src/gtoken/getCredentials.js"(exports) {
+  "node_modules/firebase-admin/node_modules/google-auth-library/build/src/gtoken/getCredentials.js"(exports2) {
     "use strict";
-    Object.defineProperty(exports, "__esModule", { value: true });
-    exports.getCredentials = getCredentials;
-    var path3 = __require("path");
-    var fs4 = __require("fs");
-    var util_1 = __require("util");
+    Object.defineProperty(exports2, "__esModule", { value: true });
+    exports2.getCredentials = getCredentials;
+    var path3 = require("path");
+    var fs4 = require("fs");
+    var util_1 = require("util");
     var errorWithCode_1 = require_errorWithCode();
     var readFile = fs4.readFile ? (0, util_1.promisify)(fs4.readFile) : async () => {
       throw new errorWithCode_1.ErrorWithCode("use key rather than keyFile.", "MISSING_CREDENTIALS");
@@ -14259,10 +14253,10 @@ var require_getCredentials = __commonJS({
 
 // node_modules/firebase-admin/node_modules/google-auth-library/build/src/gtoken/tokenHandler.js
 var require_tokenHandler = __commonJS({
-  "node_modules/firebase-admin/node_modules/google-auth-library/build/src/gtoken/tokenHandler.js"(exports) {
+  "node_modules/firebase-admin/node_modules/google-auth-library/build/src/gtoken/tokenHandler.js"(exports2) {
     "use strict";
-    Object.defineProperty(exports, "__esModule", { value: true });
-    exports.TokenHandler = void 0;
+    Object.defineProperty(exports2, "__esModule", { value: true });
+    exports2.TokenHandler = void 0;
     var getToken_1 = require_getToken();
     var getCredentials_1 = require_getCredentials();
     var authclient_1 = require_authclient();
@@ -14351,16 +14345,16 @@ var require_tokenHandler = __commonJS({
         }
       }
     };
-    exports.TokenHandler = TokenHandler;
+    exports2.TokenHandler = TokenHandler;
   }
 });
 
 // node_modules/firebase-admin/node_modules/google-auth-library/build/src/gtoken/revokeToken.js
 var require_revokeToken = __commonJS({
-  "node_modules/firebase-admin/node_modules/google-auth-library/build/src/gtoken/revokeToken.js"(exports) {
+  "node_modules/firebase-admin/node_modules/google-auth-library/build/src/gtoken/revokeToken.js"(exports2) {
     "use strict";
-    Object.defineProperty(exports, "__esModule", { value: true });
-    exports.revokeToken = revokeToken;
+    Object.defineProperty(exports2, "__esModule", { value: true });
+    exports2.revokeToken = revokeToken;
     var GOOGLE_REVOKE_TOKEN_URL = "https://oauth2.googleapis.com/revoke?token=";
     var DEFAULT_RETRY_VALUE = true;
     async function revokeToken(accessToken, transporter) {
@@ -14375,10 +14369,10 @@ var require_revokeToken = __commonJS({
 
 // node_modules/firebase-admin/node_modules/google-auth-library/build/src/gtoken/googleToken.js
 var require_googleToken = __commonJS({
-  "node_modules/firebase-admin/node_modules/google-auth-library/build/src/gtoken/googleToken.js"(exports) {
+  "node_modules/firebase-admin/node_modules/google-auth-library/build/src/gtoken/googleToken.js"(exports2) {
     "use strict";
-    Object.defineProperty(exports, "__esModule", { value: true });
-    exports.GoogleToken = void 0;
+    Object.defineProperty(exports2, "__esModule", { value: true });
+    exports2.GoogleToken = void 0;
     var gaxios_1 = require_src2();
     var tokenHandler_1 = require_tokenHandler();
     var revokeToken_1 = require_revokeToken();
@@ -14475,16 +14469,16 @@ var require_googleToken = __commonJS({
         return this.tokenOptions;
       }
     };
-    exports.GoogleToken = GoogleToken;
+    exports2.GoogleToken = GoogleToken;
   }
 });
 
 // node_modules/firebase-admin/node_modules/google-auth-library/build/src/auth/jwtaccess.js
 var require_jwtaccess = __commonJS({
-  "node_modules/firebase-admin/node_modules/google-auth-library/build/src/auth/jwtaccess.js"(exports) {
+  "node_modules/firebase-admin/node_modules/google-auth-library/build/src/auth/jwtaccess.js"(exports2) {
     "use strict";
-    Object.defineProperty(exports, "__esModule", { value: true });
-    exports.JWTAccess = void 0;
+    Object.defineProperty(exports2, "__esModule", { value: true });
+    exports2.JWTAccess = void 0;
     var jws = require_jws();
     var util_1 = require_util2();
     var DEFAULT_HEADER = {
@@ -14655,16 +14649,16 @@ var require_jwtaccess = __commonJS({
         });
       }
     };
-    exports.JWTAccess = JWTAccess;
+    exports2.JWTAccess = JWTAccess;
   }
 });
 
 // node_modules/firebase-admin/node_modules/google-auth-library/build/src/auth/jwtclient.js
 var require_jwtclient = __commonJS({
-  "node_modules/firebase-admin/node_modules/google-auth-library/build/src/auth/jwtclient.js"(exports) {
+  "node_modules/firebase-admin/node_modules/google-auth-library/build/src/auth/jwtclient.js"(exports2) {
     "use strict";
-    Object.defineProperty(exports, "__esModule", { value: true });
-    exports.JWT = void 0;
+    Object.defineProperty(exports2, "__esModule", { value: true });
+    exports2.JWT = void 0;
     var googleToken_1 = require_googleToken();
     var getCredentials_1 = require_getCredentials();
     var jwtaccess_1 = require_jwtaccess();
@@ -15003,19 +14997,19 @@ var require_jwtclient = __commonJS({
         throw new Error("A key or a keyFile must be provided to getCredentials.");
       }
     };
-    exports.JWT = JWT;
+    exports2.JWT = JWT;
   }
 });
 
 // node_modules/firebase-admin/node_modules/google-auth-library/build/src/auth/refreshclient.js
 var require_refreshclient = __commonJS({
-  "node_modules/firebase-admin/node_modules/google-auth-library/build/src/auth/refreshclient.js"(exports) {
+  "node_modules/firebase-admin/node_modules/google-auth-library/build/src/auth/refreshclient.js"(exports2) {
     "use strict";
-    Object.defineProperty(exports, "__esModule", { value: true });
-    exports.UserRefreshClient = exports.USER_REFRESH_ACCOUNT_TYPE = void 0;
+    Object.defineProperty(exports2, "__esModule", { value: true });
+    exports2.UserRefreshClient = exports2.USER_REFRESH_ACCOUNT_TYPE = void 0;
     var oauth2client_1 = require_oauth2client();
     var authclient_1 = require_authclient();
-    exports.USER_REFRESH_ACCOUNT_TYPE = "authorized_user";
+    exports2.USER_REFRESH_ACCOUNT_TYPE = "authorized_user";
     var UserRefreshClient = class _UserRefreshClient extends oauth2client_1.OAuth2Client {
       // TODO: refactor tests to make this private
       // In a future gts release, the _propertyName rule will be lifted.
@@ -15131,20 +15125,20 @@ var require_refreshclient = __commonJS({
         return client;
       }
     };
-    exports.UserRefreshClient = UserRefreshClient;
+    exports2.UserRefreshClient = UserRefreshClient;
   }
 });
 
 // node_modules/firebase-admin/node_modules/google-auth-library/build/src/auth/impersonated.js
 var require_impersonated = __commonJS({
-  "node_modules/firebase-admin/node_modules/google-auth-library/build/src/auth/impersonated.js"(exports) {
+  "node_modules/firebase-admin/node_modules/google-auth-library/build/src/auth/impersonated.js"(exports2) {
     "use strict";
-    Object.defineProperty(exports, "__esModule", { value: true });
-    exports.Impersonated = exports.IMPERSONATED_ACCOUNT_TYPE = void 0;
+    Object.defineProperty(exports2, "__esModule", { value: true });
+    exports2.Impersonated = exports2.IMPERSONATED_ACCOUNT_TYPE = void 0;
     var oauth2client_1 = require_oauth2client();
     var gaxios_1 = require_src2();
     var util_1 = require_util2();
-    exports.IMPERSONATED_ACCOUNT_TYPE = "impersonated_service_account";
+    exports2.IMPERSONATED_ACCOUNT_TYPE = "impersonated_service_account";
     var Impersonated = class _Impersonated extends oauth2client_1.OAuth2Client {
       sourceClient;
       targetPrincipal;
@@ -15310,17 +15304,17 @@ var require_impersonated = __commonJS({
         return res.data.token;
       }
     };
-    exports.Impersonated = Impersonated;
+    exports2.Impersonated = Impersonated;
   }
 });
 
 // node_modules/firebase-admin/node_modules/google-auth-library/build/src/auth/oauth2common.js
 var require_oauth2common = __commonJS({
-  "node_modules/firebase-admin/node_modules/google-auth-library/build/src/auth/oauth2common.js"(exports) {
+  "node_modules/firebase-admin/node_modules/google-auth-library/build/src/auth/oauth2common.js"(exports2) {
     "use strict";
-    Object.defineProperty(exports, "__esModule", { value: true });
-    exports.OAuthClientAuthHandler = void 0;
-    exports.getErrorFromOAuthErrorResponse = getErrorFromOAuthErrorResponse;
+    Object.defineProperty(exports2, "__esModule", { value: true });
+    exports2.OAuthClientAuthHandler = void 0;
+    exports2.getErrorFromOAuthErrorResponse = getErrorFromOAuthErrorResponse;
     var gaxios_1 = require_src2();
     var crypto_1 = require_crypto3();
     var METHODS_SUPPORTING_REQUEST_BODY = ["PUT", "POST", "PATCH"];
@@ -15429,7 +15423,7 @@ var require_oauth2common = __commonJS({
         };
       }
     };
-    exports.OAuthClientAuthHandler = OAuthClientAuthHandler;
+    exports2.OAuthClientAuthHandler = OAuthClientAuthHandler;
     function getErrorFromOAuthErrorResponse(resp, err) {
       const errorCode = resp.error;
       const errorDescription = resp.error_description;
@@ -15464,10 +15458,10 @@ var require_oauth2common = __commonJS({
 
 // node_modules/firebase-admin/node_modules/google-auth-library/build/src/auth/stscredentials.js
 var require_stscredentials = __commonJS({
-  "node_modules/firebase-admin/node_modules/google-auth-library/build/src/auth/stscredentials.js"(exports) {
+  "node_modules/firebase-admin/node_modules/google-auth-library/build/src/auth/stscredentials.js"(exports2) {
     "use strict";
-    Object.defineProperty(exports, "__esModule", { value: true });
-    exports.StsCredentials = void 0;
+    Object.defineProperty(exports2, "__esModule", { value: true });
+    exports2.StsCredentials = void 0;
     var gaxios_1 = require_src2();
     var authclient_1 = require_authclient();
     var oauth2common_1 = require_oauth2common();
@@ -15546,18 +15540,18 @@ var require_stscredentials = __commonJS({
         }
       }
     };
-    exports.StsCredentials = StsCredentials;
+    exports2.StsCredentials = StsCredentials;
   }
 });
 
 // node_modules/firebase-admin/node_modules/google-auth-library/build/src/auth/baseexternalclient.js
 var require_baseexternalclient = __commonJS({
-  "node_modules/firebase-admin/node_modules/google-auth-library/build/src/auth/baseexternalclient.js"(exports) {
+  "node_modules/firebase-admin/node_modules/google-auth-library/build/src/auth/baseexternalclient.js"(exports2) {
     "use strict";
-    Object.defineProperty(exports, "__esModule", { value: true });
-    exports.BaseExternalAccountClient = exports.CLOUD_RESOURCE_MANAGER = exports.EXTERNAL_ACCOUNT_TYPE = exports.EXPIRATION_TIME_OFFSET = void 0;
+    Object.defineProperty(exports2, "__esModule", { value: true });
+    exports2.BaseExternalAccountClient = exports2.CLOUD_RESOURCE_MANAGER = exports2.EXTERNAL_ACCOUNT_TYPE = exports2.EXPIRATION_TIME_OFFSET = void 0;
     var gaxios_1 = require_src2();
-    var stream = __require("stream");
+    var stream = require("stream");
     var authclient_1 = require_authclient();
     var sts = require_stscredentials();
     var util_1 = require_util2();
@@ -15566,9 +15560,9 @@ var require_baseexternalclient = __commonJS({
     var STS_REQUEST_TOKEN_TYPE = "urn:ietf:params:oauth:token-type:access_token";
     var DEFAULT_OAUTH_SCOPE = "https://www.googleapis.com/auth/cloud-platform";
     var DEFAULT_TOKEN_LIFESPAN = 3600;
-    exports.EXPIRATION_TIME_OFFSET = 5 * 60 * 1e3;
-    exports.EXTERNAL_ACCOUNT_TYPE = "external_account";
-    exports.CLOUD_RESOURCE_MANAGER = "https://cloudresourcemanager.googleapis.com/v1/projects/";
+    exports2.EXPIRATION_TIME_OFFSET = 5 * 60 * 1e3;
+    exports2.EXTERNAL_ACCOUNT_TYPE = "external_account";
+    exports2.CLOUD_RESOURCE_MANAGER = "https://cloudresourcemanager.googleapis.com/v1/projects/";
     var WORKFORCE_AUDIENCE_PATTERN = "//iam\\.googleapis\\.com/locations/[^/]+/workforcePools/[^/]+/providers/.+";
     var DEFAULT_TOKEN_URL = "https://sts.{universeDomain}/v1/token";
     var BaseExternalAccountClient = class _BaseExternalAccountClient extends authclient_1.AuthClient {
@@ -15613,8 +15607,8 @@ var require_baseexternalclient = __commonJS({
         super(options);
         const opts = (0, util_1.originalOrCamelOptions)(options);
         const type = opts.get("type");
-        if (type && type !== exports.EXTERNAL_ACCOUNT_TYPE) {
-          throw new Error(`Expected "${exports.EXTERNAL_ACCOUNT_TYPE}" type but received "${options.type}"`);
+        if (type && type !== exports2.EXTERNAL_ACCOUNT_TYPE) {
+          throw new Error(`Expected "${exports2.EXTERNAL_ACCOUNT_TYPE}" type but received "${options.type}"`);
         }
         const clientId = opts.get("client_id");
         const clientSecret = opts.get("client_secret");
@@ -15925,18 +15919,18 @@ var require_baseexternalclient = __commonJS({
         return this.tokenUrl;
       }
     };
-    exports.BaseExternalAccountClient = BaseExternalAccountClient;
+    exports2.BaseExternalAccountClient = BaseExternalAccountClient;
   }
 });
 
 // node_modules/firebase-admin/node_modules/google-auth-library/build/src/auth/filesubjecttokensupplier.js
 var require_filesubjecttokensupplier = __commonJS({
-  "node_modules/firebase-admin/node_modules/google-auth-library/build/src/auth/filesubjecttokensupplier.js"(exports) {
+  "node_modules/firebase-admin/node_modules/google-auth-library/build/src/auth/filesubjecttokensupplier.js"(exports2) {
     "use strict";
-    Object.defineProperty(exports, "__esModule", { value: true });
-    exports.FileSubjectTokenSupplier = void 0;
-    var util_1 = __require("util");
-    var fs4 = __require("fs");
+    Object.defineProperty(exports2, "__esModule", { value: true });
+    exports2.FileSubjectTokenSupplier = void 0;
+    var util_1 = require("util");
+    var fs4 = require("fs");
     var readFile = (0, util_1.promisify)(fs4.readFile ?? (() => {
     }));
     var realpath = (0, util_1.promisify)(fs4.realpath ?? (() => {
@@ -15990,16 +15984,16 @@ var require_filesubjecttokensupplier = __commonJS({
         return subjectToken;
       }
     };
-    exports.FileSubjectTokenSupplier = FileSubjectTokenSupplier;
+    exports2.FileSubjectTokenSupplier = FileSubjectTokenSupplier;
   }
 });
 
 // node_modules/firebase-admin/node_modules/google-auth-library/build/src/auth/urlsubjecttokensupplier.js
 var require_urlsubjecttokensupplier = __commonJS({
-  "node_modules/firebase-admin/node_modules/google-auth-library/build/src/auth/urlsubjecttokensupplier.js"(exports) {
+  "node_modules/firebase-admin/node_modules/google-auth-library/build/src/auth/urlsubjecttokensupplier.js"(exports2) {
     "use strict";
-    Object.defineProperty(exports, "__esModule", { value: true });
-    exports.UrlSubjectTokenSupplier = void 0;
+    Object.defineProperty(exports2, "__esModule", { value: true });
+    exports2.UrlSubjectTokenSupplier = void 0;
     var authclient_1 = require_authclient();
     var UrlSubjectTokenSupplier = class {
       url;
@@ -16048,35 +16042,35 @@ var require_urlsubjecttokensupplier = __commonJS({
         return subjectToken;
       }
     };
-    exports.UrlSubjectTokenSupplier = UrlSubjectTokenSupplier;
+    exports2.UrlSubjectTokenSupplier = UrlSubjectTokenSupplier;
   }
 });
 
 // node_modules/firebase-admin/node_modules/google-auth-library/build/src/auth/certificatesubjecttokensupplier.js
 var require_certificatesubjecttokensupplier = __commonJS({
-  "node_modules/firebase-admin/node_modules/google-auth-library/build/src/auth/certificatesubjecttokensupplier.js"(exports) {
+  "node_modules/firebase-admin/node_modules/google-auth-library/build/src/auth/certificatesubjecttokensupplier.js"(exports2) {
     "use strict";
-    Object.defineProperty(exports, "__esModule", { value: true });
-    exports.CertificateSubjectTokenSupplier = exports.InvalidConfigurationError = exports.CertificateSourceUnavailableError = exports.CERTIFICATE_CONFIGURATION_ENV_VARIABLE = void 0;
+    Object.defineProperty(exports2, "__esModule", { value: true });
+    exports2.CertificateSubjectTokenSupplier = exports2.InvalidConfigurationError = exports2.CertificateSourceUnavailableError = exports2.CERTIFICATE_CONFIGURATION_ENV_VARIABLE = void 0;
     var util_1 = require_util2();
-    var fs4 = __require("fs");
-    var crypto_1 = __require("crypto");
-    var https2 = __require("https");
-    exports.CERTIFICATE_CONFIGURATION_ENV_VARIABLE = "GOOGLE_API_CERTIFICATE_CONFIG";
+    var fs4 = require("fs");
+    var crypto_1 = require("crypto");
+    var https2 = require("https");
+    exports2.CERTIFICATE_CONFIGURATION_ENV_VARIABLE = "GOOGLE_API_CERTIFICATE_CONFIG";
     var CertificateSourceUnavailableError = class extends Error {
       constructor(message2) {
         super(message2);
         this.name = "CertificateSourceUnavailableError";
       }
     };
-    exports.CertificateSourceUnavailableError = CertificateSourceUnavailableError;
+    exports2.CertificateSourceUnavailableError = CertificateSourceUnavailableError;
     var InvalidConfigurationError = class extends Error {
       constructor(message2) {
         super(message2);
         this.name = "InvalidConfigurationError";
       }
     };
-    exports.InvalidConfigurationError = InvalidConfigurationError;
+    exports2.InvalidConfigurationError = InvalidConfigurationError;
     var CertificateSubjectTokenSupplier = class {
       certificateConfigPath;
       trustChainPath;
@@ -16132,18 +16126,18 @@ var require_certificatesubjecttokensupplier = __commonJS({
           }
           throw new CertificateSourceUnavailableError(`Provided certificate config path is invalid: ${overridePath}`);
         }
-        const envPath = process.env[exports.CERTIFICATE_CONFIGURATION_ENV_VARIABLE];
+        const envPath = process.env[exports2.CERTIFICATE_CONFIGURATION_ENV_VARIABLE];
         if (envPath) {
           if (await (0, util_1.isValidFile)(envPath)) {
             return envPath;
           }
-          throw new CertificateSourceUnavailableError(`Path from environment variable "${exports.CERTIFICATE_CONFIGURATION_ENV_VARIABLE}" is invalid: ${envPath}`);
+          throw new CertificateSourceUnavailableError(`Path from environment variable "${exports2.CERTIFICATE_CONFIGURATION_ENV_VARIABLE}" is invalid: ${envPath}`);
         }
         const wellKnownPath = (0, util_1.getWellKnownCertificateConfigFileLocation)();
         if (await (0, util_1.isValidFile)(wellKnownPath)) {
           return wellKnownPath;
         }
-        throw new CertificateSourceUnavailableError(`Could not find certificate configuration file. Searched override path, the "${exports.CERTIFICATE_CONFIGURATION_ENV_VARIABLE}" env var, and the gcloud path (${wellKnownPath}).`);
+        throw new CertificateSourceUnavailableError(`Could not find certificate configuration file. Searched override path, the "${exports2.CERTIFICATE_CONFIGURATION_ENV_VARIABLE}" env var, and the gcloud path (${wellKnownPath}).`);
       }
       /**
        * Reads and parses the certificate config JSON file to extract the certificate and key paths.
@@ -16232,16 +16226,16 @@ var require_certificatesubjecttokensupplier = __commonJS({
         }
       }
     };
-    exports.CertificateSubjectTokenSupplier = CertificateSubjectTokenSupplier;
+    exports2.CertificateSubjectTokenSupplier = CertificateSubjectTokenSupplier;
   }
 });
 
 // node_modules/firebase-admin/node_modules/google-auth-library/build/src/auth/identitypoolclient.js
 var require_identitypoolclient = __commonJS({
-  "node_modules/firebase-admin/node_modules/google-auth-library/build/src/auth/identitypoolclient.js"(exports) {
+  "node_modules/firebase-admin/node_modules/google-auth-library/build/src/auth/identitypoolclient.js"(exports2) {
     "use strict";
-    Object.defineProperty(exports, "__esModule", { value: true });
-    exports.IdentityPoolClient = void 0;
+    Object.defineProperty(exports2, "__esModule", { value: true });
+    exports2.IdentityPoolClient = void 0;
     var baseexternalclient_1 = require_baseexternalclient();
     var util_1 = require_util2();
     var filesubjecttokensupplier_1 = require_filesubjecttokensupplier();
@@ -16344,16 +16338,16 @@ var require_identitypoolclient = __commonJS({
         return subjectToken;
       }
     };
-    exports.IdentityPoolClient = IdentityPoolClient;
+    exports2.IdentityPoolClient = IdentityPoolClient;
   }
 });
 
 // node_modules/firebase-admin/node_modules/google-auth-library/build/src/auth/awsrequestsigner.js
 var require_awsrequestsigner = __commonJS({
-  "node_modules/firebase-admin/node_modules/google-auth-library/build/src/auth/awsrequestsigner.js"(exports) {
+  "node_modules/firebase-admin/node_modules/google-auth-library/build/src/auth/awsrequestsigner.js"(exports2) {
     "use strict";
-    Object.defineProperty(exports, "__esModule", { value: true });
-    exports.AwsRequestSigner = void 0;
+    Object.defineProperty(exports2, "__esModule", { value: true });
+    exports2.AwsRequestSigner = void 0;
     var gaxios_1 = require_src2();
     var crypto_1 = require_crypto3();
     var AWS_ALGORITHM = "AWS4-HMAC-SHA256";
@@ -16434,7 +16428,7 @@ var require_awsrequestsigner = __commonJS({
         return awsSignedReq;
       }
     };
-    exports.AwsRequestSigner = AwsRequestSigner;
+    exports2.AwsRequestSigner = AwsRequestSigner;
     async function sign(crypto3, key, msg) {
       return await crypto3.signWithHmacSha256(key, msg);
     }
@@ -16500,10 +16494,10 @@ ${credentialScope}
 
 // node_modules/firebase-admin/node_modules/google-auth-library/build/src/auth/defaultawssecuritycredentialssupplier.js
 var require_defaultawssecuritycredentialssupplier = __commonJS({
-  "node_modules/firebase-admin/node_modules/google-auth-library/build/src/auth/defaultawssecuritycredentialssupplier.js"(exports) {
+  "node_modules/firebase-admin/node_modules/google-auth-library/build/src/auth/defaultawssecuritycredentialssupplier.js"(exports2) {
     "use strict";
-    Object.defineProperty(exports, "__esModule", { value: true });
-    exports.DefaultAwsSecurityCredentialsSupplier = void 0;
+    Object.defineProperty(exports2, "__esModule", { value: true });
+    exports2.DefaultAwsSecurityCredentialsSupplier = void 0;
     var authclient_1 = require_authclient();
     var DefaultAwsSecurityCredentialsSupplier = class {
       regionUrl;
@@ -16649,16 +16643,16 @@ var require_defaultawssecuritycredentialssupplier = __commonJS({
         return null;
       }
     };
-    exports.DefaultAwsSecurityCredentialsSupplier = DefaultAwsSecurityCredentialsSupplier;
+    exports2.DefaultAwsSecurityCredentialsSupplier = DefaultAwsSecurityCredentialsSupplier;
   }
 });
 
 // node_modules/firebase-admin/node_modules/google-auth-library/build/src/auth/awsclient.js
 var require_awsclient = __commonJS({
-  "node_modules/firebase-admin/node_modules/google-auth-library/build/src/auth/awsclient.js"(exports) {
+  "node_modules/firebase-admin/node_modules/google-auth-library/build/src/auth/awsclient.js"(exports2) {
     "use strict";
-    Object.defineProperty(exports, "__esModule", { value: true });
-    exports.AwsClient = void 0;
+    Object.defineProperty(exports2, "__esModule", { value: true });
+    exports2.AwsClient = void 0;
     var awsrequestsigner_1 = require_awsrequestsigner();
     var baseexternalclient_1 = require_baseexternalclient();
     var defaultawssecuritycredentialssupplier_1 = require_defaultawssecuritycredentialssupplier();
@@ -16763,16 +16757,16 @@ var require_awsclient = __commonJS({
         }));
       }
     };
-    exports.AwsClient = AwsClient;
+    exports2.AwsClient = AwsClient;
   }
 });
 
 // node_modules/firebase-admin/node_modules/google-auth-library/build/src/auth/executable-response.js
 var require_executable_response = __commonJS({
-  "node_modules/firebase-admin/node_modules/google-auth-library/build/src/auth/executable-response.js"(exports) {
+  "node_modules/firebase-admin/node_modules/google-auth-library/build/src/auth/executable-response.js"(exports2) {
     "use strict";
-    Object.defineProperty(exports, "__esModule", { value: true });
-    exports.InvalidSubjectTokenError = exports.InvalidMessageFieldError = exports.InvalidCodeFieldError = exports.InvalidTokenTypeFieldError = exports.InvalidExpirationTimeFieldError = exports.InvalidSuccessFieldError = exports.InvalidVersionFieldError = exports.ExecutableResponseError = exports.ExecutableResponse = void 0;
+    Object.defineProperty(exports2, "__esModule", { value: true });
+    exports2.InvalidSubjectTokenError = exports2.InvalidMessageFieldError = exports2.InvalidCodeFieldError = exports2.InvalidTokenTypeFieldError = exports2.InvalidExpirationTimeFieldError = exports2.InvalidSuccessFieldError = exports2.InvalidVersionFieldError = exports2.ExecutableResponseError = exports2.ExecutableResponse = void 0;
     var SAML_SUBJECT_TOKEN_TYPE = "urn:ietf:params:oauth:token-type:saml2";
     var OIDC_SUBJECT_TOKEN_TYPE1 = "urn:ietf:params:oauth:token-type:id_token";
     var OIDC_SUBJECT_TOKEN_TYPE2 = "urn:ietf:params:oauth:token-type:jwt";
@@ -16866,47 +16860,47 @@ var require_executable_response = __commonJS({
         return this.expirationTime !== void 0 && this.expirationTime < Math.round(Date.now() / 1e3);
       }
     };
-    exports.ExecutableResponse = ExecutableResponse;
+    exports2.ExecutableResponse = ExecutableResponse;
     var ExecutableResponseError = class extends Error {
       constructor(message2) {
         super(message2);
         Object.setPrototypeOf(this, new.target.prototype);
       }
     };
-    exports.ExecutableResponseError = ExecutableResponseError;
+    exports2.ExecutableResponseError = ExecutableResponseError;
     var InvalidVersionFieldError = class extends ExecutableResponseError {
     };
-    exports.InvalidVersionFieldError = InvalidVersionFieldError;
+    exports2.InvalidVersionFieldError = InvalidVersionFieldError;
     var InvalidSuccessFieldError = class extends ExecutableResponseError {
     };
-    exports.InvalidSuccessFieldError = InvalidSuccessFieldError;
+    exports2.InvalidSuccessFieldError = InvalidSuccessFieldError;
     var InvalidExpirationTimeFieldError = class extends ExecutableResponseError {
     };
-    exports.InvalidExpirationTimeFieldError = InvalidExpirationTimeFieldError;
+    exports2.InvalidExpirationTimeFieldError = InvalidExpirationTimeFieldError;
     var InvalidTokenTypeFieldError = class extends ExecutableResponseError {
     };
-    exports.InvalidTokenTypeFieldError = InvalidTokenTypeFieldError;
+    exports2.InvalidTokenTypeFieldError = InvalidTokenTypeFieldError;
     var InvalidCodeFieldError = class extends ExecutableResponseError {
     };
-    exports.InvalidCodeFieldError = InvalidCodeFieldError;
+    exports2.InvalidCodeFieldError = InvalidCodeFieldError;
     var InvalidMessageFieldError = class extends ExecutableResponseError {
     };
-    exports.InvalidMessageFieldError = InvalidMessageFieldError;
+    exports2.InvalidMessageFieldError = InvalidMessageFieldError;
     var InvalidSubjectTokenError = class extends ExecutableResponseError {
     };
-    exports.InvalidSubjectTokenError = InvalidSubjectTokenError;
+    exports2.InvalidSubjectTokenError = InvalidSubjectTokenError;
   }
 });
 
 // node_modules/firebase-admin/node_modules/google-auth-library/build/src/auth/pluggable-auth-handler.js
 var require_pluggable_auth_handler = __commonJS({
-  "node_modules/firebase-admin/node_modules/google-auth-library/build/src/auth/pluggable-auth-handler.js"(exports) {
+  "node_modules/firebase-admin/node_modules/google-auth-library/build/src/auth/pluggable-auth-handler.js"(exports2) {
     "use strict";
-    Object.defineProperty(exports, "__esModule", { value: true });
-    exports.PluggableAuthHandler = exports.ExecutableError = void 0;
+    Object.defineProperty(exports2, "__esModule", { value: true });
+    exports2.PluggableAuthHandler = exports2.ExecutableError = void 0;
     var executable_response_1 = require_executable_response();
-    var childProcess = __require("child_process");
-    var fs4 = __require("fs");
+    var childProcess = require("child_process");
+    var fs4 = require("fs");
     var ExecutableError = class extends Error {
       /**
        * The exit code returned by the executable.
@@ -16918,7 +16912,7 @@ var require_pluggable_auth_handler = __commonJS({
         Object.setPrototypeOf(this, new.target.prototype);
       }
     };
-    exports.ExecutableError = ExecutableError;
+    exports2.ExecutableError = ExecutableError;
     var PluggableAuthHandler = class _PluggableAuthHandler {
       commandComponents;
       timeoutMillis;
@@ -17035,21 +17029,21 @@ var require_pluggable_auth_handler = __commonJS({
         return components;
       }
     };
-    exports.PluggableAuthHandler = PluggableAuthHandler;
+    exports2.PluggableAuthHandler = PluggableAuthHandler;
   }
 });
 
 // node_modules/firebase-admin/node_modules/google-auth-library/build/src/auth/pluggable-auth-client.js
 var require_pluggable_auth_client = __commonJS({
-  "node_modules/firebase-admin/node_modules/google-auth-library/build/src/auth/pluggable-auth-client.js"(exports) {
+  "node_modules/firebase-admin/node_modules/google-auth-library/build/src/auth/pluggable-auth-client.js"(exports2) {
     "use strict";
-    Object.defineProperty(exports, "__esModule", { value: true });
-    exports.PluggableAuthClient = exports.ExecutableError = void 0;
+    Object.defineProperty(exports2, "__esModule", { value: true });
+    exports2.PluggableAuthClient = exports2.ExecutableError = void 0;
     var baseexternalclient_1 = require_baseexternalclient();
     var executable_response_1 = require_executable_response();
     var pluggable_auth_handler_1 = require_pluggable_auth_handler();
     var pluggable_auth_handler_2 = require_pluggable_auth_handler();
-    Object.defineProperty(exports, "ExecutableError", { enumerable: true, get: function() {
+    Object.defineProperty(exports2, "ExecutableError", { enumerable: true, get: function() {
       return pluggable_auth_handler_2.ExecutableError;
     } });
     var DEFAULT_EXECUTABLE_TIMEOUT_MILLIS = 30 * 1e3;
@@ -17162,16 +17156,16 @@ var require_pluggable_auth_client = __commonJS({
         return executableResponse.subjectToken;
       }
     };
-    exports.PluggableAuthClient = PluggableAuthClient;
+    exports2.PluggableAuthClient = PluggableAuthClient;
   }
 });
 
 // node_modules/firebase-admin/node_modules/google-auth-library/build/src/auth/externalclient.js
 var require_externalclient = __commonJS({
-  "node_modules/firebase-admin/node_modules/google-auth-library/build/src/auth/externalclient.js"(exports) {
+  "node_modules/firebase-admin/node_modules/google-auth-library/build/src/auth/externalclient.js"(exports2) {
     "use strict";
-    Object.defineProperty(exports, "__esModule", { value: true });
-    exports.ExternalAccountClient = void 0;
+    Object.defineProperty(exports2, "__esModule", { value: true });
+    exports2.ExternalAccountClient = void 0;
     var baseexternalclient_1 = require_baseexternalclient();
     var identitypoolclient_1 = require_identitypoolclient();
     var awsclient_1 = require_awsclient();
@@ -17215,22 +17209,22 @@ var require_externalclient = __commonJS({
         }
       }
     };
-    exports.ExternalAccountClient = ExternalAccountClient;
+    exports2.ExternalAccountClient = ExternalAccountClient;
   }
 });
 
 // node_modules/firebase-admin/node_modules/google-auth-library/build/src/auth/externalAccountAuthorizedUserClient.js
 var require_externalAccountAuthorizedUserClient = __commonJS({
-  "node_modules/firebase-admin/node_modules/google-auth-library/build/src/auth/externalAccountAuthorizedUserClient.js"(exports) {
+  "node_modules/firebase-admin/node_modules/google-auth-library/build/src/auth/externalAccountAuthorizedUserClient.js"(exports2) {
     "use strict";
-    Object.defineProperty(exports, "__esModule", { value: true });
-    exports.ExternalAccountAuthorizedUserClient = exports.EXTERNAL_ACCOUNT_AUTHORIZED_USER_TYPE = void 0;
+    Object.defineProperty(exports2, "__esModule", { value: true });
+    exports2.ExternalAccountAuthorizedUserClient = exports2.EXTERNAL_ACCOUNT_AUTHORIZED_USER_TYPE = void 0;
     var authclient_1 = require_authclient();
     var oauth2common_1 = require_oauth2common();
     var gaxios_1 = require_src2();
-    var stream = __require("stream");
+    var stream = require("stream");
     var baseexternalclient_1 = require_baseexternalclient();
-    exports.EXTERNAL_ACCOUNT_AUTHORIZED_USER_TYPE = "external_account_authorized_user";
+    exports2.EXTERNAL_ACCOUNT_AUTHORIZED_USER_TYPE = "external_account_authorized_user";
     var DEFAULT_TOKEN_URL = "https://sts.{universeDomain}/v1/oauthtoken";
     var ExternalAccountAuthorizedUserHandler = class _ExternalAccountAuthorizedUserHandler extends oauth2common_1.OAuthClientAuthHandler {
       #tokenRefreshEndpoint;
@@ -17402,22 +17396,22 @@ var require_externalAccountAuthorizedUserClient = __commonJS({
         return credentials.expiry_date ? now >= credentials.expiry_date - this.eagerRefreshThresholdMillis : false;
       }
     };
-    exports.ExternalAccountAuthorizedUserClient = ExternalAccountAuthorizedUserClient;
+    exports2.ExternalAccountAuthorizedUserClient = ExternalAccountAuthorizedUserClient;
   }
 });
 
 // node_modules/firebase-admin/node_modules/google-auth-library/build/src/auth/gdchclient.js
 var require_gdchclient = __commonJS({
-  "node_modules/firebase-admin/node_modules/google-auth-library/build/src/auth/gdchclient.js"(exports) {
+  "node_modules/firebase-admin/node_modules/google-auth-library/build/src/auth/gdchclient.js"(exports2) {
     "use strict";
-    Object.defineProperty(exports, "__esModule", { value: true });
-    exports.GdchClient = exports.GDCH_SERVICE_ACCOUNT_TYPE = void 0;
-    var crypto3 = __require("crypto");
-    var fs4 = __require("fs");
-    var https2 = __require("https");
+    Object.defineProperty(exports2, "__esModule", { value: true });
+    exports2.GdchClient = exports2.GDCH_SERVICE_ACCOUNT_TYPE = void 0;
+    var crypto3 = require("crypto");
+    var fs4 = require("fs");
+    var https2 = require("https");
     var oauth2client_1 = require_oauth2client();
     var DEFAULT_LIFETIME_IN_SECONDS = 3600;
-    exports.GDCH_SERVICE_ACCOUNT_TYPE = "gdch_service_account";
+    exports2.GDCH_SERVICE_ACCOUNT_TYPE = "gdch_service_account";
     var GdchClient = class _GdchClient extends oauth2client_1.OAuth2Client {
       projectId;
       privateKeyId;
@@ -17465,8 +17459,8 @@ var require_gdchclient = __commonJS({
         if (!json) {
           throw new Error("Must pass in a JSON object containing the GDCH credentials settings.");
         }
-        if (json.type !== exports.GDCH_SERVICE_ACCOUNT_TYPE) {
-          throw new Error(`The incoming JSON object does not have the "${exports.GDCH_SERVICE_ACCOUNT_TYPE}" type`);
+        if (json.type !== exports2.GDCH_SERVICE_ACCOUNT_TYPE) {
+          throw new Error(`The incoming JSON object does not have the "${exports2.GDCH_SERVICE_ACCOUNT_TYPE}" type`);
         }
         if (json.format_version !== "1") {
           throw new Error("Only format version 1 is supported.");
@@ -17698,22 +17692,22 @@ var require_gdchclient = __commonJS({
         return buffer.toString("base64url");
       }
     };
-    exports.GdchClient = GdchClient;
+    exports2.GdchClient = GdchClient;
   }
 });
 
 // node_modules/firebase-admin/node_modules/google-auth-library/build/src/auth/googleauth.js
 var require_googleauth = __commonJS({
-  "node_modules/firebase-admin/node_modules/google-auth-library/build/src/auth/googleauth.js"(exports) {
+  "node_modules/firebase-admin/node_modules/google-auth-library/build/src/auth/googleauth.js"(exports2) {
     "use strict";
-    Object.defineProperty(exports, "__esModule", { value: true });
-    exports.GoogleAuth = exports.GoogleAuthExceptionMessages = void 0;
-    var child_process_1 = __require("child_process");
-    var fs4 = __require("fs");
+    Object.defineProperty(exports2, "__esModule", { value: true });
+    exports2.GoogleAuth = exports2.GoogleAuthExceptionMessages = void 0;
+    var child_process_1 = require("child_process");
+    var fs4 = require("fs");
     var gaxios_1 = require_src2();
     var gcpMetadata = require_src4();
-    var os = __require("os");
-    var path3 = __require("path");
+    var os = require("os");
+    var path3 = require("path");
     var crypto_1 = require_crypto3();
     var computeclient_1 = require_computeclient();
     var idtokenclient_1 = require_idtokenclient();
@@ -17727,7 +17721,7 @@ var require_googleauth = __commonJS({
     var externalAccountAuthorizedUserClient_1 = require_externalAccountAuthorizedUserClient();
     var gdchclient_1 = require_gdchclient();
     var util_1 = require_util2();
-    exports.GoogleAuthExceptionMessages = {
+    exports2.GoogleAuthExceptionMessages = {
       API_KEY_WITH_CREDENTIALS: "API Keys and Credentials are mutually exclusive authentication methods and cannot be used together.",
       NO_PROJECT_ID_FOUND: "Unable to detect a Project Id in the current environment. \nTo learn more about authentication and Google APIs, visit: \nhttps://cloud.google.com/docs/authentication/getting-started",
       NO_CREDENTIALS_FOUND: "Unable to find credentials in current environment. \nTo learn more about authentication and Google APIs, visit: \nhttps://cloud.google.com/docs/authentication/getting-started",
@@ -17793,7 +17787,7 @@ var require_googleauth = __commonJS({
         }
         this.apiKey = opts.apiKey || this.clientOptions.apiKey || null;
         if (this.apiKey && (this.jsonContent || this.clientOptions.credentials)) {
-          throw new RangeError(exports.GoogleAuthExceptionMessages.API_KEY_WITH_CREDENTIALS);
+          throw new RangeError(exports2.GoogleAuthExceptionMessages.API_KEY_WITH_CREDENTIALS);
         }
         if (opts.universeDomain) {
           this.clientOptions.universeDomain = opts.universeDomain;
@@ -17826,7 +17820,7 @@ var require_googleauth = __commonJS({
         try {
           return await this.getProjectIdAsync(pendingCredential);
         } catch (e2) {
-          if (e2 instanceof Error && e2.message === exports.GoogleAuthExceptionMessages.NO_PROJECT_ID_FOUND) {
+          if (e2 instanceof Error && e2.message === exports2.GoogleAuthExceptionMessages.NO_PROJECT_ID_FOUND) {
             return null;
           } else {
             throw e2;
@@ -17861,7 +17855,7 @@ var require_googleauth = __commonJS({
           this._cachedProjectId = projectId;
           return projectId;
         } else {
-          throw new Error(exports.GoogleAuthExceptionMessages.NO_PROJECT_ID_FOUND);
+          throw new Error(exports2.GoogleAuthExceptionMessages.NO_PROJECT_ID_FOUND);
         }
       }
       async getProjectIdAsync(pendingCredential) {
@@ -17910,7 +17904,7 @@ var require_googleauth = __commonJS({
         try {
           universeDomain ??= (await this.getClient()).universeDomain;
         } catch (e2) {
-          if (e2 instanceof Error && e2.message === exports.GoogleAuthExceptionMessages.NO_ADC_FOUND) {
+          if (e2 instanceof Error && e2.message === exports2.GoogleAuthExceptionMessages.NO_ADC_FOUND) {
             universeDomain = authclient_1.DEFAULT_UNIVERSE;
           } else {
             throw e2;
@@ -17962,7 +17956,7 @@ var require_googleauth = __commonJS({
           mergedOptions.scopes = this.getAnyScopes();
           return await this.#prepareAndCacheClient(new computeclient_1.Compute(mergedOptions));
         }
-        throw new Error(exports.GoogleAuthExceptionMessages.NO_ADC_FOUND);
+        throw new Error(exports2.GoogleAuthExceptionMessages.NO_ADC_FOUND);
       }
       async #prepareAndCacheClient(credential, quotaProjectIdOverride = process.env["GOOGLE_CLOUD_QUOTA_PROJECT"] || null) {
         const projectId = await this.getProjectIdOptional(credential);
@@ -18382,7 +18376,7 @@ var require_googleauth = __commonJS({
           ]);
           return { client_email, universe_domain };
         }
-        throw new Error(exports.GoogleAuthExceptionMessages.NO_CREDENTIALS_FOUND);
+        throw new Error(exports2.GoogleAuthExceptionMessages.NO_CREDENTIALS_FOUND);
       }
       /**
        * Automatically obtain an {@link AuthClient `AuthClient`} based on the
@@ -18563,16 +18557,16 @@ var require_googleauth = __commonJS({
         return res.data.signedBlob;
       }
     };
-    exports.GoogleAuth = GoogleAuth;
+    exports2.GoogleAuth = GoogleAuth;
   }
 });
 
 // node_modules/firebase-admin/node_modules/google-auth-library/build/src/auth/iam.js
 var require_iam = __commonJS({
-  "node_modules/firebase-admin/node_modules/google-auth-library/build/src/auth/iam.js"(exports) {
+  "node_modules/firebase-admin/node_modules/google-auth-library/build/src/auth/iam.js"(exports2) {
     "use strict";
-    Object.defineProperty(exports, "__esModule", { value: true });
-    exports.IAMAuth = void 0;
+    Object.defineProperty(exports2, "__esModule", { value: true });
+    exports2.IAMAuth = void 0;
     var IAMAuth = class {
       selector;
       token;
@@ -18599,26 +18593,26 @@ var require_iam = __commonJS({
         };
       }
     };
-    exports.IAMAuth = IAMAuth;
+    exports2.IAMAuth = IAMAuth;
   }
 });
 
 // node_modules/firebase-admin/node_modules/google-auth-library/build/src/auth/downscopedclient.js
 var require_downscopedclient = __commonJS({
-  "node_modules/firebase-admin/node_modules/google-auth-library/build/src/auth/downscopedclient.js"(exports) {
+  "node_modules/firebase-admin/node_modules/google-auth-library/build/src/auth/downscopedclient.js"(exports2) {
     "use strict";
-    Object.defineProperty(exports, "__esModule", { value: true });
-    exports.DownscopedClient = exports.EXPIRATION_TIME_OFFSET = exports.MAX_ACCESS_BOUNDARY_RULES_COUNT = void 0;
+    Object.defineProperty(exports2, "__esModule", { value: true });
+    exports2.DownscopedClient = exports2.EXPIRATION_TIME_OFFSET = exports2.MAX_ACCESS_BOUNDARY_RULES_COUNT = void 0;
     var gaxios_1 = require_src2();
-    var stream = __require("stream");
+    var stream = require("stream");
     var authclient_1 = require_authclient();
     var sts = require_stscredentials();
     var util_1 = require_util2();
     var STS_GRANT_TYPE = "urn:ietf:params:oauth:grant-type:token-exchange";
     var STS_REQUEST_TOKEN_TYPE = "urn:ietf:params:oauth:token-type:access_token";
     var STS_SUBJECT_TOKEN_TYPE = "urn:ietf:params:oauth:token-type:access_token";
-    exports.MAX_ACCESS_BOUNDARY_RULES_COUNT = 10;
-    exports.EXPIRATION_TIME_OFFSET = 5 * 60 * 1e3;
+    exports2.MAX_ACCESS_BOUNDARY_RULES_COUNT = 10;
+    exports2.EXPIRATION_TIME_OFFSET = 5 * 60 * 1e3;
     var DownscopedClient = class extends authclient_1.AuthClient {
       authClient;
       credentialAccessBoundary;
@@ -18654,8 +18648,8 @@ var require_downscopedclient = __commonJS({
         }
         if (this.credentialAccessBoundary.accessBoundary.accessBoundaryRules.length === 0) {
           throw new Error("At least one access boundary rule needs to be defined.");
-        } else if (this.credentialAccessBoundary.accessBoundary.accessBoundaryRules.length > exports.MAX_ACCESS_BOUNDARY_RULES_COUNT) {
-          throw new Error(`The provided access boundary has more than ${exports.MAX_ACCESS_BOUNDARY_RULES_COUNT} access boundary rules.`);
+        } else if (this.credentialAccessBoundary.accessBoundary.accessBoundaryRules.length > exports2.MAX_ACCESS_BOUNDARY_RULES_COUNT) {
+          throw new Error(`The provided access boundary has more than ${exports2.MAX_ACCESS_BOUNDARY_RULES_COUNT} access boundary rules.`);
         }
         for (const rule of this.credentialAccessBoundary.accessBoundary.accessBoundaryRules) {
           if (rule.availablePermissions.length === 0) {
@@ -18797,16 +18791,16 @@ var require_downscopedclient = __commonJS({
         return downscopedAccessToken.expiry_date ? now >= downscopedAccessToken.expiry_date - this.eagerRefreshThresholdMillis : false;
       }
     };
-    exports.DownscopedClient = DownscopedClient;
+    exports2.DownscopedClient = DownscopedClient;
   }
 });
 
 // node_modules/firebase-admin/node_modules/google-auth-library/build/src/auth/passthrough.js
 var require_passthrough = __commonJS({
-  "node_modules/firebase-admin/node_modules/google-auth-library/build/src/auth/passthrough.js"(exports) {
+  "node_modules/firebase-admin/node_modules/google-auth-library/build/src/auth/passthrough.js"(exports2) {
     "use strict";
-    Object.defineProperty(exports, "__esModule", { value: true });
-    exports.PassThroughClient = void 0;
+    Object.defineProperty(exports2, "__esModule", { value: true });
+    exports2.PassThroughClient = void 0;
     var authclient_1 = require_authclient();
     var PassThroughClient = class extends authclient_1.AuthClient {
       /**
@@ -18842,15 +18836,15 @@ var require_passthrough = __commonJS({
         return new Headers();
       }
     };
-    exports.PassThroughClient = PassThroughClient;
+    exports2.PassThroughClient = PassThroughClient;
   }
 });
 
 // node_modules/firebase-admin/node_modules/google-auth-library/build/src/index.js
 var require_src5 = __commonJS({
-  "node_modules/firebase-admin/node_modules/google-auth-library/build/src/index.js"(exports) {
+  "node_modules/firebase-admin/node_modules/google-auth-library/build/src/index.js"(exports2) {
     "use strict";
-    var __createBinding = exports && exports.__createBinding || (Object.create ? (function(o, m2, k, k2) {
+    var __createBinding = exports2 && exports2.__createBinding || (Object.create ? (function(o, m2, k, k2) {
       if (k2 === void 0) k2 = k;
       var desc = Object.getOwnPropertyDescriptor(m2, k);
       if (!desc || ("get" in desc ? !m2.__esModule : desc.writable || desc.configurable)) {
@@ -18863,132 +18857,132 @@ var require_src5 = __commonJS({
       if (k2 === void 0) k2 = k;
       o[k2] = m2[k];
     }));
-    var __exportStar = exports && exports.__exportStar || function(m2, exports2) {
-      for (var p in m2) if (p !== "default" && !Object.prototype.hasOwnProperty.call(exports2, p)) __createBinding(exports2, m2, p);
+    var __exportStar = exports2 && exports2.__exportStar || function(m2, exports3) {
+      for (var p in m2) if (p !== "default" && !Object.prototype.hasOwnProperty.call(exports3, p)) __createBinding(exports3, m2, p);
     };
-    Object.defineProperty(exports, "__esModule", { value: true });
-    exports.GoogleAuth = exports.auth = exports.GDCH_SERVICE_ACCOUNT_TYPE = exports.GdchClient = exports.PassThroughClient = exports.ExternalAccountAuthorizedUserClient = exports.EXTERNAL_ACCOUNT_AUTHORIZED_USER_TYPE = exports.ExecutableError = exports.PluggableAuthClient = exports.DownscopedClient = exports.BaseExternalAccountClient = exports.ExternalAccountClient = exports.IdentityPoolClient = exports.AwsRequestSigner = exports.AwsClient = exports.UserRefreshClient = exports.LoginTicket = exports.ClientAuthentication = exports.OAuth2Client = exports.CodeChallengeMethod = exports.Impersonated = exports.JWT = exports.JWTAccess = exports.IdTokenClient = exports.IAMAuth = exports.GCPEnv = exports.Compute = exports.DEFAULT_UNIVERSE = exports.AuthClient = exports.gaxios = exports.gcpMetadata = void 0;
+    Object.defineProperty(exports2, "__esModule", { value: true });
+    exports2.GoogleAuth = exports2.auth = exports2.GDCH_SERVICE_ACCOUNT_TYPE = exports2.GdchClient = exports2.PassThroughClient = exports2.ExternalAccountAuthorizedUserClient = exports2.EXTERNAL_ACCOUNT_AUTHORIZED_USER_TYPE = exports2.ExecutableError = exports2.PluggableAuthClient = exports2.DownscopedClient = exports2.BaseExternalAccountClient = exports2.ExternalAccountClient = exports2.IdentityPoolClient = exports2.AwsRequestSigner = exports2.AwsClient = exports2.UserRefreshClient = exports2.LoginTicket = exports2.ClientAuthentication = exports2.OAuth2Client = exports2.CodeChallengeMethod = exports2.Impersonated = exports2.JWT = exports2.JWTAccess = exports2.IdTokenClient = exports2.IAMAuth = exports2.GCPEnv = exports2.Compute = exports2.DEFAULT_UNIVERSE = exports2.AuthClient = exports2.gaxios = exports2.gcpMetadata = void 0;
     var googleauth_1 = require_googleauth();
-    Object.defineProperty(exports, "GoogleAuth", { enumerable: true, get: function() {
+    Object.defineProperty(exports2, "GoogleAuth", { enumerable: true, get: function() {
       return googleauth_1.GoogleAuth;
     } });
-    exports.gcpMetadata = require_src4();
-    exports.gaxios = require_src2();
+    exports2.gcpMetadata = require_src4();
+    exports2.gaxios = require_src2();
     var authclient_1 = require_authclient();
-    Object.defineProperty(exports, "AuthClient", { enumerable: true, get: function() {
+    Object.defineProperty(exports2, "AuthClient", { enumerable: true, get: function() {
       return authclient_1.AuthClient;
     } });
-    Object.defineProperty(exports, "DEFAULT_UNIVERSE", { enumerable: true, get: function() {
+    Object.defineProperty(exports2, "DEFAULT_UNIVERSE", { enumerable: true, get: function() {
       return authclient_1.DEFAULT_UNIVERSE;
     } });
     var computeclient_1 = require_computeclient();
-    Object.defineProperty(exports, "Compute", { enumerable: true, get: function() {
+    Object.defineProperty(exports2, "Compute", { enumerable: true, get: function() {
       return computeclient_1.Compute;
     } });
     var envDetect_1 = require_envDetect();
-    Object.defineProperty(exports, "GCPEnv", { enumerable: true, get: function() {
+    Object.defineProperty(exports2, "GCPEnv", { enumerable: true, get: function() {
       return envDetect_1.GCPEnv;
     } });
     var iam_1 = require_iam();
-    Object.defineProperty(exports, "IAMAuth", { enumerable: true, get: function() {
+    Object.defineProperty(exports2, "IAMAuth", { enumerable: true, get: function() {
       return iam_1.IAMAuth;
     } });
     var idtokenclient_1 = require_idtokenclient();
-    Object.defineProperty(exports, "IdTokenClient", { enumerable: true, get: function() {
+    Object.defineProperty(exports2, "IdTokenClient", { enumerable: true, get: function() {
       return idtokenclient_1.IdTokenClient;
     } });
     var jwtaccess_1 = require_jwtaccess();
-    Object.defineProperty(exports, "JWTAccess", { enumerable: true, get: function() {
+    Object.defineProperty(exports2, "JWTAccess", { enumerable: true, get: function() {
       return jwtaccess_1.JWTAccess;
     } });
     var jwtclient_1 = require_jwtclient();
-    Object.defineProperty(exports, "JWT", { enumerable: true, get: function() {
+    Object.defineProperty(exports2, "JWT", { enumerable: true, get: function() {
       return jwtclient_1.JWT;
     } });
     var impersonated_1 = require_impersonated();
-    Object.defineProperty(exports, "Impersonated", { enumerable: true, get: function() {
+    Object.defineProperty(exports2, "Impersonated", { enumerable: true, get: function() {
       return impersonated_1.Impersonated;
     } });
     var oauth2client_1 = require_oauth2client();
-    Object.defineProperty(exports, "CodeChallengeMethod", { enumerable: true, get: function() {
+    Object.defineProperty(exports2, "CodeChallengeMethod", { enumerable: true, get: function() {
       return oauth2client_1.CodeChallengeMethod;
     } });
-    Object.defineProperty(exports, "OAuth2Client", { enumerable: true, get: function() {
+    Object.defineProperty(exports2, "OAuth2Client", { enumerable: true, get: function() {
       return oauth2client_1.OAuth2Client;
     } });
-    Object.defineProperty(exports, "ClientAuthentication", { enumerable: true, get: function() {
+    Object.defineProperty(exports2, "ClientAuthentication", { enumerable: true, get: function() {
       return oauth2client_1.ClientAuthentication;
     } });
     var loginticket_1 = require_loginticket();
-    Object.defineProperty(exports, "LoginTicket", { enumerable: true, get: function() {
+    Object.defineProperty(exports2, "LoginTicket", { enumerable: true, get: function() {
       return loginticket_1.LoginTicket;
     } });
     var refreshclient_1 = require_refreshclient();
-    Object.defineProperty(exports, "UserRefreshClient", { enumerable: true, get: function() {
+    Object.defineProperty(exports2, "UserRefreshClient", { enumerable: true, get: function() {
       return refreshclient_1.UserRefreshClient;
     } });
     var awsclient_1 = require_awsclient();
-    Object.defineProperty(exports, "AwsClient", { enumerable: true, get: function() {
+    Object.defineProperty(exports2, "AwsClient", { enumerable: true, get: function() {
       return awsclient_1.AwsClient;
     } });
     var awsrequestsigner_1 = require_awsrequestsigner();
-    Object.defineProperty(exports, "AwsRequestSigner", { enumerable: true, get: function() {
+    Object.defineProperty(exports2, "AwsRequestSigner", { enumerable: true, get: function() {
       return awsrequestsigner_1.AwsRequestSigner;
     } });
     var identitypoolclient_1 = require_identitypoolclient();
-    Object.defineProperty(exports, "IdentityPoolClient", { enumerable: true, get: function() {
+    Object.defineProperty(exports2, "IdentityPoolClient", { enumerable: true, get: function() {
       return identitypoolclient_1.IdentityPoolClient;
     } });
     var externalclient_1 = require_externalclient();
-    Object.defineProperty(exports, "ExternalAccountClient", { enumerable: true, get: function() {
+    Object.defineProperty(exports2, "ExternalAccountClient", { enumerable: true, get: function() {
       return externalclient_1.ExternalAccountClient;
     } });
     var baseexternalclient_1 = require_baseexternalclient();
-    Object.defineProperty(exports, "BaseExternalAccountClient", { enumerable: true, get: function() {
+    Object.defineProperty(exports2, "BaseExternalAccountClient", { enumerable: true, get: function() {
       return baseexternalclient_1.BaseExternalAccountClient;
     } });
     var downscopedclient_1 = require_downscopedclient();
-    Object.defineProperty(exports, "DownscopedClient", { enumerable: true, get: function() {
+    Object.defineProperty(exports2, "DownscopedClient", { enumerable: true, get: function() {
       return downscopedclient_1.DownscopedClient;
     } });
     var pluggable_auth_client_1 = require_pluggable_auth_client();
-    Object.defineProperty(exports, "PluggableAuthClient", { enumerable: true, get: function() {
+    Object.defineProperty(exports2, "PluggableAuthClient", { enumerable: true, get: function() {
       return pluggable_auth_client_1.PluggableAuthClient;
     } });
-    Object.defineProperty(exports, "ExecutableError", { enumerable: true, get: function() {
+    Object.defineProperty(exports2, "ExecutableError", { enumerable: true, get: function() {
       return pluggable_auth_client_1.ExecutableError;
     } });
     var externalAccountAuthorizedUserClient_1 = require_externalAccountAuthorizedUserClient();
-    Object.defineProperty(exports, "EXTERNAL_ACCOUNT_AUTHORIZED_USER_TYPE", { enumerable: true, get: function() {
+    Object.defineProperty(exports2, "EXTERNAL_ACCOUNT_AUTHORIZED_USER_TYPE", { enumerable: true, get: function() {
       return externalAccountAuthorizedUserClient_1.EXTERNAL_ACCOUNT_AUTHORIZED_USER_TYPE;
     } });
-    Object.defineProperty(exports, "ExternalAccountAuthorizedUserClient", { enumerable: true, get: function() {
+    Object.defineProperty(exports2, "ExternalAccountAuthorizedUserClient", { enumerable: true, get: function() {
       return externalAccountAuthorizedUserClient_1.ExternalAccountAuthorizedUserClient;
     } });
     var passthrough_1 = require_passthrough();
-    Object.defineProperty(exports, "PassThroughClient", { enumerable: true, get: function() {
+    Object.defineProperty(exports2, "PassThroughClient", { enumerable: true, get: function() {
       return passthrough_1.PassThroughClient;
     } });
     var gdchclient_1 = require_gdchclient();
-    Object.defineProperty(exports, "GdchClient", { enumerable: true, get: function() {
+    Object.defineProperty(exports2, "GdchClient", { enumerable: true, get: function() {
       return gdchclient_1.GdchClient;
     } });
-    Object.defineProperty(exports, "GDCH_SERVICE_ACCOUNT_TYPE", { enumerable: true, get: function() {
+    Object.defineProperty(exports2, "GDCH_SERVICE_ACCOUNT_TYPE", { enumerable: true, get: function() {
       return gdchclient_1.GDCH_SERVICE_ACCOUNT_TYPE;
     } });
-    __exportStar(require_googleToken(), exports);
+    __exportStar(require_googleToken(), exports2);
     var auth = new googleauth_1.GoogleAuth();
-    exports.auth = auth;
+    exports2.auth = auth;
   }
 });
 
 // node_modules/firebase-admin/lib/utils/error.js
 var require_error = __commonJS({
-  "node_modules/firebase-admin/lib/utils/error.js"(exports) {
+  "node_modules/firebase-admin/lib/utils/error.js"(exports2) {
     "use strict";
-    Object.defineProperty(exports, "__esModule", { value: true });
-    exports.FirebaseError = void 0;
-    exports.toHttpResponse = toHttpResponse;
+    Object.defineProperty(exports2, "__esModule", { value: true });
+    exports2.FirebaseError = void 0;
+    exports2.toHttpResponse = toHttpResponse;
     function toHttpResponse(resp) {
       return {
         status: resp.status,
@@ -19048,16 +19042,16 @@ var require_error = __commonJS({
         return json;
       }
     };
-    exports.FirebaseError = FirebaseError2;
+    exports2.FirebaseError = FirebaseError2;
   }
 });
 
 // node_modules/firebase-admin/lib/app/error.js
 var require_error2 = __commonJS({
-  "node_modules/firebase-admin/lib/app/error.js"(exports) {
+  "node_modules/firebase-admin/lib/app/error.js"(exports2) {
     "use strict";
-    Object.defineProperty(exports, "__esModule", { value: true });
-    exports.AppErrorCode = exports.FirebaseAppError = void 0;
+    Object.defineProperty(exports2, "__esModule", { value: true });
+    exports2.AppErrorCode = exports2.FirebaseAppError = void 0;
     var error_1 = require_error();
     var FirebaseAppError2 = class extends error_1.FirebaseError {
       /**
@@ -19074,8 +19068,8 @@ var require_error2 = __commonJS({
         this.codePrefix = "app";
       }
     };
-    exports.FirebaseAppError = FirebaseAppError2;
-    exports.AppErrorCode = {
+    exports2.FirebaseAppError = FirebaseAppError2;
+    exports2.AppErrorCode = {
       APP_DELETED: "app-deleted",
       DUPLICATE_APP: "duplicate-app",
       INVALID_ARGUMENT: "invalid-argument",
@@ -19093,30 +19087,30 @@ var require_error2 = __commonJS({
 
 // node_modules/firebase-admin/lib/utils/validator.js
 var require_validator = __commonJS({
-  "node_modules/firebase-admin/lib/utils/validator.js"(exports) {
+  "node_modules/firebase-admin/lib/utils/validator.js"(exports2) {
     "use strict";
-    Object.defineProperty(exports, "__esModule", { value: true });
-    exports.isBuffer = isBuffer;
-    exports.isArray = isArray;
-    exports.isNonEmptyArray = isNonEmptyArray;
-    exports.isBoolean = isBoolean;
-    exports.isNumber = isNumber;
-    exports.isString = isString;
-    exports.isBase64String = isBase64String;
-    exports.isNonEmptyString = isNonEmptyString;
-    exports.isObject = isObject2;
-    exports.isNonNullObject = isNonNullObject;
-    exports.isUid = isUid;
-    exports.isPassword = isPassword;
-    exports.isEmail = isEmail;
-    exports.isPhoneNumber = isPhoneNumber;
-    exports.isISODateString = isISODateString;
-    exports.isUTCDateString = isUTCDateString;
-    exports.isURL = isURL;
-    exports.isTopic = isTopic;
-    exports.isTaskId = isTaskId;
-    exports.isSafeUrlSegment = isSafeUrlSegment;
-    exports.isTenantId = isTenantId;
+    Object.defineProperty(exports2, "__esModule", { value: true });
+    exports2.isBuffer = isBuffer;
+    exports2.isArray = isArray;
+    exports2.isNonEmptyArray = isNonEmptyArray;
+    exports2.isBoolean = isBoolean;
+    exports2.isNumber = isNumber;
+    exports2.isString = isString;
+    exports2.isBase64String = isBase64String;
+    exports2.isNonEmptyString = isNonEmptyString;
+    exports2.isObject = isObject2;
+    exports2.isNonNullObject = isNonNullObject;
+    exports2.isUid = isUid;
+    exports2.isPassword = isPassword;
+    exports2.isEmail = isEmail;
+    exports2.isPhoneNumber = isPhoneNumber;
+    exports2.isISODateString = isISODateString;
+    exports2.isUTCDateString = isUTCDateString;
+    exports2.isURL = isURL;
+    exports2.isTopic = isTopic;
+    exports2.isTaskId = isTaskId;
+    exports2.isSafeUrlSegment = isSafeUrlSegment;
+    exports2.isTenantId = isTenantId;
     function isBuffer(value) {
       return value instanceof Buffer;
     }
@@ -19240,14 +19234,14 @@ var require_validator = __commonJS({
 
 // node_modules/firebase-admin/lib/app/credential-internal.js
 var require_credential_internal = __commonJS({
-  "node_modules/firebase-admin/lib/app/credential-internal.js"(exports) {
+  "node_modules/firebase-admin/lib/app/credential-internal.js"(exports2) {
     "use strict";
-    Object.defineProperty(exports, "__esModule", { value: true });
-    exports.ImpersonatedServiceAccountCredential = exports.RefreshTokenCredential = exports.ServiceAccountCredential = exports.ApplicationDefaultCredential = void 0;
-    exports.isApplicationDefault = isApplicationDefault;
-    exports.getApplicationDefault = getApplicationDefault;
-    var fs4 = __require("fs");
-    var node_crypto_1 = __require("node:crypto");
+    Object.defineProperty(exports2, "__esModule", { value: true });
+    exports2.ImpersonatedServiceAccountCredential = exports2.RefreshTokenCredential = exports2.ServiceAccountCredential = exports2.ApplicationDefaultCredential = void 0;
+    exports2.isApplicationDefault = isApplicationDefault;
+    exports2.getApplicationDefault = getApplicationDefault;
+    var fs4 = require("fs");
+    var node_crypto_1 = require("node:crypto");
     var google_auth_library_1 = require_src5();
     var error_1 = require_error2();
     var util = require_validator();
@@ -19320,7 +19314,7 @@ var require_credential_internal = __commonJS({
         return Promise.resolve(this.accountId);
       }
     };
-    exports.ApplicationDefaultCredential = ApplicationDefaultCredential;
+    exports2.ApplicationDefaultCredential = ApplicationDefaultCredential;
     var ServiceAccountCredential = class {
       /**
        * Creates a new ServiceAccountCredential from the given parameters.
@@ -19360,7 +19354,7 @@ var require_credential_internal = __commonJS({
         return populateCredential(credentials);
       }
     };
-    exports.ServiceAccountCredential = ServiceAccountCredential;
+    exports2.ServiceAccountCredential = ServiceAccountCredential;
     var ServiceAccount = class _ServiceAccount {
       static fromPath(filePath) {
         try {
@@ -19442,7 +19436,7 @@ var require_credential_internal = __commonJS({
         return populateCredential(credentials);
       }
     };
-    exports.RefreshTokenCredential = RefreshTokenCredential;
+    exports2.RefreshTokenCredential = RefreshTokenCredential;
     var RefreshToken = class _RefreshToken {
       /*
        * Tries to load a RefreshToken from a path. Throws if the path doesn't exist or the
@@ -19517,7 +19511,7 @@ var require_credential_internal = __commonJS({
         return populateCredential(credentials);
       }
     };
-    exports.ImpersonatedServiceAccountCredential = ImpersonatedServiceAccountCredential;
+    exports2.ImpersonatedServiceAccountCredential = ImpersonatedServiceAccountCredential;
     var ImpersonatedServiceAccount = class _ImpersonatedServiceAccount {
       /*
        * Tries to load a ImpersonatedServiceAccount from a path. Throws if the path doesn't exist or the
@@ -19614,8 +19608,8 @@ var require_credential_internal = __commonJS({
 
 // node_modules/firebase-admin/package.json
 var require_package3 = __commonJS({
-  "node_modules/firebase-admin/package.json"(exports, module) {
-    module.exports = {
+  "node_modules/firebase-admin/package.json"(exports2, module2) {
+    module2.exports = {
       name: "firebase-admin",
       version: "14.7.0",
       description: "Firebase admin SDK for Node.js",
@@ -19889,22 +19883,22 @@ var require_package3 = __commonJS({
 
 // node_modules/firebase-admin/lib/utils/index.js
 var require_utils = __commonJS({
-  "node_modules/firebase-admin/lib/utils/index.js"(exports) {
+  "node_modules/firebase-admin/lib/utils/index.js"(exports2) {
     "use strict";
-    Object.defineProperty(exports, "__esModule", { value: true });
-    exports.getSdkVersion = getSdkVersion;
-    exports.getMetricsHeader = getMetricsHeader;
-    exports.renameProperties = renameProperties;
-    exports.addReadonlyGetter = addReadonlyGetter;
-    exports.getExplicitProjectId = getExplicitProjectId;
-    exports.findProjectId = findProjectId;
-    exports.getExplicitServiceAccountEmail = getExplicitServiceAccountEmail;
-    exports.findServiceAccountEmail = findServiceAccountEmail;
-    exports.toWebSafeBase64 = toWebSafeBase64;
-    exports.formatString = formatString;
-    exports.generateUpdateMask = generateUpdateMask;
-    exports.transformMillisecondsToSecondsString = transformMillisecondsToSecondsString;
-    exports.parseResourceName = parseResourceName;
+    Object.defineProperty(exports2, "__esModule", { value: true });
+    exports2.getSdkVersion = getSdkVersion;
+    exports2.getMetricsHeader = getMetricsHeader;
+    exports2.renameProperties = renameProperties;
+    exports2.addReadonlyGetter = addReadonlyGetter;
+    exports2.getExplicitProjectId = getExplicitProjectId;
+    exports2.findProjectId = findProjectId;
+    exports2.getExplicitServiceAccountEmail = getExplicitServiceAccountEmail;
+    exports2.findServiceAccountEmail = findServiceAccountEmail;
+    exports2.toWebSafeBase64 = toWebSafeBase64;
+    exports2.formatString = formatString;
+    exports2.generateUpdateMask = generateUpdateMask;
+    exports2.transformMillisecondsToSecondsString = transformMillisecondsToSecondsString;
+    exports2.parseResourceName = parseResourceName;
     var credential_internal_1 = require_credential_internal();
     var validator = require_validator();
     var sdkVersion;
@@ -20052,11 +20046,11 @@ var require_utils = __commonJS({
 
 // node_modules/firebase-admin/lib/utils/deep-copy.js
 var require_deep_copy = __commonJS({
-  "node_modules/firebase-admin/lib/utils/deep-copy.js"(exports) {
+  "node_modules/firebase-admin/lib/utils/deep-copy.js"(exports2) {
     "use strict";
-    Object.defineProperty(exports, "__esModule", { value: true });
-    exports.deepCopy = deepCopy;
-    exports.deepExtend = deepExtend;
+    Object.defineProperty(exports2, "__esModule", { value: true });
+    exports2.deepCopy = deepCopy;
+    exports2.deepExtend = deepExtend;
     function deepCopy(value) {
       return deepExtend(void 0, value);
     }
@@ -20097,10 +20091,10 @@ var require_deep_copy = __commonJS({
 
 // node_modules/firebase-admin/lib/app/firebase-app.js
 var require_firebase_app = __commonJS({
-  "node_modules/firebase-admin/lib/app/firebase-app.js"(exports) {
+  "node_modules/firebase-admin/lib/app/firebase-app.js"(exports2) {
     "use strict";
-    Object.defineProperty(exports, "__esModule", { value: true });
-    exports.FirebaseApp = exports.FirebaseAppInternals = void 0;
+    Object.defineProperty(exports2, "__esModule", { value: true });
+    exports2.FirebaseApp = exports2.FirebaseAppInternals = void 0;
     var credential_internal_1 = require_credential_internal();
     var validator = require_validator();
     var deep_copy_1 = require_deep_copy();
@@ -20180,7 +20174,7 @@ var require_firebase_app = __commonJS({
         this.tokenListeners_ = this.tokenListeners_.filter((other) => other !== listener);
       }
     };
-    exports.FirebaseAppInternals = FirebaseAppInternals;
+    exports2.FirebaseAppInternals = FirebaseAppInternals;
     var FirebaseApp = class {
       constructor(options, name, autoInit = false, appStore) {
         this.appStore = appStore;
@@ -20292,7 +20286,7 @@ var require_firebase_app = __commonJS({
         }
       }
     };
-    exports.FirebaseApp = FirebaseApp;
+    exports2.FirebaseApp = FirebaseApp;
     function isStateful(service) {
       return typeof service.delete === "function";
     }
@@ -20301,9 +20295,9 @@ var require_firebase_app = __commonJS({
 
 // node_modules/fast-deep-equal/index.js
 var require_fast_deep_equal = __commonJS({
-  "node_modules/fast-deep-equal/index.js"(exports, module) {
+  "node_modules/fast-deep-equal/index.js"(exports2, module2) {
     "use strict";
-    module.exports = function equal(a, b) {
+    module2.exports = function equal(a, b) {
       if (a === b) return true;
       if (a && b && typeof a == "object" && typeof b == "object") {
         if (a.constructor !== b.constructor) return false;
@@ -20336,15 +20330,15 @@ var require_fast_deep_equal = __commonJS({
 
 // node_modules/firebase-admin/lib/app/lifecycle.js
 var require_lifecycle = __commonJS({
-  "node_modules/firebase-admin/lib/app/lifecycle.js"(exports) {
+  "node_modules/firebase-admin/lib/app/lifecycle.js"(exports2) {
     "use strict";
-    Object.defineProperty(exports, "__esModule", { value: true });
-    exports.FIREBASE_CONFIG_VAR = exports.defaultAppStore = exports.AppStore = void 0;
-    exports.initializeApp = initializeApp2;
-    exports.getApp = getApp2;
-    exports.getApps = getApps2;
-    exports.deleteApp = deleteApp2;
-    var fs4 = __require("fs");
+    Object.defineProperty(exports2, "__esModule", { value: true });
+    exports2.FIREBASE_CONFIG_VAR = exports2.defaultAppStore = exports2.AppStore = void 0;
+    exports2.initializeApp = initializeApp2;
+    exports2.getApp = getApp2;
+    exports2.getApps = getApps2;
+    exports2.deleteApp = deleteApp2;
+    var fs4 = require("fs");
     var validator = require_validator();
     var error_1 = require_error2();
     var credential_internal_1 = require_credential_internal();
@@ -20424,7 +20418,7 @@ var require_lifecycle = __commonJS({
         this.appStore.delete(appName);
       }
     };
-    exports.AppStore = AppStore;
+    exports2.AppStore = AppStore;
     function validateAppOptionsSupportDeepEquals(requestedOptions, existingApp) {
       if (typeof requestedOptions.httpAgent !== "undefined") {
         throw new error_1.FirebaseAppError({
@@ -20458,22 +20452,22 @@ var require_lifecycle = __commonJS({
         });
       }
     }
-    exports.defaultAppStore = new AppStore();
+    exports2.defaultAppStore = new AppStore();
     function initializeApp2(options, appName = DEFAULT_APP_NAME) {
-      return exports.defaultAppStore.initializeApp(options, appName);
+      return exports2.defaultAppStore.initializeApp(options, appName);
     }
     function getApp2(appName = DEFAULT_APP_NAME) {
-      return exports.defaultAppStore.getApp(appName);
+      return exports2.defaultAppStore.getApp(appName);
     }
     function getApps2() {
-      return exports.defaultAppStore.getApps();
+      return exports2.defaultAppStore.getApps();
     }
     function deleteApp2(app2) {
-      return exports.defaultAppStore.deleteApp(app2);
+      return exports2.defaultAppStore.deleteApp(app2);
     }
-    exports.FIREBASE_CONFIG_VAR = "FIREBASE_CONFIG";
+    exports2.FIREBASE_CONFIG_VAR = "FIREBASE_CONFIG";
     function loadOptionsFromEnvVar() {
-      const config = process.env[exports.FIREBASE_CONFIG_VAR];
+      const config = process.env[exports2.FIREBASE_CONFIG_VAR];
       if (!validator.isNonEmptyString(config)) {
         return {};
       }
@@ -20493,13 +20487,13 @@ var require_lifecycle = __commonJS({
 
 // node_modules/firebase-admin/lib/app/credential-factory.js
 var require_credential_factory = __commonJS({
-  "node_modules/firebase-admin/lib/app/credential-factory.js"(exports) {
+  "node_modules/firebase-admin/lib/app/credential-factory.js"(exports2) {
     "use strict";
-    Object.defineProperty(exports, "__esModule", { value: true });
-    exports.applicationDefault = applicationDefault2;
-    exports.cert = cert2;
-    exports.refreshToken = refreshToken2;
-    exports.clearGlobalAppDefaultCred = clearGlobalAppDefaultCred;
+    Object.defineProperty(exports2, "__esModule", { value: true });
+    exports2.applicationDefault = applicationDefault2;
+    exports2.cert = cert2;
+    exports2.refreshToken = refreshToken2;
+    exports2.clearGlobalAppDefaultCred = clearGlobalAppDefaultCred;
     var credential_internal_1 = require_credential_internal();
     var globalAppDefaultCred;
     var globalCertCreds = {};
@@ -20532,58 +20526,58 @@ var require_credential_factory = __commonJS({
 
 // node_modules/firebase-admin/lib/app/index.js
 var require_app = __commonJS({
-  "node_modules/firebase-admin/lib/app/index.js"(exports) {
+  "node_modules/firebase-admin/lib/app/index.js"(exports2) {
     "use strict";
-    Object.defineProperty(exports, "__esModule", { value: true });
-    exports.SDK_VERSION = exports.AppErrorCode = exports.FirebaseAppError = exports.FirebaseError = exports.refreshToken = exports.cert = exports.applicationDefault = exports.deleteApp = exports.getApps = exports.getApp = exports.initializeApp = void 0;
+    Object.defineProperty(exports2, "__esModule", { value: true });
+    exports2.SDK_VERSION = exports2.AppErrorCode = exports2.FirebaseAppError = exports2.FirebaseError = exports2.refreshToken = exports2.cert = exports2.applicationDefault = exports2.deleteApp = exports2.getApps = exports2.getApp = exports2.initializeApp = void 0;
     var utils_1 = require_utils();
     var lifecycle_1 = require_lifecycle();
-    Object.defineProperty(exports, "initializeApp", { enumerable: true, get: function() {
+    Object.defineProperty(exports2, "initializeApp", { enumerable: true, get: function() {
       return lifecycle_1.initializeApp;
     } });
-    Object.defineProperty(exports, "getApp", { enumerable: true, get: function() {
+    Object.defineProperty(exports2, "getApp", { enumerable: true, get: function() {
       return lifecycle_1.getApp;
     } });
-    Object.defineProperty(exports, "getApps", { enumerable: true, get: function() {
+    Object.defineProperty(exports2, "getApps", { enumerable: true, get: function() {
       return lifecycle_1.getApps;
     } });
-    Object.defineProperty(exports, "deleteApp", { enumerable: true, get: function() {
+    Object.defineProperty(exports2, "deleteApp", { enumerable: true, get: function() {
       return lifecycle_1.deleteApp;
     } });
     var credential_factory_1 = require_credential_factory();
-    Object.defineProperty(exports, "applicationDefault", { enumerable: true, get: function() {
+    Object.defineProperty(exports2, "applicationDefault", { enumerable: true, get: function() {
       return credential_factory_1.applicationDefault;
     } });
-    Object.defineProperty(exports, "cert", { enumerable: true, get: function() {
+    Object.defineProperty(exports2, "cert", { enumerable: true, get: function() {
       return credential_factory_1.cert;
     } });
-    Object.defineProperty(exports, "refreshToken", { enumerable: true, get: function() {
+    Object.defineProperty(exports2, "refreshToken", { enumerable: true, get: function() {
       return credential_factory_1.refreshToken;
     } });
     var error_1 = require_error();
-    Object.defineProperty(exports, "FirebaseError", { enumerable: true, get: function() {
+    Object.defineProperty(exports2, "FirebaseError", { enumerable: true, get: function() {
       return error_1.FirebaseError;
     } });
     var error_2 = require_error2();
-    Object.defineProperty(exports, "FirebaseAppError", { enumerable: true, get: function() {
+    Object.defineProperty(exports2, "FirebaseAppError", { enumerable: true, get: function() {
       return error_2.FirebaseAppError;
     } });
-    Object.defineProperty(exports, "AppErrorCode", { enumerable: true, get: function() {
+    Object.defineProperty(exports2, "AppErrorCode", { enumerable: true, get: function() {
       return error_2.AppErrorCode;
     } });
-    exports.SDK_VERSION = (0, utils_1.getSdkVersion)();
+    exports2.SDK_VERSION = (0, utils_1.getSdkVersion)();
   }
 });
 
 // node_modules/firebase-admin/lib/auth/error.js
 var require_error3 = __commonJS({
-  "node_modules/firebase-admin/lib/auth/error.js"(exports) {
+  "node_modules/firebase-admin/lib/auth/error.js"(exports2) {
     "use strict";
-    Object.defineProperty(exports, "__esModule", { value: true });
-    exports.FirebaseAuthError = exports.authClientErrorCode = exports.AuthErrorCode = void 0;
+    Object.defineProperty(exports2, "__esModule", { value: true });
+    exports2.FirebaseAuthError = exports2.authClientErrorCode = exports2.AuthErrorCode = void 0;
     var error_1 = require_error();
     var deep_copy_1 = require_deep_copy();
-    exports.AuthErrorCode = {
+    exports2.AuthErrorCode = {
       AUTH_BLOCKING_TOKEN_EXPIRED: "auth-blocking-token-expired",
       BILLING_NOT_ENABLED: "billing-not-enabled",
       CLAIMS_TOO_LARGE: "claims-too-large",
@@ -20682,393 +20676,393 @@ var require_error3 = __commonJS({
       INVALID_RECAPTCHA_ENFORCEMENT_STATE: "invalid-recaptcha-enforcement-state",
       RECAPTCHA_NOT_ENABLED: "recaptcha-not-enabled"
     };
-    exports.authClientErrorCode = {
+    exports2.authClientErrorCode = {
       AUTH_BLOCKING_TOKEN_EXPIRED: {
-        code: exports.AuthErrorCode.AUTH_BLOCKING_TOKEN_EXPIRED,
+        code: exports2.AuthErrorCode.AUTH_BLOCKING_TOKEN_EXPIRED,
         message: "The provided Firebase Auth Blocking token is expired."
       },
       BILLING_NOT_ENABLED: {
-        code: exports.AuthErrorCode.BILLING_NOT_ENABLED,
+        code: exports2.AuthErrorCode.BILLING_NOT_ENABLED,
         message: "Feature requires billing to be enabled."
       },
       CLAIMS_TOO_LARGE: {
-        code: exports.AuthErrorCode.CLAIMS_TOO_LARGE,
+        code: exports2.AuthErrorCode.CLAIMS_TOO_LARGE,
         message: "Developer claims maximum payload size exceeded."
       },
       CONFIGURATION_EXISTS: {
-        code: exports.AuthErrorCode.CONFIGURATION_EXISTS,
+        code: exports2.AuthErrorCode.CONFIGURATION_EXISTS,
         message: "A configuration already exists with the provided identifier."
       },
       CONFIGURATION_NOT_FOUND: {
-        code: exports.AuthErrorCode.CONFIGURATION_NOT_FOUND,
+        code: exports2.AuthErrorCode.CONFIGURATION_NOT_FOUND,
         message: "There is no configuration corresponding to the provided identifier."
       },
       ID_TOKEN_EXPIRED: {
-        code: exports.AuthErrorCode.ID_TOKEN_EXPIRED,
+        code: exports2.AuthErrorCode.ID_TOKEN_EXPIRED,
         message: "The provided Firebase ID token is expired."
       },
       INVALID_ARGUMENT: {
-        code: exports.AuthErrorCode.INVALID_ARGUMENT,
+        code: exports2.AuthErrorCode.INVALID_ARGUMENT,
         message: "Invalid argument provided."
       },
       INVALID_CONFIG: {
-        code: exports.AuthErrorCode.INVALID_CONFIG,
+        code: exports2.AuthErrorCode.INVALID_CONFIG,
         message: "The provided configuration is invalid."
       },
       EMAIL_ALREADY_EXISTS: {
-        code: exports.AuthErrorCode.EMAIL_ALREADY_EXISTS,
+        code: exports2.AuthErrorCode.EMAIL_ALREADY_EXISTS,
         message: "The email address is already in use by another account."
       },
       EMAIL_NOT_FOUND: {
-        code: exports.AuthErrorCode.EMAIL_NOT_FOUND,
+        code: exports2.AuthErrorCode.EMAIL_NOT_FOUND,
         message: "There is no user record corresponding to the provided email."
       },
       FORBIDDEN_CLAIM: {
-        code: exports.AuthErrorCode.FORBIDDEN_CLAIM,
+        code: exports2.AuthErrorCode.FORBIDDEN_CLAIM,
         message: "The specified developer claim is reserved and cannot be specified."
       },
       INVALID_ID_TOKEN: {
-        code: exports.AuthErrorCode.INVALID_ID_TOKEN,
+        code: exports2.AuthErrorCode.INVALID_ID_TOKEN,
         message: "The provided ID token is not a valid Firebase ID token."
       },
       ID_TOKEN_REVOKED: {
-        code: exports.AuthErrorCode.ID_TOKEN_REVOKED,
+        code: exports2.AuthErrorCode.ID_TOKEN_REVOKED,
         message: "The Firebase ID token has been revoked."
       },
       INTERNAL_ERROR: {
-        code: exports.AuthErrorCode.INTERNAL_ERROR,
+        code: exports2.AuthErrorCode.INTERNAL_ERROR,
         message: "An internal error has occurred."
       },
       INVALID_CLAIMS: {
-        code: exports.AuthErrorCode.INVALID_CLAIMS,
+        code: exports2.AuthErrorCode.INVALID_CLAIMS,
         message: "The provided custom claim attributes are invalid."
       },
       INVALID_CONTINUE_URI: {
-        code: exports.AuthErrorCode.INVALID_CONTINUE_URI,
+        code: exports2.AuthErrorCode.INVALID_CONTINUE_URI,
         message: "The continue URL must be a valid URL string."
       },
       INVALID_CREATION_TIME: {
-        code: exports.AuthErrorCode.INVALID_CREATION_TIME,
+        code: exports2.AuthErrorCode.INVALID_CREATION_TIME,
         message: "The creation time must be a valid UTC date string."
       },
       INVALID_CREDENTIAL: {
-        code: exports.AuthErrorCode.INVALID_CREDENTIAL,
+        code: exports2.AuthErrorCode.INVALID_CREDENTIAL,
         message: "Invalid credential object provided."
       },
       INVALID_DISABLED_FIELD: {
-        code: exports.AuthErrorCode.INVALID_DISABLED_FIELD,
+        code: exports2.AuthErrorCode.INVALID_DISABLED_FIELD,
         message: "The disabled field must be a boolean."
       },
       INVALID_DISPLAY_NAME: {
-        code: exports.AuthErrorCode.INVALID_DISPLAY_NAME,
+        code: exports2.AuthErrorCode.INVALID_DISPLAY_NAME,
         message: "The displayName field must be a valid string."
       },
       INVALID_DYNAMIC_LINK_DOMAIN: {
-        code: exports.AuthErrorCode.INVALID_DYNAMIC_LINK_DOMAIN,
+        code: exports2.AuthErrorCode.INVALID_DYNAMIC_LINK_DOMAIN,
         message: "The provided dynamic link domain is not configured or authorized for the current project."
       },
       INVALID_HOSTING_LINK_DOMAIN: {
-        code: exports.AuthErrorCode.INVALID_HOSTING_LINK_DOMAIN,
+        code: exports2.AuthErrorCode.INVALID_HOSTING_LINK_DOMAIN,
         message: "The provided hosting link domain is not configured in Firebase Hosting or is not owned by the current project."
       },
       INVALID_EMAIL_VERIFIED: {
-        code: exports.AuthErrorCode.INVALID_EMAIL_VERIFIED,
+        code: exports2.AuthErrorCode.INVALID_EMAIL_VERIFIED,
         message: "The emailVerified field must be a boolean."
       },
       INVALID_EMAIL: {
-        code: exports.AuthErrorCode.INVALID_EMAIL,
+        code: exports2.AuthErrorCode.INVALID_EMAIL,
         message: "The email address is improperly formatted."
       },
       INVALID_NEW_EMAIL: {
-        code: exports.AuthErrorCode.INVALID_NEW_EMAIL,
+        code: exports2.AuthErrorCode.INVALID_NEW_EMAIL,
         message: "The new email address is improperly formatted."
       },
       INVALID_ENROLLED_FACTORS: {
-        code: exports.AuthErrorCode.INVALID_ENROLLED_FACTORS,
+        code: exports2.AuthErrorCode.INVALID_ENROLLED_FACTORS,
         message: "The enrolled factors must be a valid array of MultiFactorInfo objects."
       },
       INVALID_ENROLLMENT_TIME: {
-        code: exports.AuthErrorCode.INVALID_ENROLLMENT_TIME,
+        code: exports2.AuthErrorCode.INVALID_ENROLLMENT_TIME,
         message: "The second factor enrollment time must be a valid UTC date string."
       },
       INVALID_HASH_ALGORITHM: {
-        code: exports.AuthErrorCode.INVALID_HASH_ALGORITHM,
+        code: exports2.AuthErrorCode.INVALID_HASH_ALGORITHM,
         message: "The hash algorithm must match one of the strings in the list of supported algorithms."
       },
       INVALID_HASH_BLOCK_SIZE: {
-        code: exports.AuthErrorCode.INVALID_HASH_BLOCK_SIZE,
+        code: exports2.AuthErrorCode.INVALID_HASH_BLOCK_SIZE,
         message: "The hash block size must be a valid number."
       },
       INVALID_HASH_DERIVED_KEY_LENGTH: {
-        code: exports.AuthErrorCode.INVALID_HASH_DERIVED_KEY_LENGTH,
+        code: exports2.AuthErrorCode.INVALID_HASH_DERIVED_KEY_LENGTH,
         message: "The hash derived key length must be a valid number."
       },
       INVALID_HASH_KEY: {
-        code: exports.AuthErrorCode.INVALID_HASH_KEY,
+        code: exports2.AuthErrorCode.INVALID_HASH_KEY,
         message: "The hash key must a valid byte buffer."
       },
       INVALID_HASH_MEMORY_COST: {
-        code: exports.AuthErrorCode.INVALID_HASH_MEMORY_COST,
+        code: exports2.AuthErrorCode.INVALID_HASH_MEMORY_COST,
         message: "The hash memory cost must be a valid number."
       },
       INVALID_HASH_PARALLELIZATION: {
-        code: exports.AuthErrorCode.INVALID_HASH_PARALLELIZATION,
+        code: exports2.AuthErrorCode.INVALID_HASH_PARALLELIZATION,
         message: "The hash parallelization must be a valid number."
       },
       INVALID_HASH_ROUNDS: {
-        code: exports.AuthErrorCode.INVALID_HASH_ROUNDS,
+        code: exports2.AuthErrorCode.INVALID_HASH_ROUNDS,
         message: "The hash rounds must be a valid number."
       },
       INVALID_HASH_SALT_SEPARATOR: {
-        code: exports.AuthErrorCode.INVALID_HASH_SALT_SEPARATOR,
+        code: exports2.AuthErrorCode.INVALID_HASH_SALT_SEPARATOR,
         message: "The hashing algorithm salt separator field must be a valid byte buffer."
       },
       INVALID_LAST_SIGN_IN_TIME: {
-        code: exports.AuthErrorCode.INVALID_LAST_SIGN_IN_TIME,
+        code: exports2.AuthErrorCode.INVALID_LAST_SIGN_IN_TIME,
         message: "The last sign-in time must be a valid UTC date string."
       },
       INVALID_NAME: {
-        code: exports.AuthErrorCode.INVALID_NAME,
+        code: exports2.AuthErrorCode.INVALID_NAME,
         message: "The resource name provided is invalid."
       },
       INVALID_OAUTH_CLIENT_ID: {
-        code: exports.AuthErrorCode.INVALID_OAUTH_CLIENT_ID,
+        code: exports2.AuthErrorCode.INVALID_OAUTH_CLIENT_ID,
         message: "The provided OAuth client ID is invalid."
       },
       INVALID_PAGE_TOKEN: {
-        code: exports.AuthErrorCode.INVALID_PAGE_TOKEN,
+        code: exports2.AuthErrorCode.INVALID_PAGE_TOKEN,
         message: "The page token must be a valid non-empty string."
       },
       INVALID_PASSWORD: {
-        code: exports.AuthErrorCode.INVALID_PASSWORD,
+        code: exports2.AuthErrorCode.INVALID_PASSWORD,
         message: "The password must be a string with at least 6 characters."
       },
       INVALID_PASSWORD_HASH: {
-        code: exports.AuthErrorCode.INVALID_PASSWORD_HASH,
+        code: exports2.AuthErrorCode.INVALID_PASSWORD_HASH,
         message: "The password hash must be a valid byte buffer."
       },
       INVALID_PASSWORD_SALT: {
-        code: exports.AuthErrorCode.INVALID_PASSWORD_SALT,
+        code: exports2.AuthErrorCode.INVALID_PASSWORD_SALT,
         message: "The password salt must be a valid byte buffer."
       },
       INVALID_PHONE_NUMBER: {
-        code: exports.AuthErrorCode.INVALID_PHONE_NUMBER,
+        code: exports2.AuthErrorCode.INVALID_PHONE_NUMBER,
         message: "The phone number must be a non-empty E.164 standard compliant identifier string."
       },
       INVALID_PHOTO_URL: {
-        code: exports.AuthErrorCode.INVALID_PHOTO_URL,
+        code: exports2.AuthErrorCode.INVALID_PHOTO_URL,
         message: "The photoURL field must be a valid URL."
       },
       INVALID_PROJECT_ID: {
-        code: exports.AuthErrorCode.INVALID_PROJECT_ID,
+        code: exports2.AuthErrorCode.INVALID_PROJECT_ID,
         message: "Invalid parent project. Either parent project doesn't exist or didn't enable multi-tenancy."
       },
       INVALID_PROVIDER_DATA: {
-        code: exports.AuthErrorCode.INVALID_PROVIDER_DATA,
+        code: exports2.AuthErrorCode.INVALID_PROVIDER_DATA,
         message: "The providerData must be a valid array of UserInfo objects."
       },
       INVALID_PROVIDER_ID: {
-        code: exports.AuthErrorCode.INVALID_PROVIDER_ID,
+        code: exports2.AuthErrorCode.INVALID_PROVIDER_ID,
         message: "The providerId must be a valid supported provider identifier string."
       },
       INVALID_PROVIDER_UID: {
-        code: exports.AuthErrorCode.INVALID_PROVIDER_UID,
+        code: exports2.AuthErrorCode.INVALID_PROVIDER_UID,
         message: "The providerUid must be a valid provider uid string."
       },
       INVALID_OAUTH_RESPONSETYPE: {
-        code: exports.AuthErrorCode.INVALID_OAUTH_RESPONSETYPE,
+        code: exports2.AuthErrorCode.INVALID_OAUTH_RESPONSETYPE,
         message: "Only exactly one OAuth responseType should be set to true."
       },
       INVALID_SESSION_COOKIE_DURATION: {
-        code: exports.AuthErrorCode.INVALID_SESSION_COOKIE_DURATION,
+        code: exports2.AuthErrorCode.INVALID_SESSION_COOKIE_DURATION,
         message: "The session cookie duration must be a valid number in milliseconds between 5 minutes and 2 weeks."
       },
       INVALID_TENANT_ID: {
-        code: exports.AuthErrorCode.INVALID_TENANT_ID,
+        code: exports2.AuthErrorCode.INVALID_TENANT_ID,
         message: "The tenant ID must be a valid non-empty string."
       },
       INVALID_TENANT_TYPE: {
-        code: exports.AuthErrorCode.INVALID_TENANT_TYPE,
+        code: exports2.AuthErrorCode.INVALID_TENANT_TYPE,
         message: 'Tenant type must be either "full_service" or "lightweight".'
       },
       INVALID_TESTING_PHONE_NUMBER: {
-        code: exports.AuthErrorCode.INVALID_TESTING_PHONE_NUMBER,
+        code: exports2.AuthErrorCode.INVALID_TESTING_PHONE_NUMBER,
         message: "Invalid testing phone number or invalid test code provided."
       },
       INVALID_UID: {
-        code: exports.AuthErrorCode.INVALID_UID,
+        code: exports2.AuthErrorCode.INVALID_UID,
         message: "The uid must be a non-empty string with at most 128 characters."
       },
       INVALID_USER_IMPORT: {
-        code: exports.AuthErrorCode.INVALID_USER_IMPORT,
+        code: exports2.AuthErrorCode.INVALID_USER_IMPORT,
         message: "The user record to import is invalid."
       },
       INVALID_TOKENS_VALID_AFTER_TIME: {
-        code: exports.AuthErrorCode.INVALID_TOKENS_VALID_AFTER_TIME,
+        code: exports2.AuthErrorCode.INVALID_TOKENS_VALID_AFTER_TIME,
         message: "The tokensValidAfterTime must be a valid UTC number in seconds."
       },
       MISMATCHING_TENANT_ID: {
-        code: exports.AuthErrorCode.MISMATCHING_TENANT_ID,
+        code: exports2.AuthErrorCode.MISMATCHING_TENANT_ID,
         message: "User tenant ID does not match with the current TenantAwareAuth tenant ID."
       },
       MISSING_ANDROID_PACKAGE_NAME: {
-        code: exports.AuthErrorCode.MISSING_ANDROID_PACKAGE_NAME,
+        code: exports2.AuthErrorCode.MISSING_ANDROID_PACKAGE_NAME,
         message: "An Android Package Name must be provided if the Android App is required to be installed."
       },
       MISSING_CONFIG: {
-        code: exports.AuthErrorCode.MISSING_CONFIG,
+        code: exports2.AuthErrorCode.MISSING_CONFIG,
         message: "The provided configuration is missing required attributes."
       },
       MISSING_CONTINUE_URI: {
-        code: exports.AuthErrorCode.MISSING_CONTINUE_URI,
+        code: exports2.AuthErrorCode.MISSING_CONTINUE_URI,
         message: "A valid continue URL must be provided in the request."
       },
       MISSING_DISPLAY_NAME: {
-        code: exports.AuthErrorCode.MISSING_DISPLAY_NAME,
+        code: exports2.AuthErrorCode.MISSING_DISPLAY_NAME,
         message: "The resource being created or edited is missing a valid display name."
       },
       MISSING_EMAIL: {
-        code: exports.AuthErrorCode.MISSING_EMAIL,
+        code: exports2.AuthErrorCode.MISSING_EMAIL,
         message: "The email is required for the specified action. For example, a multi-factor user requires a verified email."
       },
       MISSING_IOS_BUNDLE_ID: {
-        code: exports.AuthErrorCode.MISSING_IOS_BUNDLE_ID,
+        code: exports2.AuthErrorCode.MISSING_IOS_BUNDLE_ID,
         message: "The request is missing an iOS Bundle ID."
       },
       MISSING_ISSUER: {
-        code: exports.AuthErrorCode.MISSING_ISSUER,
+        code: exports2.AuthErrorCode.MISSING_ISSUER,
         message: "The OAuth/OIDC configuration issuer must not be empty."
       },
       MISSING_HASH_ALGORITHM: {
-        code: exports.AuthErrorCode.MISSING_HASH_ALGORITHM,
+        code: exports2.AuthErrorCode.MISSING_HASH_ALGORITHM,
         message: "Importing users with password hashes requires that the hashing algorithm and its parameters be provided."
       },
       MISSING_OAUTH_CLIENT_ID: {
-        code: exports.AuthErrorCode.MISSING_OAUTH_CLIENT_ID,
+        code: exports2.AuthErrorCode.MISSING_OAUTH_CLIENT_ID,
         message: "The OAuth/OIDC configuration client ID must not be empty."
       },
       MISSING_OAUTH_CLIENT_SECRET: {
-        code: exports.AuthErrorCode.MISSING_OAUTH_CLIENT_SECRET,
+        code: exports2.AuthErrorCode.MISSING_OAUTH_CLIENT_SECRET,
         message: "The OAuth configuration client secret is required to enable OIDC code flow."
       },
       MISSING_PROVIDER_ID: {
-        code: exports.AuthErrorCode.MISSING_PROVIDER_ID,
+        code: exports2.AuthErrorCode.MISSING_PROVIDER_ID,
         message: "A valid provider ID must be provided in the request."
       },
       MISSING_SAML_RELYING_PARTY_CONFIG: {
-        code: exports.AuthErrorCode.MISSING_SAML_RELYING_PARTY_CONFIG,
+        code: exports2.AuthErrorCode.MISSING_SAML_RELYING_PARTY_CONFIG,
         message: "The SAML configuration provided is missing a relying party configuration."
       },
       MAXIMUM_TEST_PHONE_NUMBER_EXCEEDED: {
-        code: exports.AuthErrorCode.MAXIMUM_TEST_PHONE_NUMBER_EXCEEDED,
+        code: exports2.AuthErrorCode.MAXIMUM_TEST_PHONE_NUMBER_EXCEEDED,
         message: "The maximum allowed number of test phone number / code pairs has been exceeded."
       },
       MAXIMUM_USER_COUNT_EXCEEDED: {
-        code: exports.AuthErrorCode.MAXIMUM_USER_COUNT_EXCEEDED,
+        code: exports2.AuthErrorCode.MAXIMUM_USER_COUNT_EXCEEDED,
         message: "The maximum allowed number of users to import has been exceeded."
       },
       MISSING_UID: {
-        code: exports.AuthErrorCode.MISSING_UID,
+        code: exports2.AuthErrorCode.MISSING_UID,
         message: "A uid identifier is required for the current operation."
       },
       OPERATION_NOT_ALLOWED: {
-        code: exports.AuthErrorCode.OPERATION_NOT_ALLOWED,
+        code: exports2.AuthErrorCode.OPERATION_NOT_ALLOWED,
         message: "The given sign-in provider is disabled for this Firebase project. Enable it in the Firebase console, under the sign-in method tab of the Auth section."
       },
       PASSWORD_DOES_NOT_MEET_REQUIREMENTS: {
-        code: exports.AuthErrorCode.PASSWORD_DOES_NOT_MEET_REQUIREMENTS,
+        code: exports2.AuthErrorCode.PASSWORD_DOES_NOT_MEET_REQUIREMENTS,
         message: "The password does not meet the requirements."
       },
       PHONE_NUMBER_ALREADY_EXISTS: {
-        code: exports.AuthErrorCode.PHONE_NUMBER_ALREADY_EXISTS,
+        code: exports2.AuthErrorCode.PHONE_NUMBER_ALREADY_EXISTS,
         message: "The user with the provided phone number already exists."
       },
       PROJECT_NOT_FOUND: {
-        code: exports.AuthErrorCode.PROJECT_NOT_FOUND,
+        code: exports2.AuthErrorCode.PROJECT_NOT_FOUND,
         message: "No Firebase project was found for the provided credential."
       },
       INSUFFICIENT_PERMISSION: {
-        code: exports.AuthErrorCode.INSUFFICIENT_PERMISSION,
+        code: exports2.AuthErrorCode.INSUFFICIENT_PERMISSION,
         message: 'Credential implementation provided to initializeApp() via the "credential" property has insufficient permission to access the requested resource. See https://firebase.google.com/docs/admin/setup for details on how to authenticate this SDK with appropriate permissions.'
       },
       QUOTA_EXCEEDED: {
-        code: exports.AuthErrorCode.QUOTA_EXCEEDED,
+        code: exports2.AuthErrorCode.QUOTA_EXCEEDED,
         message: "The project quota for the specified operation has been exceeded."
       },
       SECOND_FACTOR_LIMIT_EXCEEDED: {
-        code: exports.AuthErrorCode.SECOND_FACTOR_LIMIT_EXCEEDED,
+        code: exports2.AuthErrorCode.SECOND_FACTOR_LIMIT_EXCEEDED,
         message: "The maximum number of allowed second factors on a user has been exceeded."
       },
       SECOND_FACTOR_UID_ALREADY_EXISTS: {
-        code: exports.AuthErrorCode.SECOND_FACTOR_UID_ALREADY_EXISTS,
+        code: exports2.AuthErrorCode.SECOND_FACTOR_UID_ALREADY_EXISTS,
         message: 'The specified second factor "uid" already exists.'
       },
       SESSION_COOKIE_EXPIRED: {
-        code: exports.AuthErrorCode.SESSION_COOKIE_EXPIRED,
+        code: exports2.AuthErrorCode.SESSION_COOKIE_EXPIRED,
         message: "The Firebase session cookie is expired."
       },
       SESSION_COOKIE_REVOKED: {
-        code: exports.AuthErrorCode.SESSION_COOKIE_REVOKED,
+        code: exports2.AuthErrorCode.SESSION_COOKIE_REVOKED,
         message: "The Firebase session cookie has been revoked."
       },
       TENANT_NOT_FOUND: {
-        code: exports.AuthErrorCode.TENANT_NOT_FOUND,
+        code: exports2.AuthErrorCode.TENANT_NOT_FOUND,
         message: "There is no tenant corresponding to the provided identifier."
       },
       TOO_MANY_REQUESTS: {
-        code: exports.AuthErrorCode.TOO_MANY_REQUESTS,
+        code: exports2.AuthErrorCode.TOO_MANY_REQUESTS,
         message: "The request was rate limited due to too many attempts. Try again later."
       },
       UID_ALREADY_EXISTS: {
-        code: exports.AuthErrorCode.UID_ALREADY_EXISTS,
+        code: exports2.AuthErrorCode.UID_ALREADY_EXISTS,
         message: "The user with the provided uid already exists."
       },
       UNAUTHORIZED_DOMAIN: {
-        code: exports.AuthErrorCode.UNAUTHORIZED_DOMAIN,
+        code: exports2.AuthErrorCode.UNAUTHORIZED_DOMAIN,
         message: "The domain of the continue URL is not whitelisted. Whitelist the domain in the Firebase console."
       },
       UNSUPPORTED_FIRST_FACTOR: {
-        code: exports.AuthErrorCode.UNSUPPORTED_FIRST_FACTOR,
+        code: exports2.AuthErrorCode.UNSUPPORTED_FIRST_FACTOR,
         message: "A multi-factor user requires a supported first factor."
       },
       UNSUPPORTED_SECOND_FACTOR: {
-        code: exports.AuthErrorCode.UNSUPPORTED_SECOND_FACTOR,
+        code: exports2.AuthErrorCode.UNSUPPORTED_SECOND_FACTOR,
         message: "The request specified an unsupported type of second factor."
       },
       UNSUPPORTED_TENANT_OPERATION: {
-        code: exports.AuthErrorCode.UNSUPPORTED_TENANT_OPERATION,
+        code: exports2.AuthErrorCode.UNSUPPORTED_TENANT_OPERATION,
         message: "This operation is not supported in a multi-tenant context."
       },
       UNVERIFIED_EMAIL: {
-        code: exports.AuthErrorCode.UNVERIFIED_EMAIL,
+        code: exports2.AuthErrorCode.UNVERIFIED_EMAIL,
         message: "A verified email is required for the specified action. For example, a multi-factor user requires a verified email."
       },
       USER_NOT_FOUND: {
-        code: exports.AuthErrorCode.USER_NOT_FOUND,
+        code: exports2.AuthErrorCode.USER_NOT_FOUND,
         message: "There is no user record corresponding to the provided identifier."
       },
       NOT_FOUND: {
-        code: exports.AuthErrorCode.NOT_FOUND,
+        code: exports2.AuthErrorCode.NOT_FOUND,
         message: "The requested resource was not found."
       },
       USER_DISABLED: {
-        code: exports.AuthErrorCode.USER_DISABLED,
+        code: exports2.AuthErrorCode.USER_DISABLED,
         message: "The user record is disabled."
       },
       USER_NOT_DISABLED: {
-        code: exports.AuthErrorCode.USER_NOT_DISABLED,
+        code: exports2.AuthErrorCode.USER_NOT_DISABLED,
         message: "The user must be disabled in order to bulk delete it (or you must pass force=true)."
       },
       INVALID_RECAPTCHA_ACTION: {
-        code: exports.AuthErrorCode.INVALID_RECAPTCHA_ACTION,
+        code: exports2.AuthErrorCode.INVALID_RECAPTCHA_ACTION,
         message: 'reCAPTCHA action must be "BLOCK".'
       },
       INVALID_RECAPTCHA_ENFORCEMENT_STATE: {
-        code: exports.AuthErrorCode.INVALID_RECAPTCHA_ENFORCEMENT_STATE,
+        code: exports2.AuthErrorCode.INVALID_RECAPTCHA_ENFORCEMENT_STATE,
         message: 'reCAPTCHA enforcement state must be either "OFF", "AUDIT" or "ENFORCE".'
       },
       RECAPTCHA_NOT_ENABLED: {
-        code: exports.AuthErrorCode.RECAPTCHA_NOT_ENABLED,
+        code: exports2.AuthErrorCode.RECAPTCHA_NOT_ENABLED,
         message: "reCAPTCHA enterprise is not enabled."
       }
     };
@@ -21227,7 +21221,7 @@ var require_error3 = __commonJS({
           serverErrorCode = serverErrorCode.substring(0, colonSeparator).trim();
         }
         const clientCodeKey = AUTH_SERVER_TO_CLIENT_CODE[serverErrorCode] || "INTERNAL_ERROR";
-        const error = (0, deep_copy_1.deepCopy)(exports.authClientErrorCode[clientCodeKey]);
+        const error = (0, deep_copy_1.deepCopy)(exports2.authClientErrorCode[clientCodeKey]);
         error.message = customMessage || message2 || error.message;
         error.cause = serverError;
         error.httpResponse = serverError?.response ? (0, error_1.toHttpResponse)(serverError.response) : void 0;
@@ -21247,16 +21241,16 @@ var require_error3 = __commonJS({
         this.codePrefix = "auth";
       }
     };
-    exports.FirebaseAuthError = FirebaseAuthError2;
+    exports2.FirebaseAuthError = FirebaseAuthError2;
   }
 });
 
 // node_modules/@fastify/busboy/deps/streamsearch/sbmh.js
 var require_sbmh = __commonJS({
-  "node_modules/@fastify/busboy/deps/streamsearch/sbmh.js"(exports, module) {
+  "node_modules/@fastify/busboy/deps/streamsearch/sbmh.js"(exports2, module2) {
     "use strict";
-    var { EventEmitter } = __require("node:events");
-    var { inherits } = __require("node:util");
+    var { EventEmitter } = require("node:events");
+    var { inherits } = require("node:util");
     function SBMH(needle) {
       if (typeof needle === "string") {
         needle = Buffer.from(needle);
@@ -21380,31 +21374,31 @@ var require_sbmh = __commonJS({
       }
       return true;
     };
-    module.exports = SBMH;
+    module2.exports = SBMH;
   }
 });
 
 // node_modules/@fastify/busboy/deps/dicer/lib/PartStream.js
 var require_PartStream = __commonJS({
-  "node_modules/@fastify/busboy/deps/dicer/lib/PartStream.js"(exports, module) {
+  "node_modules/@fastify/busboy/deps/dicer/lib/PartStream.js"(exports2, module2) {
     "use strict";
-    var inherits = __require("node:util").inherits;
-    var ReadableStream2 = __require("node:stream").Readable;
+    var inherits = require("node:util").inherits;
+    var ReadableStream2 = require("node:stream").Readable;
     function PartStream(opts) {
       ReadableStream2.call(this, opts);
     }
     inherits(PartStream, ReadableStream2);
     PartStream.prototype._read = function(n) {
     };
-    module.exports = PartStream;
+    module2.exports = PartStream;
   }
 });
 
 // node_modules/@fastify/busboy/lib/utils/getLimit.js
 var require_getLimit = __commonJS({
-  "node_modules/@fastify/busboy/lib/utils/getLimit.js"(exports, module) {
+  "node_modules/@fastify/busboy/lib/utils/getLimit.js"(exports2, module2) {
     "use strict";
-    module.exports = function getLimit(limits, name, defaultLimit) {
+    module2.exports = function getLimit(limits, name, defaultLimit) {
       if (!limits || limits[name] === void 0 || limits[name] === null) {
         return defaultLimit;
       }
@@ -21418,10 +21412,10 @@ var require_getLimit = __commonJS({
 
 // node_modules/@fastify/busboy/deps/dicer/lib/HeaderParser.js
 var require_HeaderParser = __commonJS({
-  "node_modules/@fastify/busboy/deps/dicer/lib/HeaderParser.js"(exports, module) {
+  "node_modules/@fastify/busboy/deps/dicer/lib/HeaderParser.js"(exports2, module2) {
     "use strict";
-    var EventEmitter = __require("node:events").EventEmitter;
-    var inherits = __require("node:util").inherits;
+    var EventEmitter = require("node:events").EventEmitter;
+    var inherits = require("node:util").inherits;
     var getLimit = require_getLimit();
     var B_DCRLF = Buffer.from("\r\n\r\n");
     var S_DCRLF = "\r\n\r\n";
@@ -21565,16 +21559,16 @@ var require_HeaderParser = __commonJS({
         lineStart = lineEnd + 2;
       }
     };
-    module.exports = HeaderParser;
+    module2.exports = HeaderParser;
   }
 });
 
 // node_modules/@fastify/busboy/deps/dicer/lib/Dicer.js
 var require_Dicer = __commonJS({
-  "node_modules/@fastify/busboy/deps/dicer/lib/Dicer.js"(exports, module) {
+  "node_modules/@fastify/busboy/deps/dicer/lib/Dicer.js"(exports2, module2) {
     "use strict";
-    var WritableStream = __require("node:stream").Writable;
-    var inherits = __require("node:util").inherits;
+    var WritableStream = require("node:stream").Writable;
+    var inherits = require("node:util").inherits;
     var StreamSearch = require_sbmh();
     var PartStream = require_PartStream();
     var HeaderParser = require_HeaderParser();
@@ -21804,13 +21798,13 @@ var require_Dicer = __commonJS({
         cb();
       }
     };
-    module.exports = Dicer;
+    module2.exports = Dicer;
   }
 });
 
 // node_modules/@fastify/busboy/lib/utils/decodeText.js
 var require_decodeText = __commonJS({
-  "node_modules/@fastify/busboy/lib/utils/decodeText.js"(exports, module) {
+  "node_modules/@fastify/busboy/lib/utils/decodeText.js"(exports2, module2) {
     "use strict";
     var utf8Decoder = new TextDecoder("utf-8");
     var textDecoders = /* @__PURE__ */ new Map([
@@ -21909,9 +21903,9 @@ var require_decodeText = __commonJS({
         if (typeof data === "string") {
           data = Buffer.from(data, sourceEncoding);
         }
-        if (textDecoders.has(exports.toString())) {
+        if (textDecoders.has(exports2.toString())) {
           try {
-            return textDecoders.get(exports).decode(data);
+            return textDecoders.get(exports2).decode(data);
           } catch {
           }
         }
@@ -21924,13 +21918,13 @@ var require_decodeText = __commonJS({
       }
       return text;
     }
-    module.exports = decodeText;
+    module2.exports = decodeText;
   }
 });
 
 // node_modules/@fastify/busboy/lib/utils/parseParams.js
 var require_parseParams = __commonJS({
-  "node_modules/@fastify/busboy/lib/utils/parseParams.js"(exports, module) {
+  "node_modules/@fastify/busboy/lib/utils/parseParams.js"(exports2, module2) {
     "use strict";
     var decodeText = require_decodeText();
     var RE_ENCODED = /%[a-fA-F0-9][a-fA-F0-9]/g;
@@ -22572,15 +22566,15 @@ var require_parseParams = __commonJS({
       }
       return res;
     }
-    module.exports = parseParams;
+    module2.exports = parseParams;
   }
 });
 
 // node_modules/@fastify/busboy/lib/utils/basename.js
 var require_basename = __commonJS({
-  "node_modules/@fastify/busboy/lib/utils/basename.js"(exports, module) {
+  "node_modules/@fastify/busboy/lib/utils/basename.js"(exports2, module2) {
     "use strict";
-    module.exports = function basename2(path3) {
+    module2.exports = function basename2(path3) {
       if (typeof path3 !== "string") {
         return "";
       }
@@ -22600,10 +22594,10 @@ var require_basename = __commonJS({
 
 // node_modules/@fastify/busboy/lib/types/multipart.js
 var require_multipart = __commonJS({
-  "node_modules/@fastify/busboy/lib/types/multipart.js"(exports, module) {
+  "node_modules/@fastify/busboy/lib/types/multipart.js"(exports2, module2) {
     "use strict";
-    var { Readable } = __require("node:stream");
-    var { inherits } = __require("node:util");
+    var { Readable } = require("node:stream");
+    var { inherits } = require("node:util");
     var Dicer = require_Dicer();
     var parseParams = require_parseParams();
     var decodeText = require_decodeText();
@@ -22894,13 +22888,13 @@ var require_multipart = __commonJS({
     inherits(FileStream, Readable);
     FileStream.prototype._read = function(n) {
     };
-    module.exports = Multipart;
+    module2.exports = Multipart;
   }
 });
 
 // node_modules/@fastify/busboy/lib/utils/Decoder.js
 var require_Decoder = __commonJS({
-  "node_modules/@fastify/busboy/lib/utils/Decoder.js"(exports, module) {
+  "node_modules/@fastify/busboy/lib/utils/Decoder.js"(exports2, module2) {
     "use strict";
     var RE_PLUS = /\+/g;
     var HEX = [
@@ -23078,13 +23072,13 @@ var require_Decoder = __commonJS({
     Decoder.prototype.reset = function() {
       this.buffer = void 0;
     };
-    module.exports = Decoder;
+    module2.exports = Decoder;
   }
 });
 
 // node_modules/@fastify/busboy/lib/types/urlencoded.js
 var require_urlencoded = __commonJS({
-  "node_modules/@fastify/busboy/lib/types/urlencoded.js"(exports, module) {
+  "node_modules/@fastify/busboy/lib/types/urlencoded.js"(exports2, module2) {
     "use strict";
     var Decoder = require_Decoder();
     var decodeText = require_decodeText();
@@ -23314,16 +23308,16 @@ var require_urlencoded = __commonJS({
         this._valTrunc = true;
       }
     };
-    module.exports = UrlEncoded;
+    module2.exports = UrlEncoded;
   }
 });
 
 // node_modules/@fastify/busboy/index.js
 var require_busboy = __commonJS({
-  "node_modules/@fastify/busboy/index.js"(exports, module) {
+  "node_modules/@fastify/busboy/index.js"(exports2, module2) {
     "use strict";
-    var WritableStream = __require("node:stream").Writable;
-    var { inherits } = __require("node:util");
+    var WritableStream = require("node:stream").Writable;
+    var { inherits } = require("node:util");
     var Dicer = require_Dicer();
     var MultipartParser2 = require_multipart();
     var UrlencodedParser = require_urlencoded();
@@ -23390,28 +23384,28 @@ var require_busboy = __commonJS({
     Busboy.prototype._write = function(chunk, encoding, cb) {
       this._parser.write(chunk, cb);
     };
-    module.exports = Busboy;
-    module.exports.default = Busboy;
-    module.exports.Busboy = Busboy;
-    module.exports.Dicer = Dicer;
+    module2.exports = Busboy;
+    module2.exports.default = Busboy;
+    module2.exports.Busboy = Busboy;
+    module2.exports.Dicer = Dicer;
   }
 });
 
 // node_modules/firebase-admin/lib/utils/api-request.js
 var require_api_request = __commonJS({
-  "node_modules/firebase-admin/lib/utils/api-request.js"(exports) {
+  "node_modules/firebase-admin/lib/utils/api-request.js"(exports2) {
     "use strict";
-    Object.defineProperty(exports, "__esModule", { value: true });
-    exports.Http2SessionHandler = exports.ExponentialBackoffPoller = exports.ApiSettings = exports.AuthorizedHttp2Client = exports.AuthorizedHttpClient = exports.Http2Client = exports.HttpClient = exports.RequestClient = exports.RequestResponseError = void 0;
-    exports.defaultRetryConfig = defaultRetryConfig;
-    exports.parseHttpResponse = parseHttpResponse;
+    Object.defineProperty(exports2, "__esModule", { value: true });
+    exports2.Http2SessionHandler = exports2.ExponentialBackoffPoller = exports2.ApiSettings = exports2.AuthorizedHttp2Client = exports2.AuthorizedHttpClient = exports2.Http2Client = exports2.HttpClient = exports2.RequestClient = exports2.RequestResponseError = void 0;
+    exports2.defaultRetryConfig = defaultRetryConfig;
+    exports2.parseHttpResponse = parseHttpResponse;
     var error_1 = require_error();
     var error_2 = require_error2();
     var validator = require_validator();
-    var http3 = __require("http");
-    var https2 = __require("https");
-    var http22 = __require("http2");
-    var events_1 = __require("events");
+    var http3 = require("http");
+    var https2 = require("https");
+    var http22 = require("http2");
+    var events_1 = require("events");
     var credential_internal_1 = require_credential_internal();
     var index_1 = require_utils();
     var DefaultRequestResponse = class {
@@ -23478,7 +23472,7 @@ var require_api_request = __commonJS({
         Object.setPrototypeOf(this, _RequestResponseError.prototype);
       }
     };
-    exports.RequestResponseError = RequestResponseError;
+    exports2.RequestResponseError = RequestResponseError;
     function defaultRetryConfig() {
       return {
         maxRetries: 4,
@@ -23603,7 +23597,7 @@ var require_api_request = __commonJS({
         return Math.min(delayInSeconds * 1e3, this.retry.maxDelayInMillis);
       }
     };
-    exports.RequestClient = RequestClient;
+    exports2.RequestClient = RequestClient;
     var HttpClient = class extends RequestClient {
       constructor(retry) {
         super(retry);
@@ -23662,7 +23656,7 @@ var require_api_request = __commonJS({
         });
       }
     };
-    exports.HttpClient = HttpClient;
+    exports2.HttpClient = HttpClient;
     var Http2Client = class extends RequestClient {
       constructor(retry = defaultRetryConfig()) {
         super(retry);
@@ -23721,7 +23715,7 @@ var require_api_request = __commonJS({
         });
       }
     };
-    exports.Http2Client = Http2Client;
+    exports2.Http2Client = Http2Client;
     function parseHttpResponse(response, config) {
       const responseText = validator.isBuffer(response) ? response.toString("utf-8") : response;
       const endOfHeaderPos = responseText.indexOf("\r\n\r\n");
@@ -23931,7 +23925,7 @@ var require_api_request = __commonJS({
         let respStream = res;
         const encodings = ["gzip", "compress", "deflate"];
         if (res.headers["content-encoding"] && encodings.indexOf(res.headers["content-encoding"]) !== -1) {
-          const zlib2 = __require("zlib");
+          const zlib2 = require("zlib");
           respStream = respStream.pipe(zlib2.createUnzip());
           delete res.headers["content-encoding"];
         }
@@ -24019,7 +24013,7 @@ var require_api_request = __commonJS({
         let respStream = stream;
         const encodings = ["gzip", "compress", "deflate"];
         if (headers["content-encoding"] && encodings.indexOf(headers["content-encoding"]) !== -1) {
-          const zlib2 = __require("zlib");
+          const zlib2 = require("zlib");
           respStream = respStream.pipe(zlib2.createUnzip());
           delete headers["content-encoding"];
         }
@@ -24175,7 +24169,7 @@ var require_api_request = __commonJS({
         return this.app.INTERNAL.getToken().then((accessTokenObj) => accessTokenObj.accessToken);
       }
     };
-    exports.AuthorizedHttpClient = AuthorizedHttpClient;
+    exports2.AuthorizedHttpClient = AuthorizedHttpClient;
     var AuthorizedHttp2Client = class extends Http2Client {
       constructor(app2) {
         super();
@@ -24205,7 +24199,7 @@ var require_api_request = __commonJS({
         return this.app.INTERNAL.getToken().then((accessTokenObj) => accessTokenObj.accessToken);
       }
     };
-    exports.AuthorizedHttp2Client = AuthorizedHttp2Client;
+    exports2.AuthorizedHttp2Client = AuthorizedHttp2Client;
     var ApiSettings = class {
       constructor(endpoint, httpMethod = "POST") {
         this.endpoint = endpoint;
@@ -24247,7 +24241,7 @@ var require_api_request = __commonJS({
         return this.responseValidator;
       }
     };
-    exports.ApiSettings = ApiSettings;
+    exports2.ApiSettings = ApiSettings;
     var ExponentialBackoffPoller = class extends events_1.EventEmitter {
       constructor(initialPollingDelayMillis = 1e3, maxPollingDelayMillis = 1e4, masterTimeoutMillis = 6e4) {
         super();
@@ -24319,7 +24313,7 @@ var require_api_request = __commonJS({
         }
       }
     };
-    exports.ExponentialBackoffPoller = ExponentialBackoffPoller;
+    exports2.ExponentialBackoffPoller = ExponentialBackoffPoller;
     var Http2SessionHandler = class {
       constructor(url) {
         this.sessionErrors = [];
@@ -24372,17 +24366,17 @@ var require_api_request = __commonJS({
         this.http2Session?.close();
       }
     };
-    exports.Http2SessionHandler = Http2SessionHandler;
+    exports2.Http2SessionHandler = Http2SessionHandler;
   }
 });
 
 // node_modules/firebase-admin/lib/auth/user-import-builder.js
 var require_user_import_builder = __commonJS({
-  "node_modules/firebase-admin/lib/auth/user-import-builder.js"(exports) {
+  "node_modules/firebase-admin/lib/auth/user-import-builder.js"(exports2) {
     "use strict";
-    Object.defineProperty(exports, "__esModule", { value: true });
-    exports.UserImportBuilder = void 0;
-    exports.convertMultiFactorInfoToServerFormat = convertMultiFactorInfoToServerFormat;
+    Object.defineProperty(exports2, "__esModule", { value: true });
+    exports2.UserImportBuilder = void 0;
+    exports2.convertMultiFactorInfoToServerFormat = convertMultiFactorInfoToServerFormat;
     var deep_copy_1 = require_deep_copy();
     var utils = require_utils();
     var validator = require_validator();
@@ -24693,16 +24687,16 @@ var require_user_import_builder = __commonJS({
         return populatedUsers;
       }
     };
-    exports.UserImportBuilder = UserImportBuilder;
+    exports2.UserImportBuilder = UserImportBuilder;
   }
 });
 
 // node_modules/firebase-admin/lib/auth/action-code-settings-builder.js
 var require_action_code_settings_builder = __commonJS({
-  "node_modules/firebase-admin/lib/auth/action-code-settings-builder.js"(exports) {
+  "node_modules/firebase-admin/lib/auth/action-code-settings-builder.js"(exports2) {
     "use strict";
-    Object.defineProperty(exports, "__esModule", { value: true });
-    exports.ActionCodeSettingsBuilder = void 0;
+    Object.defineProperty(exports2, "__esModule", { value: true });
+    exports2.ActionCodeSettingsBuilder = void 0;
     var validator = require_validator();
     var error_1 = require_error3();
     var ActionCodeSettingsBuilder = class {
@@ -24789,21 +24783,21 @@ var require_action_code_settings_builder = __commonJS({
         return request;
       }
     };
-    exports.ActionCodeSettingsBuilder = ActionCodeSettingsBuilder;
+    exports2.ActionCodeSettingsBuilder = ActionCodeSettingsBuilder;
   }
 });
 
 // node_modules/firebase-admin/lib/auth/auth-config.js
 var require_auth_config = __commonJS({
-  "node_modules/firebase-admin/lib/auth/auth-config.js"(exports) {
+  "node_modules/firebase-admin/lib/auth/auth-config.js"(exports2) {
     "use strict";
-    Object.defineProperty(exports, "__esModule", { value: true });
-    exports.EmailPrivacyAuthConfig = exports.PasswordPolicyAuthConfig = exports.MobileLinksAuthConfig = exports.RecaptchaAuthConfig = exports.SmsRegionsAuthConfig = exports.OIDCConfig = exports.SAMLConfig = exports.EmailSignInConfig = exports.MultiFactorAuthConfig = exports.MAXIMUM_TEST_PHONE_NUMBERS = void 0;
-    exports.validateTestPhoneNumbers = validateTestPhoneNumbers;
+    Object.defineProperty(exports2, "__esModule", { value: true });
+    exports2.EmailPrivacyAuthConfig = exports2.PasswordPolicyAuthConfig = exports2.MobileLinksAuthConfig = exports2.RecaptchaAuthConfig = exports2.SmsRegionsAuthConfig = exports2.OIDCConfig = exports2.SAMLConfig = exports2.EmailSignInConfig = exports2.MultiFactorAuthConfig = exports2.MAXIMUM_TEST_PHONE_NUMBERS = void 0;
+    exports2.validateTestPhoneNumbers = validateTestPhoneNumbers;
     var validator = require_validator();
     var deep_copy_1 = require_deep_copy();
     var error_1 = require_error3();
-    exports.MAXIMUM_TEST_PHONE_NUMBERS = 10;
+    exports2.MAXIMUM_TEST_PHONE_NUMBERS = 10;
     var AUTH_FACTOR_CLIENT_TO_SERVER_TYPE = {
       phone: "PHONE_SMS"
     };
@@ -24951,12 +24945,12 @@ var require_auth_config = __commonJS({
         };
       }
     };
-    exports.MultiFactorAuthConfig = MultiFactorAuthConfig;
+    exports2.MultiFactorAuthConfig = MultiFactorAuthConfig;
     function validateTestPhoneNumbers(testPhoneNumbers) {
       if (!validator.isObject(testPhoneNumbers)) {
         throw new error_1.FirebaseAuthError(error_1.authClientErrorCode.INVALID_ARGUMENT, '"testPhoneNumbers" must be a map of phone number / code pairs.');
       }
-      if (Object.keys(testPhoneNumbers).length > exports.MAXIMUM_TEST_PHONE_NUMBERS) {
+      if (Object.keys(testPhoneNumbers).length > exports2.MAXIMUM_TEST_PHONE_NUMBERS) {
         throw new error_1.FirebaseAuthError(error_1.authClientErrorCode.MAXIMUM_TEST_PHONE_NUMBER_EXCEEDED);
       }
       for (const phoneNumber in testPhoneNumbers) {
@@ -25035,7 +25029,7 @@ var require_auth_config = __commonJS({
         };
       }
     };
-    exports.EmailSignInConfig = EmailSignInConfig;
+    exports2.EmailSignInConfig = EmailSignInConfig;
     var SAMLConfig = class _SAMLConfig {
       /**
        * Converts a client side request to a SAMLConfigServerRequest which is the format
@@ -25201,7 +25195,7 @@ var require_auth_config = __commonJS({
         };
       }
     };
-    exports.SAMLConfig = SAMLConfig;
+    exports2.SAMLConfig = SAMLConfig;
     var OIDCConfig = class _OIDCConfig {
       /**
        * Converts a client side request to a OIDCConfigServerRequest which is the format
@@ -25363,7 +25357,7 @@ var require_auth_config = __commonJS({
         };
       }
     };
-    exports.OIDCConfig = OIDCConfig;
+    exports2.OIDCConfig = OIDCConfig;
     var SmsRegionsAuthConfig = class {
       static validate(options) {
         if (!validator.isNonNullObject(options)) {
@@ -25409,7 +25403,7 @@ var require_auth_config = __commonJS({
         }
       }
     };
-    exports.SmsRegionsAuthConfig = SmsRegionsAuthConfig;
+    exports2.SmsRegionsAuthConfig = SmsRegionsAuthConfig;
     var RecaptchaAuthConfig = class _RecaptchaAuthConfig {
       /**
        * The RecaptchaAuthConfig constructor.
@@ -25577,7 +25571,7 @@ var require_auth_config = __commonJS({
         }
       }
     };
-    exports.RecaptchaAuthConfig = RecaptchaAuthConfig;
+    exports2.RecaptchaAuthConfig = RecaptchaAuthConfig;
     var MobileLinksAuthConfig = class {
       static validate(options) {
         if (!validator.isNonNullObject(options)) {
@@ -25596,7 +25590,7 @@ var require_auth_config = __commonJS({
         }
       }
     };
-    exports.MobileLinksAuthConfig = MobileLinksAuthConfig;
+    exports2.MobileLinksAuthConfig = MobileLinksAuthConfig;
     var PasswordPolicyAuthConfig = class _PasswordPolicyAuthConfig {
       /**
        * Static method to convert a client side request to a PasswordPolicyAuthServerConfig.
@@ -25761,7 +25755,7 @@ var require_auth_config = __commonJS({
         this.forceUpgradeOnSignin = response.forceUpgradeOnSignin ? true : false;
       }
     };
-    exports.PasswordPolicyAuthConfig = PasswordPolicyAuthConfig;
+    exports2.PasswordPolicyAuthConfig = PasswordPolicyAuthConfig;
     var EmailPrivacyAuthConfig = class {
       static validate(options) {
         if (!validator.isNonNullObject(options)) {
@@ -25780,16 +25774,16 @@ var require_auth_config = __commonJS({
         }
       }
     };
-    exports.EmailPrivacyAuthConfig = EmailPrivacyAuthConfig;
+    exports2.EmailPrivacyAuthConfig = EmailPrivacyAuthConfig;
   }
 });
 
 // node_modules/firebase-admin/lib/auth/tenant.js
 var require_tenant = __commonJS({
-  "node_modules/firebase-admin/lib/auth/tenant.js"(exports) {
+  "node_modules/firebase-admin/lib/auth/tenant.js"(exports2) {
     "use strict";
-    Object.defineProperty(exports, "__esModule", { value: true });
-    exports.Tenant = void 0;
+    Object.defineProperty(exports2, "__esModule", { value: true });
+    exports2.Tenant = void 0;
     var validator = require_validator();
     var deep_copy_1 = require_deep_copy();
     var error_1 = require_error3();
@@ -26003,19 +25997,19 @@ var require_tenant = __commonJS({
         return json;
       }
     };
-    exports.Tenant = Tenant2;
+    exports2.Tenant = Tenant2;
   }
 });
 
 // node_modules/firebase-admin/lib/auth/identifier.js
 var require_identifier = __commonJS({
-  "node_modules/firebase-admin/lib/auth/identifier.js"(exports) {
+  "node_modules/firebase-admin/lib/auth/identifier.js"(exports2) {
     "use strict";
-    Object.defineProperty(exports, "__esModule", { value: true });
-    exports.isUidIdentifier = isUidIdentifier;
-    exports.isEmailIdentifier = isEmailIdentifier;
-    exports.isPhoneIdentifier = isPhoneIdentifier;
-    exports.isProviderIdentifier = isProviderIdentifier;
+    Object.defineProperty(exports2, "__esModule", { value: true });
+    exports2.isUidIdentifier = isUidIdentifier;
+    exports2.isEmailIdentifier = isEmailIdentifier;
+    exports2.isPhoneIdentifier = isPhoneIdentifier;
+    exports2.isProviderIdentifier = isProviderIdentifier;
     function isUidIdentifier(id) {
       return id.uid !== void 0;
     }
@@ -26034,10 +26028,10 @@ var require_identifier = __commonJS({
 
 // node_modules/firebase-admin/lib/auth/project-config.js
 var require_project_config = __commonJS({
-  "node_modules/firebase-admin/lib/auth/project-config.js"(exports) {
+  "node_modules/firebase-admin/lib/auth/project-config.js"(exports2) {
     "use strict";
-    Object.defineProperty(exports, "__esModule", { value: true });
-    exports.ProjectConfig = void 0;
+    Object.defineProperty(exports2, "__esModule", { value: true });
+    exports2.ProjectConfig = void 0;
     var validator = require_validator();
     var error_1 = require_error3();
     var auth_config_1 = require_auth_config();
@@ -26188,17 +26182,17 @@ var require_project_config = __commonJS({
         return json;
       }
     };
-    exports.ProjectConfig = ProjectConfig2;
+    exports2.ProjectConfig = ProjectConfig2;
   }
 });
 
 // node_modules/firebase-admin/lib/auth/auth-api-request.js
 var require_auth_api_request = __commonJS({
-  "node_modules/firebase-admin/lib/auth/auth-api-request.js"(exports) {
+  "node_modules/firebase-admin/lib/auth/auth-api-request.js"(exports2) {
     "use strict";
-    Object.defineProperty(exports, "__esModule", { value: true });
-    exports.TenantAwareAuthRequestHandler = exports.AuthRequestHandler = exports.AbstractAuthRequestHandler = exports.FIREBASE_AUTH_SIGN_UP_NEW_USER = exports.FIREBASE_AUTH_SET_ACCOUNT_INFO = exports.FIREBASE_AUTH_BATCH_DELETE_ACCOUNTS = exports.FIREBASE_AUTH_DELETE_ACCOUNT = exports.FIREBASE_AUTH_GET_ACCOUNTS_INFO = exports.FIREBASE_AUTH_GET_ACCOUNT_INFO = exports.FIREBASE_AUTH_DOWNLOAD_ACCOUNT = exports.FIREBASE_AUTH_UPLOAD_ACCOUNT = exports.FIREBASE_AUTH_CREATE_SESSION_COOKIE = exports.EMAIL_ACTION_REQUEST_TYPES = exports.RESERVED_CLAIMS = void 0;
-    exports.useEmulator = useEmulator;
+    Object.defineProperty(exports2, "__esModule", { value: true });
+    exports2.TenantAwareAuthRequestHandler = exports2.AuthRequestHandler = exports2.AbstractAuthRequestHandler = exports2.FIREBASE_AUTH_SIGN_UP_NEW_USER = exports2.FIREBASE_AUTH_SET_ACCOUNT_INFO = exports2.FIREBASE_AUTH_BATCH_DELETE_ACCOUNTS = exports2.FIREBASE_AUTH_DELETE_ACCOUNT = exports2.FIREBASE_AUTH_GET_ACCOUNTS_INFO = exports2.FIREBASE_AUTH_GET_ACCOUNT_INFO = exports2.FIREBASE_AUTH_DOWNLOAD_ACCOUNT = exports2.FIREBASE_AUTH_UPLOAD_ACCOUNT = exports2.FIREBASE_AUTH_CREATE_SESSION_COOKIE = exports2.EMAIL_ACTION_REQUEST_TYPES = exports2.RESERVED_CLAIMS = void 0;
+    exports2.useEmulator = useEmulator;
     var validator = require_validator();
     var deep_copy_1 = require_deep_copy();
     var error_1 = require_error3();
@@ -26215,7 +26209,7 @@ var require_auth_api_request = __commonJS({
       "X-Client-Version": `Node/Admin/${utils.getSdkVersion()}`
     };
     var FIREBASE_AUTH_TIMEOUT = 25e3;
-    exports.RESERVED_CLAIMS = [
+    exports2.RESERVED_CLAIMS = [
       "acr",
       "amr",
       "at_hash",
@@ -26233,7 +26227,7 @@ var require_auth_api_request = __commonJS({
       "sub",
       "firebase"
     ];
-    exports.EMAIL_ACTION_REQUEST_TYPES = [
+    exports2.EMAIL_ACTION_REQUEST_TYPES = [
       "PASSWORD_RESET",
       "VERIFY_EMAIL",
       "EMAIL_SIGNIN",
@@ -26507,7 +26501,7 @@ var require_auth_api_request = __commonJS({
           throw new error_1.FirebaseAuthError(error_1.authClientErrorCode.INVALID_CLAIMS, error.message);
         }
         const invalidClaims = [];
-        exports.RESERVED_CLAIMS.forEach((blacklistedClaim) => {
+        exports2.RESERVED_CLAIMS.forEach((blacklistedClaim) => {
           if (Object.prototype.hasOwnProperty.call(developerClaims, blacklistedClaim)) {
             invalidClaims.push(blacklistedClaim);
           }
@@ -26550,7 +26544,7 @@ var require_auth_api_request = __commonJS({
         });
       }
     }
-    exports.FIREBASE_AUTH_CREATE_SESSION_COOKIE = new api_request_1.ApiSettings(":createSessionCookie", "POST").setRequestValidator((request) => {
+    exports2.FIREBASE_AUTH_CREATE_SESSION_COOKIE = new api_request_1.ApiSettings(":createSessionCookie", "POST").setRequestValidator((request) => {
       if (!validator.isNonEmptyString(request.idToken)) {
         throw new error_1.FirebaseAuthError(error_1.authClientErrorCode.INVALID_ID_TOKEN);
       }
@@ -26565,8 +26559,8 @@ var require_auth_api_request = __commonJS({
         });
       }
     });
-    exports.FIREBASE_AUTH_UPLOAD_ACCOUNT = new api_request_1.ApiSettings("/accounts:batchCreate", "POST");
-    exports.FIREBASE_AUTH_DOWNLOAD_ACCOUNT = new api_request_1.ApiSettings("/accounts:batchGet", "GET").setRequestValidator((request) => {
+    exports2.FIREBASE_AUTH_UPLOAD_ACCOUNT = new api_request_1.ApiSettings("/accounts:batchCreate", "POST");
+    exports2.FIREBASE_AUTH_DOWNLOAD_ACCOUNT = new api_request_1.ApiSettings("/accounts:batchGet", "GET").setRequestValidator((request) => {
       if (typeof request.nextPageToken !== "undefined" && !validator.isNonEmptyString(request.nextPageToken)) {
         throw new error_1.FirebaseAuthError(error_1.authClientErrorCode.INVALID_PAGE_TOKEN);
       }
@@ -26574,7 +26568,7 @@ var require_auth_api_request = __commonJS({
         throw new error_1.FirebaseAuthError(error_1.authClientErrorCode.INVALID_ARGUMENT, `Required "maxResults" must be a positive integer that does not exceed ${MAX_DOWNLOAD_ACCOUNT_PAGE_SIZE}.`);
       }
     });
-    exports.FIREBASE_AUTH_GET_ACCOUNT_INFO = new api_request_1.ApiSettings("/accounts:lookup", "POST").setRequestValidator((request) => {
+    exports2.FIREBASE_AUTH_GET_ACCOUNT_INFO = new api_request_1.ApiSettings("/accounts:lookup", "POST").setRequestValidator((request) => {
       if (!request.localId && !request.email && !request.phoneNumber && !request.federatedUserId) {
         throw new error_1.FirebaseAuthError(error_1.authClientErrorCode.INTERNAL_ERROR, "INTERNAL ASSERT FAILED: Server request is missing user identifier");
       }
@@ -26587,17 +26581,17 @@ var require_auth_api_request = __commonJS({
         });
       }
     });
-    exports.FIREBASE_AUTH_GET_ACCOUNTS_INFO = new api_request_1.ApiSettings("/accounts:lookup", "POST").setRequestValidator((request) => {
+    exports2.FIREBASE_AUTH_GET_ACCOUNTS_INFO = new api_request_1.ApiSettings("/accounts:lookup", "POST").setRequestValidator((request) => {
       if (!request.localId && !request.email && !request.phoneNumber && !request.federatedUserId) {
         throw new error_1.FirebaseAuthError(error_1.authClientErrorCode.INTERNAL_ERROR, "INTERNAL ASSERT FAILED: Server request is missing user identifier");
       }
     });
-    exports.FIREBASE_AUTH_DELETE_ACCOUNT = new api_request_1.ApiSettings("/accounts:delete", "POST").setRequestValidator((request) => {
+    exports2.FIREBASE_AUTH_DELETE_ACCOUNT = new api_request_1.ApiSettings("/accounts:delete", "POST").setRequestValidator((request) => {
       if (!request.localId) {
         throw new error_1.FirebaseAuthError(error_1.authClientErrorCode.INTERNAL_ERROR, "INTERNAL ASSERT FAILED: Server request is missing user identifier");
       }
     });
-    exports.FIREBASE_AUTH_BATCH_DELETE_ACCOUNTS = new api_request_1.ApiSettings("/accounts:batchDelete", "POST").setRequestValidator((request) => {
+    exports2.FIREBASE_AUTH_BATCH_DELETE_ACCOUNTS = new api_request_1.ApiSettings("/accounts:batchDelete", "POST").setRequestValidator((request) => {
       if (!request.localIds) {
         throw new error_1.FirebaseAuthError(error_1.authClientErrorCode.INTERNAL_ERROR, "INTERNAL ASSERT FAILED: Server request is missing user identifiers");
       }
@@ -26624,7 +26618,7 @@ var require_auth_api_request = __commonJS({
         }
       });
     });
-    exports.FIREBASE_AUTH_SET_ACCOUNT_INFO = new api_request_1.ApiSettings("/accounts:update", "POST").setRequestValidator((request) => {
+    exports2.FIREBASE_AUTH_SET_ACCOUNT_INFO = new api_request_1.ApiSettings("/accounts:update", "POST").setRequestValidator((request) => {
       if (typeof request.localId === "undefined") {
         throw new error_1.FirebaseAuthError(error_1.authClientErrorCode.INTERNAL_ERROR, "INTERNAL ASSERT FAILED: Server request is missing user identifier");
       }
@@ -26641,7 +26635,7 @@ var require_auth_api_request = __commonJS({
         });
       }
     });
-    exports.FIREBASE_AUTH_SIGN_UP_NEW_USER = new api_request_1.ApiSettings("/accounts", "POST").setRequestValidator((request) => {
+    exports2.FIREBASE_AUTH_SIGN_UP_NEW_USER = new api_request_1.ApiSettings("/accounts", "POST").setRequestValidator((request) => {
       if (typeof request.customAttributes !== "undefined") {
         throw new error_1.FirebaseAuthError(error_1.authClientErrorCode.INVALID_ARGUMENT, '"customAttributes" cannot be set when creating a new user.');
       }
@@ -26669,7 +26663,7 @@ var require_auth_api_request = __commonJS({
       if (typeof request.newEmail !== "undefined" && !validator.isEmail(request.newEmail)) {
         throw new error_1.FirebaseAuthError(error_1.authClientErrorCode.INVALID_NEW_EMAIL);
       }
-      if (exports.EMAIL_ACTION_REQUEST_TYPES.indexOf(request.requestType) === -1) {
+      if (exports2.EMAIL_ACTION_REQUEST_TYPES.indexOf(request.requestType) === -1) {
         throw new error_1.FirebaseAuthError(error_1.authClientErrorCode.INVALID_ARGUMENT, `"${request.requestType}" is not a supported email action request type.`);
       }
     }).setResponseValidator((response) => {
@@ -26834,7 +26828,7 @@ var require_auth_api_request = __commonJS({
           // Convert to seconds.
           validDuration: Math.floor(expiresIn / 1e3)
         };
-        return this.invokeRequestHandler(this.getAuthUrlBuilder(), exports.FIREBASE_AUTH_CREATE_SESSION_COOKIE, request).then((response) => response.sessionCookie);
+        return this.invokeRequestHandler(this.getAuthUrlBuilder(), exports2.FIREBASE_AUTH_CREATE_SESSION_COOKIE, request).then((response) => response.sessionCookie);
       }
       /**
        * Looks up a user by uid.
@@ -26849,7 +26843,7 @@ var require_auth_api_request = __commonJS({
         const request = {
           localId: [uid]
         };
-        return this.invokeRequestHandler(this.getAuthUrlBuilder(), exports.FIREBASE_AUTH_GET_ACCOUNT_INFO, request);
+        return this.invokeRequestHandler(this.getAuthUrlBuilder(), exports2.FIREBASE_AUTH_GET_ACCOUNT_INFO, request);
       }
       /**
        * Looks up a user by email.
@@ -26864,7 +26858,7 @@ var require_auth_api_request = __commonJS({
         const request = {
           email: [email]
         };
-        return this.invokeRequestHandler(this.getAuthUrlBuilder(), exports.FIREBASE_AUTH_GET_ACCOUNT_INFO, request);
+        return this.invokeRequestHandler(this.getAuthUrlBuilder(), exports2.FIREBASE_AUTH_GET_ACCOUNT_INFO, request);
       }
       /**
        * Looks up a user by phone number.
@@ -26879,7 +26873,7 @@ var require_auth_api_request = __commonJS({
         const request = {
           phoneNumber: [phoneNumber]
         };
-        return this.invokeRequestHandler(this.getAuthUrlBuilder(), exports.FIREBASE_AUTH_GET_ACCOUNT_INFO, request);
+        return this.invokeRequestHandler(this.getAuthUrlBuilder(), exports2.FIREBASE_AUTH_GET_ACCOUNT_INFO, request);
       }
       getAccountInfoByFederatedUid(providerId, rawId) {
         if (!validator.isNonEmptyString(providerId) || !validator.isNonEmptyString(rawId)) {
@@ -26891,7 +26885,7 @@ var require_auth_api_request = __commonJS({
             rawId
           }]
         };
-        return this.invokeRequestHandler(this.getAuthUrlBuilder(), exports.FIREBASE_AUTH_GET_ACCOUNT_INFO, request);
+        return this.invokeRequestHandler(this.getAuthUrlBuilder(), exports2.FIREBASE_AUTH_GET_ACCOUNT_INFO, request);
       }
       /**
        * Looks up multiple users by their identifiers (uid, email, etc).
@@ -26921,7 +26915,7 @@ var require_auth_api_request = __commonJS({
             throw new error_1.FirebaseAuthError(error_1.authClientErrorCode.INVALID_ARGUMENT, "Unrecognized identifier: " + id);
           }
         }
-        return this.invokeRequestHandler(this.getAuthUrlBuilder(), exports.FIREBASE_AUTH_GET_ACCOUNTS_INFO, request);
+        return this.invokeRequestHandler(this.getAuthUrlBuilder(), exports2.FIREBASE_AUTH_GET_ACCOUNTS_INFO, request);
       }
       /**
        * Exports the users (single batch only) with a size of maxResults and starting from
@@ -26944,7 +26938,7 @@ var require_auth_api_request = __commonJS({
         if (typeof request.nextPageToken === "undefined") {
           delete request.nextPageToken;
         }
-        return this.invokeRequestHandler(this.getAuthUrlBuilder(), exports.FIREBASE_AUTH_DOWNLOAD_ACCOUNT, request).then((response) => {
+        return this.invokeRequestHandler(this.getAuthUrlBuilder(), exports2.FIREBASE_AUTH_DOWNLOAD_ACCOUNT, request).then((response) => {
           if (!response.users) {
             response.users = [];
           }
@@ -26975,7 +26969,7 @@ var require_auth_api_request = __commonJS({
         if (!request.users || request.users.length === 0) {
           return Promise.resolve(userImportBuilder.buildResponse([]));
         }
-        return this.invokeRequestHandler(this.getAuthUrlBuilder(), exports.FIREBASE_AUTH_UPLOAD_ACCOUNT, request).then((response) => {
+        return this.invokeRequestHandler(this.getAuthUrlBuilder(), exports2.FIREBASE_AUTH_UPLOAD_ACCOUNT, request).then((response) => {
           const failedUploads = response.error || [];
           return userImportBuilder.buildResponse(failedUploads);
         });
@@ -26993,7 +26987,7 @@ var require_auth_api_request = __commonJS({
         const request = {
           localId: uid
         };
-        return this.invokeRequestHandler(this.getAuthUrlBuilder(), exports.FIREBASE_AUTH_DELETE_ACCOUNT, request);
+        return this.invokeRequestHandler(this.getAuthUrlBuilder(), exports2.FIREBASE_AUTH_DELETE_ACCOUNT, request);
       }
       deleteAccounts(uids, force) {
         if (uids.length === 0) {
@@ -27011,7 +27005,7 @@ var require_auth_api_request = __commonJS({
           }
           request.localIds.push(uid);
         });
-        return this.invokeRequestHandler(this.getAuthUrlBuilder(), exports.FIREBASE_AUTH_BATCH_DELETE_ACCOUNTS, request);
+        return this.invokeRequestHandler(this.getAuthUrlBuilder(), exports2.FIREBASE_AUTH_BATCH_DELETE_ACCOUNTS, request);
       }
       /**
        * Sets additional developer claims on an existing user identified by provided UID.
@@ -27034,7 +27028,7 @@ var require_auth_api_request = __commonJS({
           localId: uid,
           customAttributes: JSON.stringify(customUserClaims)
         };
-        return this.invokeRequestHandler(this.getAuthUrlBuilder(), exports.FIREBASE_AUTH_SET_ACCOUNT_INFO, request).then((response) => {
+        return this.invokeRequestHandler(this.getAuthUrlBuilder(), exports2.FIREBASE_AUTH_SET_ACCOUNT_INFO, request).then((response) => {
           return response.localId;
         });
       }
@@ -27129,7 +27123,7 @@ var require_auth_api_request = __commonJS({
           }
           delete request.multiFactor;
         }
-        return this.invokeRequestHandler(this.getAuthUrlBuilder(), exports.FIREBASE_AUTH_SET_ACCOUNT_INFO, request).then((response) => {
+        return this.invokeRequestHandler(this.getAuthUrlBuilder(), exports2.FIREBASE_AUTH_SET_ACCOUNT_INFO, request).then((response) => {
           return response.localId;
         });
       }
@@ -27155,7 +27149,7 @@ var require_auth_api_request = __commonJS({
           // validSince is in UTC seconds.
           validSince: Math.floor((/* @__PURE__ */ new Date()).getTime() / 1e3)
         };
-        return this.invokeRequestHandler(this.getAuthUrlBuilder(), exports.FIREBASE_AUTH_SET_ACCOUNT_INFO, request).then((response) => {
+        return this.invokeRequestHandler(this.getAuthUrlBuilder(), exports2.FIREBASE_AUTH_SET_ACCOUNT_INFO, request).then((response) => {
           return response.localId;
         });
       }
@@ -27198,7 +27192,7 @@ var require_auth_api_request = __commonJS({
           }
           delete request.multiFactor;
         }
-        return this.invokeRequestHandler(this.getAuthUrlBuilder(), exports.FIREBASE_AUTH_SIGN_UP_NEW_USER, request).then((response) => {
+        return this.invokeRequestHandler(this.getAuthUrlBuilder(), exports2.FIREBASE_AUTH_SIGN_UP_NEW_USER, request).then((response) => {
           return response.localId;
         });
       }
@@ -27512,7 +27506,7 @@ var require_auth_api_request = __commonJS({
         return this.projectConfigUrlBuilder;
       }
     };
-    exports.AbstractAuthRequestHandler = AbstractAuthRequestHandler;
+    exports2.AbstractAuthRequestHandler = AbstractAuthRequestHandler;
     var GET_PROJECT_CONFIG = new api_request_1.ApiSettings("/config", "GET").setResponseValidator((response) => {
       if (useEmulator()) {
         return;
@@ -27719,7 +27713,7 @@ var require_auth_api_request = __commonJS({
         }
       }
     };
-    exports.AuthRequestHandler = AuthRequestHandler;
+    exports2.AuthRequestHandler = AuthRequestHandler;
     var TenantAwareAuthRequestHandler = class extends AbstractAuthRequestHandler {
       /**
        * The FirebaseTenantRequestHandler constructor used to initialize an instance using a
@@ -27774,7 +27768,7 @@ var require_auth_api_request = __commonJS({
         return super.uploadAccount(users, options);
       }
     };
-    exports.TenantAwareAuthRequestHandler = TenantAwareAuthRequestHandler;
+    exports2.TenantAwareAuthRequestHandler = TenantAwareAuthRequestHandler;
     function emulatorHost() {
       return process.env.FIREBASE_AUTH_EMULATOR_HOST;
     }
@@ -27786,11 +27780,11 @@ var require_auth_api_request = __commonJS({
 
 // node_modules/firebase-admin/lib/utils/crypto-signer.js
 var require_crypto_signer = __commonJS({
-  "node_modules/firebase-admin/lib/utils/crypto-signer.js"(exports) {
+  "node_modules/firebase-admin/lib/utils/crypto-signer.js"(exports2) {
     "use strict";
-    Object.defineProperty(exports, "__esModule", { value: true });
-    exports.CryptoSignerErrorCode = exports.CryptoSignerError = exports.IAMSigner = exports.ServiceAccountSigner = void 0;
-    exports.cryptoSignerFromApp = cryptoSignerFromApp;
+    Object.defineProperty(exports2, "__esModule", { value: true });
+    exports2.CryptoSignerErrorCode = exports2.CryptoSignerError = exports2.IAMSigner = exports2.ServiceAccountSigner = void 0;
+    exports2.cryptoSignerFromApp = cryptoSignerFromApp;
     var credential_internal_1 = require_credential_internal();
     var api_request_1 = require_api_request();
     var utils = require_utils();
@@ -27816,7 +27810,7 @@ var require_crypto_signer = __commonJS({
        * @inheritDoc
        */
       sign(buffer) {
-        const crypto3 = __require("node:crypto");
+        const crypto3 = require("node:crypto");
         const sign = crypto3.createSign("RSA-SHA256");
         sign.update(buffer);
         return Promise.resolve(sign.sign(this.credential.privateKey));
@@ -27828,7 +27822,7 @@ var require_crypto_signer = __commonJS({
         return Promise.resolve(this.credential.clientEmail);
       }
     };
-    exports.ServiceAccountSigner = ServiceAccountSigner;
+    exports2.ServiceAccountSigner = ServiceAccountSigner;
     var IAMSigner = class {
       constructor(httpClient, app2) {
         this.algorithm = ALGORITHM_RS256;
@@ -27910,7 +27904,7 @@ var require_crypto_signer = __commonJS({
         });
       }
     };
-    exports.IAMSigner = IAMSigner;
+    exports2.IAMSigner = IAMSigner;
     function cryptoSignerFromApp(app2) {
       const credential = app2.options.credential;
       if (credential instanceof credential_internal_1.ServiceAccountCredential) {
@@ -27936,10 +27930,10 @@ var require_crypto_signer = __commonJS({
         return this.errorInfo.cause;
       }
     };
-    exports.CryptoSignerError = CryptoSignerError;
+    exports2.CryptoSignerError = CryptoSignerError;
     var CryptoSignerErrorCode = class {
     };
-    exports.CryptoSignerErrorCode = CryptoSignerErrorCode;
+    exports2.CryptoSignerErrorCode = CryptoSignerErrorCode;
     CryptoSignerErrorCode.INVALID_ARGUMENT = "invalid-argument";
     CryptoSignerErrorCode.INTERNAL_ERROR = "internal-error";
     CryptoSignerErrorCode.INVALID_CREDENTIAL = "invalid-credential";
@@ -27949,18 +27943,18 @@ var require_crypto_signer = __commonJS({
 
 // node_modules/firebase-admin/lib/auth/token-generator.js
 var require_token_generator = __commonJS({
-  "node_modules/firebase-admin/lib/auth/token-generator.js"(exports) {
+  "node_modules/firebase-admin/lib/auth/token-generator.js"(exports2) {
     "use strict";
-    Object.defineProperty(exports, "__esModule", { value: true });
-    exports.FirebaseTokenGenerator = exports.EmulatedSigner = exports.BLACKLISTED_CLAIMS = void 0;
-    exports.handleCryptoSignerError = handleCryptoSignerError;
+    Object.defineProperty(exports2, "__esModule", { value: true });
+    exports2.FirebaseTokenGenerator = exports2.EmulatedSigner = exports2.BLACKLISTED_CLAIMS = void 0;
+    exports2.handleCryptoSignerError = handleCryptoSignerError;
     var error_1 = require_error3();
     var crypto_signer_1 = require_crypto_signer();
     var validator = require_validator();
     var utils_1 = require_utils();
     var ALGORITHM_NONE = "none";
     var ONE_HOUR_IN_SECONDS = 60 * 60;
-    exports.BLACKLISTED_CLAIMS = [
+    exports2.BLACKLISTED_CLAIMS = [
       "acr",
       "amr",
       "at_hash",
@@ -27995,7 +27989,7 @@ var require_token_generator = __commonJS({
         return Promise.resolve("firebase-auth-emulator@example.com");
       }
     };
-    exports.EmulatedSigner = EmulatedSigner;
+    exports2.EmulatedSigner = EmulatedSigner;
     var FirebaseTokenGenerator = class {
       /**
        * @param tenantId - The tenant ID to use for the generated Firebase Auth
@@ -28037,7 +28031,7 @@ var require_token_generator = __commonJS({
         if (typeof developerClaims !== "undefined") {
           for (const key in developerClaims) {
             if (Object.prototype.hasOwnProperty.call(developerClaims, key)) {
-              if (exports.BLACKLISTED_CLAIMS.indexOf(key) !== -1) {
+              if (exports2.BLACKLISTED_CLAIMS.indexOf(key) !== -1) {
                 throw new error_1.FirebaseAuthError(error_1.authClientErrorCode.INVALID_ARGUMENT, `Developer claim "${key}" is reserved and cannot be specified.`);
               }
               claims[key] = developerClaims[key];
@@ -28091,7 +28085,7 @@ var require_token_generator = __commonJS({
         return validator.isNonNullObject(developerClaims);
       }
     };
-    exports.FirebaseTokenGenerator = FirebaseTokenGenerator;
+    exports2.FirebaseTokenGenerator = FirebaseTokenGenerator;
     function handleCryptoSignerError(err) {
       if (!(err instanceof crypto_signer_1.CryptoSignerError)) {
         return err;
@@ -28124,9 +28118,9 @@ var require_token_generator = __commonJS({
 
 // node_modules/jsonwebtoken/decode.js
 var require_decode = __commonJS({
-  "node_modules/jsonwebtoken/decode.js"(exports, module) {
+  "node_modules/jsonwebtoken/decode.js"(exports2, module2) {
     var jws = require_jws();
-    module.exports = function(jwt, options) {
+    module2.exports = function(jwt, options) {
       options = options || {};
       var decoded = jws.decode(jwt, options);
       if (!decoded) {
@@ -28156,7 +28150,7 @@ var require_decode = __commonJS({
 
 // node_modules/jsonwebtoken/lib/JsonWebTokenError.js
 var require_JsonWebTokenError = __commonJS({
-  "node_modules/jsonwebtoken/lib/JsonWebTokenError.js"(exports, module) {
+  "node_modules/jsonwebtoken/lib/JsonWebTokenError.js"(exports2, module2) {
     var JsonWebTokenError = function(message2, error) {
       Error.call(this, message2);
       if (Error.captureStackTrace) {
@@ -28168,13 +28162,13 @@ var require_JsonWebTokenError = __commonJS({
     };
     JsonWebTokenError.prototype = Object.create(Error.prototype);
     JsonWebTokenError.prototype.constructor = JsonWebTokenError;
-    module.exports = JsonWebTokenError;
+    module2.exports = JsonWebTokenError;
   }
 });
 
 // node_modules/jsonwebtoken/lib/NotBeforeError.js
 var require_NotBeforeError = __commonJS({
-  "node_modules/jsonwebtoken/lib/NotBeforeError.js"(exports, module) {
+  "node_modules/jsonwebtoken/lib/NotBeforeError.js"(exports2, module2) {
     var JsonWebTokenError = require_JsonWebTokenError();
     var NotBeforeError = function(message2, date) {
       JsonWebTokenError.call(this, message2);
@@ -28183,13 +28177,13 @@ var require_NotBeforeError = __commonJS({
     };
     NotBeforeError.prototype = Object.create(JsonWebTokenError.prototype);
     NotBeforeError.prototype.constructor = NotBeforeError;
-    module.exports = NotBeforeError;
+    module2.exports = NotBeforeError;
   }
 });
 
 // node_modules/jsonwebtoken/lib/TokenExpiredError.js
 var require_TokenExpiredError = __commonJS({
-  "node_modules/jsonwebtoken/lib/TokenExpiredError.js"(exports, module) {
+  "node_modules/jsonwebtoken/lib/TokenExpiredError.js"(exports2, module2) {
     var JsonWebTokenError = require_JsonWebTokenError();
     var TokenExpiredError = function(message2, expiredAt) {
       JsonWebTokenError.call(this, message2);
@@ -28198,15 +28192,15 @@ var require_TokenExpiredError = __commonJS({
     };
     TokenExpiredError.prototype = Object.create(JsonWebTokenError.prototype);
     TokenExpiredError.prototype.constructor = TokenExpiredError;
-    module.exports = TokenExpiredError;
+    module2.exports = TokenExpiredError;
   }
 });
 
 // node_modules/jsonwebtoken/lib/timespan.js
 var require_timespan = __commonJS({
-  "node_modules/jsonwebtoken/lib/timespan.js"(exports, module) {
+  "node_modules/jsonwebtoken/lib/timespan.js"(exports2, module2) {
     var ms = require_ms();
-    module.exports = function(time, iat) {
+    module2.exports = function(time, iat) {
       var timestamp = iat || Math.floor(Date.now() / 1e3);
       if (typeof time === "string") {
         var milliseconds = ms(time);
@@ -28225,7 +28219,7 @@ var require_timespan = __commonJS({
 
 // node_modules/semver/internal/constants.js
 var require_constants = __commonJS({
-  "node_modules/semver/internal/constants.js"(exports, module) {
+  "node_modules/semver/internal/constants.js"(exports2, module2) {
     "use strict";
     var SEMVER_SPEC_VERSION = "2.0.0";
     var MAX_LENGTH = 256;
@@ -28269,7 +28263,7 @@ var require_constants = __commonJS({
       "prepatch",
       "prerelease"
     ];
-    module.exports = {
+    module2.exports = {
       MAX_LENGTH,
       MAX_SAFE_COMPONENT_LENGTH,
       MAX_SAFE_BUILD_LENGTH,
@@ -28285,17 +28279,17 @@ var require_constants = __commonJS({
 
 // node_modules/semver/internal/debug.js
 var require_debug = __commonJS({
-  "node_modules/semver/internal/debug.js"(exports, module) {
+  "node_modules/semver/internal/debug.js"(exports2, module2) {
     "use strict";
     var debug = typeof process === "object" && process.env && process.env.NODE_DEBUG && /\bsemver\b/i.test(process.env.NODE_DEBUG) ? (...args) => console.error("SEMVER", ...args) : () => {
     };
-    module.exports = debug;
+    module2.exports = debug;
   }
 });
 
 // node_modules/semver/internal/re.js
 var require_re = __commonJS({
-  "node_modules/semver/internal/re.js"(exports, module) {
+  "node_modules/semver/internal/re.js"(exports2, module2) {
     "use strict";
     var {
       MAX_SAFE_COMPONENT_LENGTH,
@@ -28303,12 +28297,12 @@ var require_re = __commonJS({
       MAX_LENGTH
     } = require_constants();
     var debug = require_debug();
-    exports = module.exports = {};
-    var re = exports.re = [];
-    var safeRe = exports.safeRe = [];
-    var src = exports.src = [];
-    var safeSrc = exports.safeSrc = [];
-    var t2 = exports.t = {};
+    exports2 = module2.exports = {};
+    var re = exports2.re = [];
+    var safeRe = exports2.safeRe = [];
+    var src = exports2.src = [];
+    var safeSrc = exports2.safeSrc = [];
+    var t2 = exports2.t = {};
     var R = 0;
     var LETTERDASHNUMBER = "[a-zA-Z0-9-]";
     var safeRegexReplacements = [
@@ -28361,18 +28355,18 @@ var require_re = __commonJS({
     createToken("COERCERTLFULL", src[t2.COERCEFULL], true);
     createToken("LONETILDE", "(?:~>?)");
     createToken("TILDETRIM", `(\\s*)${src[t2.LONETILDE]}\\s+`, true);
-    exports.tildeTrimReplace = "$1~";
+    exports2.tildeTrimReplace = "$1~";
     createToken("TILDE", `^${src[t2.LONETILDE]}${src[t2.XRANGEPLAIN]}$`);
     createToken("TILDELOOSE", `^${src[t2.LONETILDE]}${src[t2.XRANGEPLAINLOOSE]}$`);
     createToken("LONECARET", "(?:\\^)");
     createToken("CARETTRIM", `(\\s*)${src[t2.LONECARET]}\\s+`, true);
-    exports.caretTrimReplace = "$1^";
+    exports2.caretTrimReplace = "$1^";
     createToken("CARET", `^${src[t2.LONECARET]}${src[t2.XRANGEPLAIN]}$`);
     createToken("CARETLOOSE", `^${src[t2.LONECARET]}${src[t2.XRANGEPLAINLOOSE]}$`);
     createToken("COMPARATORLOOSE", `^${src[t2.GTLT]}\\s*(${src[t2.LOOSEPLAIN]})$|^$`);
     createToken("COMPARATOR", `^${src[t2.GTLT]}\\s*(${src[t2.FULLPLAIN]})$|^$`);
     createToken("COMPARATORTRIM", `(\\s*)${src[t2.GTLT]}\\s*(${src[t2.LOOSEPLAIN]}|${src[t2.XRANGEPLAIN]})`, true);
-    exports.comparatorTrimReplace = "$1$2$3";
+    exports2.comparatorTrimReplace = "$1$2$3";
     createToken("HYPHENRANGE", `^\\s*(${src[t2.XRANGEPLAIN]})\\s+-\\s+(${src[t2.XRANGEPLAIN]})\\s*$`);
     createToken("HYPHENRANGELOOSE", `^\\s*(${src[t2.XRANGEPLAINLOOSE]})\\s+-\\s+(${src[t2.XRANGEPLAINLOOSE]})\\s*$`);
     createToken("STAR", "(<|>)?=?\\s*\\*");
@@ -28383,7 +28377,7 @@ var require_re = __commonJS({
 
 // node_modules/semver/internal/parse-options.js
 var require_parse_options = __commonJS({
-  "node_modules/semver/internal/parse-options.js"(exports, module) {
+  "node_modules/semver/internal/parse-options.js"(exports2, module2) {
     "use strict";
     var looseOption = Object.freeze({ loose: true });
     var emptyOpts = Object.freeze({});
@@ -28396,13 +28390,13 @@ var require_parse_options = __commonJS({
       }
       return options;
     };
-    module.exports = parseOptions;
+    module2.exports = parseOptions;
   }
 });
 
 // node_modules/semver/internal/identifiers.js
 var require_identifiers = __commonJS({
-  "node_modules/semver/internal/identifiers.js"(exports, module) {
+  "node_modules/semver/internal/identifiers.js"(exports2, module2) {
     "use strict";
     var numeric = /^[0-9]+$/;
     var compareIdentifiers = (a, b) => {
@@ -28418,7 +28412,7 @@ var require_identifiers = __commonJS({
       return a === b ? 0 : anum && !bnum ? -1 : bnum && !anum ? 1 : a < b ? -1 : 1;
     };
     var rcompareIdentifiers = (a, b) => compareIdentifiers(b, a);
-    module.exports = {
+    module2.exports = {
       compareIdentifiers,
       rcompareIdentifiers
     };
@@ -28427,7 +28421,7 @@ var require_identifiers = __commonJS({
 
 // node_modules/semver/classes/semver.js
 var require_semver = __commonJS({
-  "node_modules/semver/classes/semver.js"(exports, module) {
+  "node_modules/semver/classes/semver.js"(exports2, module2) {
     "use strict";
     var debug = require_debug();
     var { MAX_LENGTH, MAX_SAFE_INTEGER } = require_constants();
@@ -28713,13 +28707,13 @@ var require_semver = __commonJS({
         return this;
       }
     };
-    module.exports = SemVer;
+    module2.exports = SemVer;
   }
 });
 
 // node_modules/semver/functions/parse.js
 var require_parse2 = __commonJS({
-  "node_modules/semver/functions/parse.js"(exports, module) {
+  "node_modules/semver/functions/parse.js"(exports2, module2) {
     "use strict";
     var SemVer = require_semver();
     var parse = (version, options, throwErrors = false) => {
@@ -28735,39 +28729,39 @@ var require_parse2 = __commonJS({
         throw er;
       }
     };
-    module.exports = parse;
+    module2.exports = parse;
   }
 });
 
 // node_modules/semver/functions/valid.js
 var require_valid = __commonJS({
-  "node_modules/semver/functions/valid.js"(exports, module) {
+  "node_modules/semver/functions/valid.js"(exports2, module2) {
     "use strict";
     var parse = require_parse2();
     var valid = (version, options) => {
       const v = parse(version, options);
       return v ? v.version : null;
     };
-    module.exports = valid;
+    module2.exports = valid;
   }
 });
 
 // node_modules/semver/functions/clean.js
 var require_clean = __commonJS({
-  "node_modules/semver/functions/clean.js"(exports, module) {
+  "node_modules/semver/functions/clean.js"(exports2, module2) {
     "use strict";
     var parse = require_parse2();
     var clean = (version, options) => {
       const s2 = parse(version.trim().replace(/^[=v]+/, ""), options);
       return s2 ? s2.version : null;
     };
-    module.exports = clean;
+    module2.exports = clean;
   }
 });
 
 // node_modules/semver/functions/inc.js
 var require_inc = __commonJS({
-  "node_modules/semver/functions/inc.js"(exports, module) {
+  "node_modules/semver/functions/inc.js"(exports2, module2) {
     "use strict";
     var SemVer = require_semver();
     var inc = (version, release, options, identifier, identifierBase) => {
@@ -28785,13 +28779,13 @@ var require_inc = __commonJS({
         return null;
       }
     };
-    module.exports = inc;
+    module2.exports = inc;
   }
 });
 
 // node_modules/semver/functions/diff.js
 var require_diff = __commonJS({
-  "node_modules/semver/functions/diff.js"(exports, module) {
+  "node_modules/semver/functions/diff.js"(exports2, module2) {
     "use strict";
     var parse = require_parse2();
     var diff = (version1, version2) => {
@@ -28829,86 +28823,86 @@ var require_diff = __commonJS({
       }
       return "prerelease";
     };
-    module.exports = diff;
+    module2.exports = diff;
   }
 });
 
 // node_modules/semver/functions/major.js
 var require_major = __commonJS({
-  "node_modules/semver/functions/major.js"(exports, module) {
+  "node_modules/semver/functions/major.js"(exports2, module2) {
     "use strict";
     var SemVer = require_semver();
     var major = (a, loose) => new SemVer(a, loose).major;
-    module.exports = major;
+    module2.exports = major;
   }
 });
 
 // node_modules/semver/functions/minor.js
 var require_minor = __commonJS({
-  "node_modules/semver/functions/minor.js"(exports, module) {
+  "node_modules/semver/functions/minor.js"(exports2, module2) {
     "use strict";
     var SemVer = require_semver();
     var minor = (a, loose) => new SemVer(a, loose).minor;
-    module.exports = minor;
+    module2.exports = minor;
   }
 });
 
 // node_modules/semver/functions/patch.js
 var require_patch = __commonJS({
-  "node_modules/semver/functions/patch.js"(exports, module) {
+  "node_modules/semver/functions/patch.js"(exports2, module2) {
     "use strict";
     var SemVer = require_semver();
     var patch = (a, loose) => new SemVer(a, loose).patch;
-    module.exports = patch;
+    module2.exports = patch;
   }
 });
 
 // node_modules/semver/functions/prerelease.js
 var require_prerelease = __commonJS({
-  "node_modules/semver/functions/prerelease.js"(exports, module) {
+  "node_modules/semver/functions/prerelease.js"(exports2, module2) {
     "use strict";
     var parse = require_parse2();
     var prerelease = (version, options) => {
       const parsed = parse(version, options);
       return parsed && parsed.prerelease.length ? parsed.prerelease : null;
     };
-    module.exports = prerelease;
+    module2.exports = prerelease;
   }
 });
 
 // node_modules/semver/functions/compare.js
 var require_compare = __commonJS({
-  "node_modules/semver/functions/compare.js"(exports, module) {
+  "node_modules/semver/functions/compare.js"(exports2, module2) {
     "use strict";
     var SemVer = require_semver();
     var compare = (a, b, loose) => new SemVer(a, loose).compare(new SemVer(b, loose));
-    module.exports = compare;
+    module2.exports = compare;
   }
 });
 
 // node_modules/semver/functions/rcompare.js
 var require_rcompare = __commonJS({
-  "node_modules/semver/functions/rcompare.js"(exports, module) {
+  "node_modules/semver/functions/rcompare.js"(exports2, module2) {
     "use strict";
     var compare = require_compare();
     var rcompare = (a, b, loose) => compare(b, a, loose);
-    module.exports = rcompare;
+    module2.exports = rcompare;
   }
 });
 
 // node_modules/semver/functions/compare-loose.js
 var require_compare_loose = __commonJS({
-  "node_modules/semver/functions/compare-loose.js"(exports, module) {
+  "node_modules/semver/functions/compare-loose.js"(exports2, module2) {
     "use strict";
     var compare = require_compare();
     var compareLoose = (a, b) => compare(a, b, true);
-    module.exports = compareLoose;
+    module2.exports = compareLoose;
   }
 });
 
 // node_modules/semver/functions/compare-build.js
 var require_compare_build = __commonJS({
-  "node_modules/semver/functions/compare-build.js"(exports, module) {
+  "node_modules/semver/functions/compare-build.js"(exports2, module2) {
     "use strict";
     var SemVer = require_semver();
     var compareBuild = (a, b, loose) => {
@@ -28916,93 +28910,93 @@ var require_compare_build = __commonJS({
       const versionB = new SemVer(b, loose);
       return versionA.compare(versionB) || versionA.compareBuild(versionB);
     };
-    module.exports = compareBuild;
+    module2.exports = compareBuild;
   }
 });
 
 // node_modules/semver/functions/sort.js
 var require_sort = __commonJS({
-  "node_modules/semver/functions/sort.js"(exports, module) {
+  "node_modules/semver/functions/sort.js"(exports2, module2) {
     "use strict";
     var compareBuild = require_compare_build();
     var sort = (list, loose) => list.sort((a, b) => compareBuild(a, b, loose));
-    module.exports = sort;
+    module2.exports = sort;
   }
 });
 
 // node_modules/semver/functions/rsort.js
 var require_rsort = __commonJS({
-  "node_modules/semver/functions/rsort.js"(exports, module) {
+  "node_modules/semver/functions/rsort.js"(exports2, module2) {
     "use strict";
     var compareBuild = require_compare_build();
     var rsort = (list, loose) => list.sort((a, b) => compareBuild(b, a, loose));
-    module.exports = rsort;
+    module2.exports = rsort;
   }
 });
 
 // node_modules/semver/functions/gt.js
 var require_gt = __commonJS({
-  "node_modules/semver/functions/gt.js"(exports, module) {
+  "node_modules/semver/functions/gt.js"(exports2, module2) {
     "use strict";
     var compare = require_compare();
     var gt = (a, b, loose) => compare(a, b, loose) > 0;
-    module.exports = gt;
+    module2.exports = gt;
   }
 });
 
 // node_modules/semver/functions/lt.js
 var require_lt = __commonJS({
-  "node_modules/semver/functions/lt.js"(exports, module) {
+  "node_modules/semver/functions/lt.js"(exports2, module2) {
     "use strict";
     var compare = require_compare();
     var lt = (a, b, loose) => compare(a, b, loose) < 0;
-    module.exports = lt;
+    module2.exports = lt;
   }
 });
 
 // node_modules/semver/functions/eq.js
 var require_eq = __commonJS({
-  "node_modules/semver/functions/eq.js"(exports, module) {
+  "node_modules/semver/functions/eq.js"(exports2, module2) {
     "use strict";
     var compare = require_compare();
     var eq = (a, b, loose) => compare(a, b, loose) === 0;
-    module.exports = eq;
+    module2.exports = eq;
   }
 });
 
 // node_modules/semver/functions/neq.js
 var require_neq = __commonJS({
-  "node_modules/semver/functions/neq.js"(exports, module) {
+  "node_modules/semver/functions/neq.js"(exports2, module2) {
     "use strict";
     var compare = require_compare();
     var neq = (a, b, loose) => compare(a, b, loose) !== 0;
-    module.exports = neq;
+    module2.exports = neq;
   }
 });
 
 // node_modules/semver/functions/gte.js
 var require_gte = __commonJS({
-  "node_modules/semver/functions/gte.js"(exports, module) {
+  "node_modules/semver/functions/gte.js"(exports2, module2) {
     "use strict";
     var compare = require_compare();
     var gte = (a, b, loose) => compare(a, b, loose) >= 0;
-    module.exports = gte;
+    module2.exports = gte;
   }
 });
 
 // node_modules/semver/functions/lte.js
 var require_lte = __commonJS({
-  "node_modules/semver/functions/lte.js"(exports, module) {
+  "node_modules/semver/functions/lte.js"(exports2, module2) {
     "use strict";
     var compare = require_compare();
     var lte = (a, b, loose) => compare(a, b, loose) <= 0;
-    module.exports = lte;
+    module2.exports = lte;
   }
 });
 
 // node_modules/semver/functions/cmp.js
 var require_cmp = __commonJS({
-  "node_modules/semver/functions/cmp.js"(exports, module) {
+  "node_modules/semver/functions/cmp.js"(exports2, module2) {
     "use strict";
     var eq = require_eq();
     var neq = require_neq();
@@ -29046,13 +29040,13 @@ var require_cmp = __commonJS({
           throw new TypeError(`Invalid operator: ${op}`);
       }
     };
-    module.exports = cmp;
+    module2.exports = cmp;
   }
 });
 
 // node_modules/semver/functions/coerce.js
 var require_coerce = __commonJS({
-  "node_modules/semver/functions/coerce.js"(exports, module) {
+  "node_modules/semver/functions/coerce.js"(exports2, module2) {
     "use strict";
     var SemVer = require_semver();
     var parse = require_parse2();
@@ -29092,13 +29086,13 @@ var require_coerce = __commonJS({
       const build = options.includePrerelease && match[6] ? `+${match[6]}` : "";
       return parse(`${major}.${minor}.${patch}${prerelease}${build}`, options);
     };
-    module.exports = coerce;
+    module2.exports = coerce;
   }
 });
 
 // node_modules/semver/functions/truncate.js
 var require_truncate = __commonJS({
-  "node_modules/semver/functions/truncate.js"(exports, module) {
+  "node_modules/semver/functions/truncate.js"(exports2, module2) {
     "use strict";
     var parse = require_parse2();
     var constants = require_constants();
@@ -29133,13 +29127,13 @@ var require_truncate = __commonJS({
     var isPrerelease = (type) => {
       return type.startsWith("pre");
     };
-    module.exports = truncate;
+    module2.exports = truncate;
   }
 });
 
 // node_modules/semver/internal/lrucache.js
 var require_lrucache = __commonJS({
-  "node_modules/semver/internal/lrucache.js"(exports, module) {
+  "node_modules/semver/internal/lrucache.js"(exports2, module2) {
     "use strict";
     var LRUCache = class {
       constructor() {
@@ -29171,13 +29165,13 @@ var require_lrucache = __commonJS({
         return this;
       }
     };
-    module.exports = LRUCache;
+    module2.exports = LRUCache;
   }
 });
 
 // node_modules/semver/internal/trim-comparator-whitespace.js
 var require_trim_comparator_whitespace = __commonJS({
-  "node_modules/semver/internal/trim-comparator-whitespace.js"(exports, module) {
+  "node_modules/semver/internal/trim-comparator-whitespace.js"(exports2, module2) {
     "use strict";
     var {
       MAX_LENGTH,
@@ -29362,13 +29356,13 @@ var require_trim_comparator_whitespace = __commonJS({
       }
       return result + range.slice(copyFrom);
     };
-    module.exports = trimComparatorWhitespace;
+    module2.exports = trimComparatorWhitespace;
   }
 });
 
 // node_modules/semver/classes/range.js
 var require_range = __commonJS({
-  "node_modules/semver/classes/range.js"(exports, module) {
+  "node_modules/semver/classes/range.js"(exports2, module2) {
     "use strict";
     var SPACE_CHARACTERS = /\s+/g;
     var Range = class _Range {
@@ -29510,7 +29504,7 @@ var require_range = __commonJS({
         return false;
       }
     };
-    module.exports = Range;
+    module2.exports = Range;
     var LRU = require_lrucache();
     var cache2 = new LRU();
     var parseOptions = require_parse_options();
@@ -29753,7 +29747,7 @@ var require_range = __commonJS({
 
 // node_modules/semver/classes/comparator.js
 var require_comparator = __commonJS({
-  "node_modules/semver/classes/comparator.js"(exports, module) {
+  "node_modules/semver/classes/comparator.js"(exports2, module2) {
     "use strict";
     var ANY = /* @__PURE__ */ Symbol("SemVer ANY");
     var Comparator = class _Comparator {
@@ -29854,7 +29848,7 @@ var require_comparator = __commonJS({
         return false;
       }
     };
-    module.exports = Comparator;
+    module2.exports = Comparator;
     var parseOptions = require_parse_options();
     var { safeRe: re, t: t2 } = require_re();
     var cmp = require_cmp();
@@ -29866,7 +29860,7 @@ var require_comparator = __commonJS({
 
 // node_modules/semver/functions/satisfies.js
 var require_satisfies = __commonJS({
-  "node_modules/semver/functions/satisfies.js"(exports, module) {
+  "node_modules/semver/functions/satisfies.js"(exports2, module2) {
     "use strict";
     var Range = require_range();
     var satisfies = (version, range, options) => {
@@ -29877,23 +29871,23 @@ var require_satisfies = __commonJS({
       }
       return range.test(version);
     };
-    module.exports = satisfies;
+    module2.exports = satisfies;
   }
 });
 
 // node_modules/semver/ranges/to-comparators.js
 var require_to_comparators = __commonJS({
-  "node_modules/semver/ranges/to-comparators.js"(exports, module) {
+  "node_modules/semver/ranges/to-comparators.js"(exports2, module2) {
     "use strict";
     var Range = require_range();
     var toComparators = (range, options) => new Range(range, options).set.map((comp) => comp.map((c) => c.value).join(" ").trim().split(" "));
-    module.exports = toComparators;
+    module2.exports = toComparators;
   }
 });
 
 // node_modules/semver/ranges/max-satisfying.js
 var require_max_satisfying = __commonJS({
-  "node_modules/semver/ranges/max-satisfying.js"(exports, module) {
+  "node_modules/semver/ranges/max-satisfying.js"(exports2, module2) {
     "use strict";
     var SemVer = require_semver();
     var Range = require_range();
@@ -29916,13 +29910,13 @@ var require_max_satisfying = __commonJS({
       });
       return max;
     };
-    module.exports = maxSatisfying;
+    module2.exports = maxSatisfying;
   }
 });
 
 // node_modules/semver/ranges/min-satisfying.js
 var require_min_satisfying = __commonJS({
-  "node_modules/semver/ranges/min-satisfying.js"(exports, module) {
+  "node_modules/semver/ranges/min-satisfying.js"(exports2, module2) {
     "use strict";
     var SemVer = require_semver();
     var Range = require_range();
@@ -29945,13 +29939,13 @@ var require_min_satisfying = __commonJS({
       });
       return min;
     };
-    module.exports = minSatisfying;
+    module2.exports = minSatisfying;
   }
 });
 
 // node_modules/semver/ranges/min-version.js
 var require_min_version = __commonJS({
-  "node_modules/semver/ranges/min-version.js"(exports, module) {
+  "node_modules/semver/ranges/min-version.js"(exports2, module2) {
     "use strict";
     var SemVer = require_semver();
     var Range = require_range();
@@ -30004,13 +29998,13 @@ var require_min_version = __commonJS({
       }
       return null;
     };
-    module.exports = minVersion;
+    module2.exports = minVersion;
   }
 });
 
 // node_modules/semver/ranges/valid.js
 var require_valid2 = __commonJS({
-  "node_modules/semver/ranges/valid.js"(exports, module) {
+  "node_modules/semver/ranges/valid.js"(exports2, module2) {
     "use strict";
     var Range = require_range();
     var validRange = (range, options) => {
@@ -30020,13 +30014,13 @@ var require_valid2 = __commonJS({
         return null;
       }
     };
-    module.exports = validRange;
+    module2.exports = validRange;
   }
 });
 
 // node_modules/semver/ranges/outside.js
 var require_outside = __commonJS({
-  "node_modules/semver/ranges/outside.js"(exports, module) {
+  "node_modules/semver/ranges/outside.js"(exports2, module2) {
     "use strict";
     var SemVer = require_semver();
     var Comparator = require_comparator();
@@ -30089,33 +30083,33 @@ var require_outside = __commonJS({
       }
       return true;
     };
-    module.exports = outside;
+    module2.exports = outside;
   }
 });
 
 // node_modules/semver/ranges/gtr.js
 var require_gtr = __commonJS({
-  "node_modules/semver/ranges/gtr.js"(exports, module) {
+  "node_modules/semver/ranges/gtr.js"(exports2, module2) {
     "use strict";
     var outside = require_outside();
     var gtr = (version, range, options) => outside(version, range, ">", options);
-    module.exports = gtr;
+    module2.exports = gtr;
   }
 });
 
 // node_modules/semver/ranges/ltr.js
 var require_ltr = __commonJS({
-  "node_modules/semver/ranges/ltr.js"(exports, module) {
+  "node_modules/semver/ranges/ltr.js"(exports2, module2) {
     "use strict";
     var outside = require_outside();
     var ltr = (version, range, options) => outside(version, range, "<", options);
-    module.exports = ltr;
+    module2.exports = ltr;
   }
 });
 
 // node_modules/semver/ranges/intersects.js
 var require_intersects = __commonJS({
-  "node_modules/semver/ranges/intersects.js"(exports, module) {
+  "node_modules/semver/ranges/intersects.js"(exports2, module2) {
     "use strict";
     var Range = require_range();
     var intersects = (r1, r2, options) => {
@@ -30123,17 +30117,17 @@ var require_intersects = __commonJS({
       r2 = new Range(r2, options);
       return r1.intersects(r2, options);
     };
-    module.exports = intersects;
+    module2.exports = intersects;
   }
 });
 
 // node_modules/semver/ranges/simplify.js
 var require_simplify = __commonJS({
-  "node_modules/semver/ranges/simplify.js"(exports, module) {
+  "node_modules/semver/ranges/simplify.js"(exports2, module2) {
     "use strict";
     var satisfies = require_satisfies();
     var compare = require_compare();
-    module.exports = (versions, range, options) => {
+    module2.exports = (versions, range, options) => {
       const set = [];
       let first = null;
       let prev = null;
@@ -30179,7 +30173,7 @@ var require_simplify = __commonJS({
 
 // node_modules/semver/ranges/subset.js
 var require_subset = __commonJS({
-  "node_modules/semver/ranges/subset.js"(exports, module) {
+  "node_modules/semver/ranges/subset.js"(exports2, module2) {
     "use strict";
     var Range = require_range();
     var Comparator = require_comparator();
@@ -30335,13 +30329,13 @@ var require_subset = __commonJS({
       const comp = compare(a.semver, b.semver, options);
       return comp < 0 ? a : comp > 0 ? b : b.operator === "<" && a.operator === "<=" ? b : a;
     };
-    module.exports = subset;
+    module2.exports = subset;
   }
 });
 
 // node_modules/semver/index.js
 var require_semver2 = __commonJS({
-  "node_modules/semver/index.js"(exports, module) {
+  "node_modules/semver/index.js"(exports2, module2) {
     "use strict";
     var internalRe = require_re();
     var constants = require_constants();
@@ -30385,7 +30379,7 @@ var require_semver2 = __commonJS({
     var intersects = require_intersects();
     var simplifyRange = require_simplify();
     var subset = require_subset();
-    module.exports = {
+    module2.exports = {
       parse,
       valid,
       clean,
@@ -30438,23 +30432,23 @@ var require_semver2 = __commonJS({
 
 // node_modules/jsonwebtoken/lib/asymmetricKeyDetailsSupported.js
 var require_asymmetricKeyDetailsSupported = __commonJS({
-  "node_modules/jsonwebtoken/lib/asymmetricKeyDetailsSupported.js"(exports, module) {
+  "node_modules/jsonwebtoken/lib/asymmetricKeyDetailsSupported.js"(exports2, module2) {
     var semver = require_semver2();
-    module.exports = semver.satisfies(process.version, ">=15.7.0");
+    module2.exports = semver.satisfies(process.version, ">=15.7.0");
   }
 });
 
 // node_modules/jsonwebtoken/lib/rsaPssKeyDetailsSupported.js
 var require_rsaPssKeyDetailsSupported = __commonJS({
-  "node_modules/jsonwebtoken/lib/rsaPssKeyDetailsSupported.js"(exports, module) {
+  "node_modules/jsonwebtoken/lib/rsaPssKeyDetailsSupported.js"(exports2, module2) {
     var semver = require_semver2();
-    module.exports = semver.satisfies(process.version, ">=16.9.0");
+    module2.exports = semver.satisfies(process.version, ">=16.9.0");
   }
 });
 
 // node_modules/jsonwebtoken/lib/validateAsymmetricKey.js
 var require_validateAsymmetricKey = __commonJS({
-  "node_modules/jsonwebtoken/lib/validateAsymmetricKey.js"(exports, module) {
+  "node_modules/jsonwebtoken/lib/validateAsymmetricKey.js"(exports2, module2) {
     var ASYMMETRIC_KEY_DETAILS_SUPPORTED = require_asymmetricKeyDetailsSupported();
     var RSA_PSS_KEY_DETAILS_SUPPORTED = require_rsaPssKeyDetailsSupported();
     var allowedAlgorithmsForKeys = {
@@ -30467,7 +30461,7 @@ var require_validateAsymmetricKey = __commonJS({
       ES384: "secp384r1",
       ES512: "secp521r1"
     };
-    module.exports = function(algorithm, key) {
+    module2.exports = function(algorithm, key) {
       if (!algorithm || !key) return;
       const keyType = key.asymmetricKeyType;
       if (!keyType) return;
@@ -30507,15 +30501,15 @@ var require_validateAsymmetricKey = __commonJS({
 
 // node_modules/jsonwebtoken/lib/psSupported.js
 var require_psSupported = __commonJS({
-  "node_modules/jsonwebtoken/lib/psSupported.js"(exports, module) {
+  "node_modules/jsonwebtoken/lib/psSupported.js"(exports2, module2) {
     var semver = require_semver2();
-    module.exports = semver.satisfies(process.version, "^6.12.0 || >=8.0.0");
+    module2.exports = semver.satisfies(process.version, "^6.12.0 || >=8.0.0");
   }
 });
 
 // node_modules/jsonwebtoken/verify.js
 var require_verify = __commonJS({
-  "node_modules/jsonwebtoken/verify.js"(exports, module) {
+  "node_modules/jsonwebtoken/verify.js"(exports2, module2) {
     var JsonWebTokenError = require_JsonWebTokenError();
     var NotBeforeError = require_NotBeforeError();
     var TokenExpiredError = require_TokenExpiredError();
@@ -30524,7 +30518,7 @@ var require_verify = __commonJS({
     var validateAsymmetricKey = require_validateAsymmetricKey();
     var PS_SUPPORTED = require_psSupported();
     var jws = require_jws();
-    var { KeyObject, createSecretKey, createPublicKey } = __require("crypto");
+    var { KeyObject, createSecretKey, createPublicKey } = require("crypto");
     var PUB_KEY_ALGS = ["RS256", "RS384", "RS512"];
     var EC_KEY_ALGS = ["ES256", "ES384", "ES512"];
     var RSA_KEY_ALGS = ["RS256", "RS384", "RS512"];
@@ -30533,7 +30527,7 @@ var require_verify = __commonJS({
       PUB_KEY_ALGS.splice(PUB_KEY_ALGS.length, 0, "PS256", "PS384", "PS512");
       RSA_KEY_ALGS.splice(RSA_KEY_ALGS.length, 0, "PS256", "PS384", "PS512");
     }
-    module.exports = function(jwtString, secretOrPublicKey, options, callback) {
+    module2.exports = function(jwtString, secretOrPublicKey, options, callback) {
       if (typeof options === "function" && !callback) {
         callback = options;
         options = {};
@@ -30730,7 +30724,7 @@ var require_verify = __commonJS({
 
 // node_modules/lodash.includes/index.js
 var require_lodash = __commonJS({
-  "node_modules/lodash.includes/index.js"(exports, module) {
+  "node_modules/lodash.includes/index.js"(exports2, module2) {
     var INFINITY = 1 / 0;
     var MAX_SAFE_INTEGER = 9007199254740991;
     var MAX_INTEGER = 17976931348623157e292;
@@ -30908,13 +30902,13 @@ var require_lodash = __commonJS({
     function values(object) {
       return object ? baseValues(object, keys(object)) : [];
     }
-    module.exports = includes;
+    module2.exports = includes;
   }
 });
 
 // node_modules/lodash.isboolean/index.js
 var require_lodash2 = __commonJS({
-  "node_modules/lodash.isboolean/index.js"(exports, module) {
+  "node_modules/lodash.isboolean/index.js"(exports2, module2) {
     var boolTag = "[object Boolean]";
     var objectProto = Object.prototype;
     var objectToString = objectProto.toString;
@@ -30924,13 +30918,13 @@ var require_lodash2 = __commonJS({
     function isObjectLike(value) {
       return !!value && typeof value == "object";
     }
-    module.exports = isBoolean;
+    module2.exports = isBoolean;
   }
 });
 
 // node_modules/lodash.isinteger/index.js
 var require_lodash3 = __commonJS({
-  "node_modules/lodash.isinteger/index.js"(exports, module) {
+  "node_modules/lodash.isinteger/index.js"(exports2, module2) {
     var INFINITY = 1 / 0;
     var MAX_INTEGER = 17976931348623157e292;
     var NAN = 0 / 0;
@@ -30988,13 +30982,13 @@ var require_lodash3 = __commonJS({
       var isBinary = reIsBinary.test(value);
       return isBinary || reIsOctal.test(value) ? freeParseInt(value.slice(2), isBinary ? 2 : 8) : reIsBadHex.test(value) ? NAN : +value;
     }
-    module.exports = isInteger;
+    module2.exports = isInteger;
   }
 });
 
 // node_modules/lodash.isnumber/index.js
 var require_lodash4 = __commonJS({
-  "node_modules/lodash.isnumber/index.js"(exports, module) {
+  "node_modules/lodash.isnumber/index.js"(exports2, module2) {
     var numberTag = "[object Number]";
     var objectProto = Object.prototype;
     var objectToString = objectProto.toString;
@@ -31004,13 +30998,13 @@ var require_lodash4 = __commonJS({
     function isNumber(value) {
       return typeof value == "number" || isObjectLike(value) && objectToString.call(value) == numberTag;
     }
-    module.exports = isNumber;
+    module2.exports = isNumber;
   }
 });
 
 // node_modules/lodash.isplainobject/index.js
 var require_lodash5 = __commonJS({
-  "node_modules/lodash.isplainobject/index.js"(exports, module) {
+  "node_modules/lodash.isplainobject/index.js"(exports2, module2) {
     var objectTag = "[object Object]";
     function isHostObject(value) {
       var result = false;
@@ -31048,13 +31042,13 @@ var require_lodash5 = __commonJS({
       var Ctor = hasOwnProperty.call(proto, "constructor") && proto.constructor;
       return typeof Ctor == "function" && Ctor instanceof Ctor && funcToString.call(Ctor) == objectCtorString;
     }
-    module.exports = isPlainObject;
+    module2.exports = isPlainObject;
   }
 });
 
 // node_modules/lodash.isstring/index.js
 var require_lodash6 = __commonJS({
-  "node_modules/lodash.isstring/index.js"(exports, module) {
+  "node_modules/lodash.isstring/index.js"(exports2, module2) {
     var stringTag = "[object String]";
     var objectProto = Object.prototype;
     var objectToString = objectProto.toString;
@@ -31065,13 +31059,13 @@ var require_lodash6 = __commonJS({
     function isString(value) {
       return typeof value == "string" || !isArray(value) && isObjectLike(value) && objectToString.call(value) == stringTag;
     }
-    module.exports = isString;
+    module2.exports = isString;
   }
 });
 
 // node_modules/lodash.once/index.js
 var require_lodash7 = __commonJS({
-  "node_modules/lodash.once/index.js"(exports, module) {
+  "node_modules/lodash.once/index.js"(exports2, module2) {
     var FUNC_ERROR_TEXT = "Expected a function";
     var INFINITY = 1 / 0;
     var MAX_INTEGER = 17976931348623157e292;
@@ -31146,13 +31140,13 @@ var require_lodash7 = __commonJS({
       var isBinary = reIsBinary.test(value);
       return isBinary || reIsOctal.test(value) ? freeParseInt(value.slice(2), isBinary ? 2 : 8) : reIsBadHex.test(value) ? NAN : +value;
     }
-    module.exports = once;
+    module2.exports = once;
   }
 });
 
 // node_modules/jsonwebtoken/sign.js
 var require_sign = __commonJS({
-  "node_modules/jsonwebtoken/sign.js"(exports, module) {
+  "node_modules/jsonwebtoken/sign.js"(exports2, module2) {
     var timespan = require_timespan();
     var PS_SUPPORTED = require_psSupported();
     var validateAsymmetricKey = require_validateAsymmetricKey();
@@ -31164,7 +31158,7 @@ var require_sign = __commonJS({
     var isPlainObject = require_lodash5();
     var isString = require_lodash6();
     var once = require_lodash7();
-    var { KeyObject, createSecretKey, createPrivateKey } = __require("crypto");
+    var { KeyObject, createSecretKey, createPrivateKey } = require("crypto");
     var SUPPORTED_ALGS = ["RS256", "RS384", "RS512", "ES256", "ES384", "ES512", "HS256", "HS384", "HS512", "none"];
     if (PS_SUPPORTED) {
       SUPPORTED_ALGS.splice(3, 0, "PS256", "PS384", "PS512");
@@ -31234,7 +31228,7 @@ var require_sign = __commonJS({
       "subject",
       "jwtid"
     ];
-    module.exports = function(payload, secretOrPrivateKey, options, callback) {
+    module2.exports = function(payload, secretOrPrivateKey, options, callback) {
       if (typeof options === "function") {
         callback = options;
         options = {};
@@ -31377,8 +31371,8 @@ var require_sign = __commonJS({
 
 // node_modules/jsonwebtoken/index.js
 var require_jsonwebtoken = __commonJS({
-  "node_modules/jsonwebtoken/index.js"(exports, module) {
-    module.exports = {
+  "node_modules/jsonwebtoken/index.js"(exports2, module2) {
+    module2.exports = {
       decode: require_decode(),
       verify: require_verify(),
       sign: require_sign(),
@@ -34296,7 +34290,7 @@ var init_webapi = __esm({
 
 // node_modules/jwks-rsa/src/errors/JwksError.js
 var require_JwksError = __commonJS({
-  "node_modules/jwks-rsa/src/errors/JwksError.js"(exports, module) {
+  "node_modules/jwks-rsa/src/errors/JwksError.js"(exports2, module2) {
     function JwksError(message2) {
       Error.call(this, message2);
       Error.captureStackTrace(this, this.constructor);
@@ -34305,13 +34299,13 @@ var require_JwksError = __commonJS({
     }
     JwksError.prototype = Object.create(Error.prototype);
     JwksError.prototype.constructor = JwksError;
-    module.exports = JwksError;
+    module2.exports = JwksError;
   }
 });
 
 // node_modules/jwks-rsa/src/utils.js
 var require_utils2 = __commonJS({
-  "node_modules/jwks-rsa/src/utils.js"(exports, module) {
+  "node_modules/jwks-rsa/src/utils.js"(exports2, module2) {
     var jose = (init_webapi(), __toCommonJS(webapi_exports));
     var JwksError = require_JwksError();
     function resolveAlg(jwk) {
@@ -34381,7 +34375,7 @@ var require_utils2 = __commonJS({
       }
       return results;
     }
-    module.exports = {
+    module2.exports = {
       retrieveSigningKeys
     };
   }
@@ -34389,7 +34383,7 @@ var require_utils2 = __commonJS({
 
 // node_modules/jwks-rsa/src/errors/ArgumentError.js
 var require_ArgumentError = __commonJS({
-  "node_modules/jwks-rsa/src/errors/ArgumentError.js"(exports, module) {
+  "node_modules/jwks-rsa/src/errors/ArgumentError.js"(exports2, module2) {
     function ArgumentError(message2) {
       Error.call(this, message2);
       Error.captureStackTrace(this, this.constructor);
@@ -34398,17 +34392,17 @@ var require_ArgumentError = __commonJS({
     }
     ArgumentError.prototype = Object.create(Error.prototype);
     ArgumentError.prototype.constructor = ArgumentError;
-    module.exports = ArgumentError;
+    module2.exports = ArgumentError;
   }
 });
 
 // node_modules/jwks-rsa/src/wrappers/request.js
 var require_request = __commonJS({
-  "node_modules/jwks-rsa/src/wrappers/request.js"(exports, module) {
-    var http3 = __require("http");
-    var https2 = __require("https");
+  "node_modules/jwks-rsa/src/wrappers/request.js"(exports2, module2) {
+    var http3 = require("http");
+    var https2 = require("https");
     var ArgumentError = require_ArgumentError();
-    module.exports.default = (options) => {
+    module2.exports.default = (options) => {
       if (options.fetcher) {
         return options.fetcher(options.uri);
       }
@@ -34458,18 +34452,18 @@ var require_request = __commonJS({
 
 // node_modules/lru-cache/dist/commonjs/node/index.min.js
 var require_index_min = __commonJS({
-  "node_modules/lru-cache/dist/commonjs/node/index.min.js"(exports) {
+  "node_modules/lru-cache/dist/commonjs/node/index.min.js"(exports2) {
     "use strict";
     var e2 = (e3, t3) => () => (t3 || (e3((t3 = { exports: {} }).exports, t3, t3.exports), e3 = null), t3.exports);
     var t2 = /* @__PURE__ */ e2(((e3) => {
       Object.defineProperty(e3, "__esModule", { value: true }), e3.tracing = e3.metrics = void 0;
-      let t3 = __require("node:diagnostics_channel");
+      let t3 = require("node:diagnostics_channel");
       e3.metrics = (0, t3.channel)(`lru-cache:metrics`), e3.tracing = (0, t3.tracingChannel)(`lru-cache`);
     }));
     var n = /* @__PURE__ */ e2(((e3) => {
       Object.defineProperty(e3, "__esModule", { value: true }), e3.defaultPerf = void 0, e3.defaultPerf = typeof performance == `object` && performance && typeof performance.now == `function` ? performance : Date;
     }));
-    Object.defineProperty(exports, "__esModule", { value: true }), exports.LRUCache = void 0;
+    Object.defineProperty(exports2, "__esModule", { value: true }), exports2.LRUCache = void 0;
     var r2 = t2();
     var i2 = n();
     var a = () => r2.metrics.hasSubscribers || r2.tracing.hasSubscribers;
@@ -35116,13 +35110,13 @@ var require_index_min = __commonJS({
         }
       }
     };
-    exports.LRUCache = h2;
+    exports2.LRUCache = h2;
   }
 });
 
 // node_modules/lodash.clonedeep/index.js
 var require_lodash8 = __commonJS({
-  "node_modules/lodash.clonedeep/index.js"(exports, module) {
+  "node_modules/lodash.clonedeep/index.js"(exports2, module2) {
     var LARGE_ARRAY_SIZE = 200;
     var HASH_UNDEFINED = "__lodash_hash_undefined__";
     var MAX_SAFE_INTEGER = 9007199254740991;
@@ -35163,8 +35157,8 @@ var require_lodash8 = __commonJS({
     var freeGlobal = typeof global == "object" && global && global.Object === Object && global;
     var freeSelf = typeof self == "object" && self && self.Object === Object && self;
     var root = freeGlobal || freeSelf || Function("return this")();
-    var freeExports = typeof exports == "object" && exports && !exports.nodeType && exports;
-    var freeModule = freeExports && typeof module == "object" && module && !module.nodeType && module;
+    var freeExports = typeof exports2 == "object" && exports2 && !exports2.nodeType && exports2;
+    var freeModule = freeExports && typeof module2 == "object" && module2 && !module2.nodeType && module2;
     var moduleExports = freeModule && freeModule.exports === freeExports;
     function addMapEntry(map, pair) {
       map.set(pair[0], pair[1]);
@@ -35738,16 +35732,16 @@ var require_lodash8 = __commonJS({
     function stubFalse() {
       return false;
     }
-    module.exports = cloneDeep;
+    module2.exports = cloneDeep;
   }
 });
 
 // node_modules/lru-memoizer/lib/freeze.js
 var require_freeze = __commonJS({
-  "node_modules/lru-memoizer/lib/freeze.js"(exports) {
+  "node_modules/lru-memoizer/lib/freeze.js"(exports2) {
     "use strict";
-    Object.defineProperty(exports, "__esModule", { value: true });
-    exports.deepFreeze = void 0;
+    Object.defineProperty(exports2, "__esModule", { value: true });
+    exports2.deepFreeze = void 0;
     function deepFreeze(o) {
       if (o) {
         Object.freeze(o);
@@ -35759,21 +35753,21 @@ var require_freeze = __commonJS({
       }
       return o;
     }
-    exports.deepFreeze = deepFreeze;
+    exports2.deepFreeze = deepFreeze;
   }
 });
 
 // node_modules/lru-memoizer/lib/sync.js
 var require_sync = __commonJS({
-  "node_modules/lru-memoizer/lib/sync.js"(exports) {
+  "node_modules/lru-memoizer/lib/sync.js"(exports2) {
     "use strict";
-    var __importDefault = exports && exports.__importDefault || function(mod3) {
+    var __importDefault = exports2 && exports2.__importDefault || function(mod3) {
       return mod3 && mod3.__esModule ? mod3 : { "default": mod3 };
     };
-    Object.defineProperty(exports, "__esModule", { value: true });
-    exports.syncMemoizer = void 0;
+    Object.defineProperty(exports2, "__esModule", { value: true });
+    exports2.syncMemoizer = void 0;
     var lru_cache_1 = require_index_min();
-    var events_1 = __require("events");
+    var events_1 = require("events");
     var lodash_clonedeep_1 = __importDefault(require_lodash8());
     var freeze_1 = require_freeze();
     function syncMemoizer(options) {
@@ -35845,21 +35839,21 @@ var require_sync = __commonJS({
       };
       return Object.assign(result, defaultResult);
     }
-    exports.syncMemoizer = syncMemoizer;
+    exports2.syncMemoizer = syncMemoizer;
   }
 });
 
 // node_modules/lru-memoizer/lib/async.js
 var require_async = __commonJS({
-  "node_modules/lru-memoizer/lib/async.js"(exports) {
+  "node_modules/lru-memoizer/lib/async.js"(exports2) {
     "use strict";
-    var __importDefault = exports && exports.__importDefault || function(mod3) {
+    var __importDefault = exports2 && exports2.__importDefault || function(mod3) {
       return mod3 && mod3.__esModule ? mod3 : { "default": mod3 };
     };
-    Object.defineProperty(exports, "__esModule", { value: true });
-    exports.asyncMemoizer = void 0;
+    Object.defineProperty(exports2, "__esModule", { value: true });
+    exports2.asyncMemoizer = void 0;
     var lru_cache_1 = require_index_min();
-    var events_1 = __require("events");
+    var events_1 = require("events");
     var lodash_clonedeep_1 = __importDefault(require_lodash8());
     var freeze_1 = require_freeze();
     var sync_1 = require_sync();
@@ -35955,27 +35949,27 @@ var require_async = __commonJS({
       ;
       return Object.assign(memoizedFunction, memoizerMethods);
     }
-    exports.asyncMemoizer = asyncMemoizer;
+    exports2.asyncMemoizer = asyncMemoizer;
     asyncMemoizer.sync = sync_1.syncMemoizer;
   }
 });
 
 // node_modules/lru-memoizer/lib/index.js
 var require_lib = __commonJS({
-  "node_modules/lru-memoizer/lib/index.js"(exports, module) {
+  "node_modules/lru-memoizer/lib/index.js"(exports2, module2) {
     "use strict";
     var async_1 = require_async();
-    module.exports = async_1.asyncMemoizer;
+    module2.exports = async_1.asyncMemoizer;
   }
 });
 
 // node_modules/jwks-rsa/src/wrappers/cache.js
 var require_cache = __commonJS({
-  "node_modules/jwks-rsa/src/wrappers/cache.js"(exports, module) {
+  "node_modules/jwks-rsa/src/wrappers/cache.js"(exports2, module2) {
     var logger = require_src()("jwks");
     var memoizer = require_lib();
     var { LRUCache } = require_index_min();
-    var { promisify: promisify2, callbackify } = __require("util");
+    var { promisify: promisify2, callbackify } = require("util");
     function cacheWrapper(client, { cacheMaxEntries = 5, cacheMaxAge = 6e5, cacheMaxAgeFallback, onStaleCacheFallback }) {
       logger(`Configured caching of signing keys. Max: ${cacheMaxEntries} / Age: ${cacheMaxAge}${cacheMaxAgeFallback ? ` / Fallback: ${cacheMaxAgeFallback}` : ""}`);
       let load;
@@ -36012,13 +36006,13 @@ var require_cache = __commonJS({
         max: cacheMaxEntries
       }));
     }
-    module.exports.default = cacheWrapper;
+    module2.exports.default = cacheWrapper;
   }
 });
 
 // node_modules/limiter/lib/tokenBucket.js
 var require_tokenBucket = __commonJS({
-  "node_modules/limiter/lib/tokenBucket.js"(exports, module) {
+  "node_modules/limiter/lib/tokenBucket.js"(exports2, module2) {
     var TokenBucket = function(bucketSize, tokensPerInterval, interval, parentBucket) {
       this.bucketSize = bucketSize;
       this.tokensPerInterval = tokensPerInterval;
@@ -36139,13 +36133,13 @@ var require_tokenBucket = __commonJS({
         this.content = Math.min(this.content + dripAmount, this.bucketSize);
       }
     };
-    module.exports = TokenBucket;
+    module2.exports = TokenBucket;
   }
 });
 
 // node_modules/limiter/lib/clock.js
 var require_clock = __commonJS({
-  "node_modules/limiter/lib/clock.js"(exports, module) {
+  "node_modules/limiter/lib/clock.js"(exports2, module2) {
     var getMilliseconds = function() {
       if (typeof process !== "undefined" && process.hrtime) {
         var hrtime = process.hrtime();
@@ -36155,13 +36149,13 @@ var require_clock = __commonJS({
       }
       return (/* @__PURE__ */ new Date()).getTime();
     };
-    module.exports = getMilliseconds;
+    module2.exports = getMilliseconds;
   }
 });
 
 // node_modules/limiter/lib/rateLimiter.js
 var require_rateLimiter = __commonJS({
-  "node_modules/limiter/lib/rateLimiter.js"(exports, module) {
+  "node_modules/limiter/lib/rateLimiter.js"(exports2, module2) {
     var TokenBucket = require_tokenBucket();
     var getMilliseconds = require_clock();
     var RateLimiter = function(tokensPerInterval, interval, fireImmediately) {
@@ -36260,21 +36254,21 @@ var require_rateLimiter = __commonJS({
         return this.tokenBucket.content;
       }
     };
-    module.exports = RateLimiter;
+    module2.exports = RateLimiter;
   }
 });
 
 // node_modules/limiter/index.js
 var require_limiter = __commonJS({
-  "node_modules/limiter/index.js"(exports) {
-    exports.RateLimiter = require_rateLimiter();
-    exports.TokenBucket = require_tokenBucket();
+  "node_modules/limiter/index.js"(exports2) {
+    exports2.RateLimiter = require_rateLimiter();
+    exports2.TokenBucket = require_tokenBucket();
   }
 });
 
 // node_modules/jwks-rsa/src/errors/JwksRateLimitError.js
 var require_JwksRateLimitError = __commonJS({
-  "node_modules/jwks-rsa/src/errors/JwksRateLimitError.js"(exports, module) {
+  "node_modules/jwks-rsa/src/errors/JwksRateLimitError.js"(exports2, module2) {
     function JwksRateLimitError(message2) {
       Error.call(this, message2);
       Error.captureStackTrace(this, this.constructor);
@@ -36283,13 +36277,13 @@ var require_JwksRateLimitError = __commonJS({
     }
     JwksRateLimitError.prototype = Object.create(Error.prototype);
     JwksRateLimitError.prototype.constructor = JwksRateLimitError;
-    module.exports = JwksRateLimitError;
+    module2.exports = JwksRateLimitError;
   }
 });
 
 // node_modules/jwks-rsa/src/wrappers/rateLimit.js
 var require_rateLimit = __commonJS({
-  "node_modules/jwks-rsa/src/wrappers/rateLimit.js"(exports, module) {
+  "node_modules/jwks-rsa/src/wrappers/rateLimit.js"(exports2, module2) {
     var logger = require_src()("jwks");
     var { RateLimiter } = require_limiter();
     var JwksRateLimitError = require_JwksRateLimitError();
@@ -36317,13 +36311,13 @@ var require_rateLimit = __commonJS({
         });
       });
     }
-    module.exports.default = rateLimitWrapper;
+    module2.exports.default = rateLimitWrapper;
   }
 });
 
 // node_modules/jwks-rsa/src/wrappers/interceptor.js
 var require_interceptor2 = __commonJS({
-  "node_modules/jwks-rsa/src/wrappers/interceptor.js"(exports, module) {
+  "node_modules/jwks-rsa/src/wrappers/interceptor.js"(exports2, module2) {
     var retrieveSigningKeys = require_utils2().retrieveSigningKeys;
     function getKeysInterceptor(client, { getKeysInterceptor: getKeysInterceptor2 }) {
       const getSigningKey = client.getSigningKey.bind(client);
@@ -36342,14 +36336,14 @@ var require_interceptor2 = __commonJS({
         return getSigningKey(kid);
       };
     }
-    module.exports.default = getKeysInterceptor;
+    module2.exports.default = getKeysInterceptor;
   }
 });
 
 // node_modules/jwks-rsa/src/wrappers/callbackSupport.js
 var require_callbackSupport = __commonJS({
-  "node_modules/jwks-rsa/src/wrappers/callbackSupport.js"(exports, module) {
-    var { callbackify } = __require("util");
+  "node_modules/jwks-rsa/src/wrappers/callbackSupport.js"(exports2, module2) {
+    var { callbackify } = require("util");
     var callbackSupport = (client) => {
       const getSigningKey = client.getSigningKey.bind(client);
       return (kid, cb) => {
@@ -36360,14 +36354,14 @@ var require_callbackSupport = __commonJS({
         return getSigningKey(kid);
       };
     };
-    module.exports.default = callbackSupport;
+    module2.exports.default = callbackSupport;
   }
 });
 
 // node_modules/jwks-rsa/src/wrappers/index.js
 var require_wrappers = __commonJS({
-  "node_modules/jwks-rsa/src/wrappers/index.js"(exports, module) {
-    module.exports = {
+  "node_modules/jwks-rsa/src/wrappers/index.js"(exports2, module2) {
+    module2.exports = {
       request: require_request().default,
       cacheSigningKey: require_cache().default,
       rateLimitSigningKey: require_rateLimit().default,
@@ -36379,7 +36373,7 @@ var require_wrappers = __commonJS({
 
 // node_modules/jwks-rsa/src/errors/SigningKeyNotFoundError.js
 var require_SigningKeyNotFoundError = __commonJS({
-  "node_modules/jwks-rsa/src/errors/SigningKeyNotFoundError.js"(exports, module) {
+  "node_modules/jwks-rsa/src/errors/SigningKeyNotFoundError.js"(exports2, module2) {
     function SigningKeyNotFoundError(message2) {
       Error.call(this, message2);
       Error.captureStackTrace(this, this.constructor);
@@ -36388,13 +36382,13 @@ var require_SigningKeyNotFoundError = __commonJS({
     }
     SigningKeyNotFoundError.prototype = Object.create(Error.prototype);
     SigningKeyNotFoundError.prototype.constructor = SigningKeyNotFoundError;
-    module.exports = SigningKeyNotFoundError;
+    module2.exports = SigningKeyNotFoundError;
   }
 });
 
 // node_modules/jwks-rsa/src/JwksClient.js
 var require_JwksClient = __commonJS({
-  "node_modules/jwks-rsa/src/JwksClient.js"(exports, module) {
+  "node_modules/jwks-rsa/src/JwksClient.js"(exports2, module2) {
     var logger = require_src()("jwks");
     var { retrieveSigningKeys } = require_utils2();
     var { request, cacheSigningKey, rateLimitSigningKey, getKeysInterceptor, callbackSupport } = require_wrappers();
@@ -36468,7 +36462,7 @@ var require_JwksClient = __commonJS({
         }
       }
     };
-    module.exports = {
+    module2.exports = {
       JwksClient
     };
   }
@@ -36476,8 +36470,8 @@ var require_JwksClient = __commonJS({
 
 // node_modules/jwks-rsa/src/errors/index.js
 var require_errors = __commonJS({
-  "node_modules/jwks-rsa/src/errors/index.js"(exports, module) {
-    module.exports = {
+  "node_modules/jwks-rsa/src/errors/index.js"(exports2, module2) {
+    module2.exports = {
       ArgumentError: require_ArgumentError(),
       JwksError: require_JwksError(),
       JwksRateLimitError: require_JwksRateLimitError(),
@@ -36488,7 +36482,7 @@ var require_errors = __commonJS({
 
 // node_modules/jwks-rsa/src/integrations/config.js
 var require_config = __commonJS({
-  "node_modules/jwks-rsa/src/integrations/config.js"(exports, module) {
+  "node_modules/jwks-rsa/src/integrations/config.js"(exports2, module2) {
     var allowedSignatureAlg = [
       "RS256",
       "RS384",
@@ -36501,13 +36495,13 @@ var require_config = __commonJS({
       "ES512",
       "EdDSA"
     ];
-    module.exports = allowedSignatureAlg;
+    module2.exports = allowedSignatureAlg;
   }
 });
 
 // node_modules/jwks-rsa/src/integrations/hapi.js
 var require_hapi = __commonJS({
-  "node_modules/jwks-rsa/src/integrations/hapi.js"(exports, module) {
+  "node_modules/jwks-rsa/src/integrations/hapi.js"(exports2, module2) {
     var { ArgumentError } = require_errors();
     var { JwksClient } = require_JwksClient();
     var supportedAlg = require_config();
@@ -36519,8 +36513,8 @@ var require_hapi = __commonJS({
         return cb(err, null, null);
       }
     };
-    module.exports.hapiJwt2KeyAsync = (options) => {
-      const secretProvider = module.exports.hapiJwt2Key(options);
+    module2.exports.hapiJwt2KeyAsync = (options) => {
+      const secretProvider = module2.exports.hapiJwt2Key(options);
       return function(decoded) {
         return new Promise((resolve, reject) => {
           const cb = (err, key) => {
@@ -36530,7 +36524,7 @@ var require_hapi = __commonJS({
         });
       };
     };
-    module.exports.hapiJwt2Key = function(options) {
+    module2.exports.hapiJwt2Key = function(options) {
       if (options === null || options === void 0) {
         throw new ArgumentError("An options object must be provided when initializing hapiJwt2Key");
       }
@@ -36555,7 +36549,7 @@ var require_hapi = __commonJS({
 
 // node_modules/jwks-rsa/src/integrations/express.js
 var require_express = __commonJS({
-  "node_modules/jwks-rsa/src/integrations/express.js"(exports, module) {
+  "node_modules/jwks-rsa/src/integrations/express.js"(exports2, module2) {
     var { ArgumentError } = require_errors();
     var { JwksClient } = require_JwksClient();
     var supportedAlg = require_config();
@@ -36567,7 +36561,7 @@ var require_express = __commonJS({
         return cb(err);
       }
     };
-    module.exports.expressJwtSecret = function(options) {
+    module2.exports.expressJwtSecret = function(options) {
       if (options === null || options === void 0) {
         throw new ArgumentError("An options object must be provided when initializing expressJwtSecret");
       }
@@ -36612,11 +36606,11 @@ var require_express = __commonJS({
 
 // node_modules/jwks-rsa/src/integrations/koa.js
 var require_koa = __commonJS({
-  "node_modules/jwks-rsa/src/integrations/koa.js"(exports, module) {
+  "node_modules/jwks-rsa/src/integrations/koa.js"(exports2, module2) {
     var { ArgumentError } = require_errors();
     var { JwksClient } = require_JwksClient();
     var supportedAlg = require_config();
-    module.exports.koaJwtSecret = function(options = {}) {
+    module2.exports.koaJwtSecret = function(options = {}) {
       if (!options.jwksUri) {
         throw new ArgumentError("No JWKS provided. Please provide a jwksUri");
       }
@@ -36642,7 +36636,7 @@ var require_koa = __commonJS({
 
 // node_modules/jwks-rsa/src/integrations/passport.js
 var require_passport = __commonJS({
-  "node_modules/jwks-rsa/src/integrations/passport.js"(exports, module) {
+  "node_modules/jwks-rsa/src/integrations/passport.js"(exports2, module2) {
     var jose = (init_webapi(), __toCommonJS(webapi_exports));
     var { ArgumentError } = require_errors();
     var { JwksClient } = require_JwksClient();
@@ -36655,7 +36649,7 @@ var require_passport = __commonJS({
         return cb(err);
       }
     };
-    module.exports.passportJwtSecret = function(options) {
+    module2.exports.passportJwtSecret = function(options) {
       if (options === null || options === void 0) {
         throw new ArgumentError("An options object must be provided when initializing passportJwtSecret");
       }
@@ -36689,43 +36683,43 @@ var require_passport = __commonJS({
 
 // node_modules/jwks-rsa/src/index.js
 var require_src6 = __commonJS({
-  "node_modules/jwks-rsa/src/index.js"(exports, module) {
+  "node_modules/jwks-rsa/src/index.js"(exports2, module2) {
     var { JwksClient } = require_JwksClient();
     var errors = require_errors();
     var { hapiJwt2Key, hapiJwt2KeyAsync } = require_hapi();
     var { expressJwtSecret } = require_express();
     var { koaJwtSecret } = require_koa();
     var { passportJwtSecret } = require_passport();
-    module.exports = (options) => {
+    module2.exports = (options) => {
       return new JwksClient(options);
     };
-    module.exports.JwksClient = JwksClient;
-    module.exports.ArgumentError = errors.ArgumentError;
-    module.exports.JwksError = errors.JwksError;
-    module.exports.JwksRateLimitError = errors.JwksRateLimitError;
-    module.exports.SigningKeyNotFoundError = errors.SigningKeyNotFoundError;
-    module.exports.expressJwtSecret = expressJwtSecret;
-    module.exports.hapiJwt2Key = hapiJwt2Key;
-    module.exports.hapiJwt2KeyAsync = hapiJwt2KeyAsync;
-    module.exports.koaJwtSecret = koaJwtSecret;
-    module.exports.passportJwtSecret = passportJwtSecret;
+    module2.exports.JwksClient = JwksClient;
+    module2.exports.ArgumentError = errors.ArgumentError;
+    module2.exports.JwksError = errors.JwksError;
+    module2.exports.JwksRateLimitError = errors.JwksRateLimitError;
+    module2.exports.SigningKeyNotFoundError = errors.SigningKeyNotFoundError;
+    module2.exports.expressJwtSecret = expressJwtSecret;
+    module2.exports.hapiJwt2Key = hapiJwt2Key;
+    module2.exports.hapiJwt2KeyAsync = hapiJwt2KeyAsync;
+    module2.exports.koaJwtSecret = koaJwtSecret;
+    module2.exports.passportJwtSecret = passportJwtSecret;
   }
 });
 
 // node_modules/firebase-admin/lib/utils/jwt.js
 var require_jwt = __commonJS({
-  "node_modules/firebase-admin/lib/utils/jwt.js"(exports) {
+  "node_modules/firebase-admin/lib/utils/jwt.js"(exports2) {
     "use strict";
-    Object.defineProperty(exports, "__esModule", { value: true });
-    exports.JwtErrorCode = exports.JwtError = exports.EmulatorSignatureVerifier = exports.PublicKeySignatureVerifier = exports.UrlKeyFetcher = exports.JwksFetcher = exports.ALGORITHM_ES256 = exports.ALGORITHM_RS256 = void 0;
-    exports.verifyJwtSignature = verifyJwtSignature;
-    exports.decodeJwt = decodeJwt2;
+    Object.defineProperty(exports2, "__esModule", { value: true });
+    exports2.JwtErrorCode = exports2.JwtError = exports2.EmulatorSignatureVerifier = exports2.PublicKeySignatureVerifier = exports2.UrlKeyFetcher = exports2.JwksFetcher = exports2.ALGORITHM_ES256 = exports2.ALGORITHM_RS256 = void 0;
+    exports2.verifyJwtSignature = verifyJwtSignature;
+    exports2.decodeJwt = decodeJwt2;
     var validator = require_validator();
     var jwt = require_jsonwebtoken();
     var jwks = require_src6();
     var api_request_1 = require_api_request();
-    exports.ALGORITHM_RS256 = "RS256";
-    exports.ALGORITHM_ES256 = "ES256";
+    exports2.ALGORITHM_RS256 = "RS256";
+    exports2.ALGORITHM_ES256 = "ES256";
     var JWT_CALLBACK_ERROR_PREFIX = "error in secret or public key callback: ";
     var NO_MATCHING_KID_ERROR_MESSAGE = "no-matching-kid-error";
     var NO_KID_IN_HEADER_ERROR_MESSAGE = "no-kid-in-header-error";
@@ -36767,7 +36761,7 @@ var require_jwt = __commonJS({
         });
       }
     };
-    exports.JwksFetcher = JwksFetcher;
+    exports2.JwksFetcher = JwksFetcher;
     var UrlKeyFetcher = class {
       constructor(clientCertUrl, httpAgent) {
         this.clientCertUrl = clientCertUrl;
@@ -36839,7 +36833,7 @@ var require_jwt = __commonJS({
         });
       }
     };
-    exports.UrlKeyFetcher = UrlKeyFetcher;
+    exports2.UrlKeyFetcher = UrlKeyFetcher;
     var PublicKeySignatureVerifier = class _PublicKeySignatureVerifier {
       constructor(keyFetcher) {
         this.keyFetcher = keyFetcher;
@@ -36857,7 +36851,7 @@ var require_jwt = __commonJS({
         if (!validator.isString(token)) {
           return Promise.reject(new JwtError(JwtErrorCode.INVALID_ARGUMENT, "The provided token must be a string."));
         }
-        return verifyJwtSignature(token, getKeyCallback(this.keyFetcher), { algorithms: [exports.ALGORITHM_RS256, exports.ALGORITHM_ES256] }).catch((error) => {
+        return verifyJwtSignature(token, getKeyCallback(this.keyFetcher), { algorithms: [exports2.ALGORITHM_RS256, exports2.ALGORITHM_ES256] }).catch((error) => {
           if (error.code === JwtErrorCode.NO_KID_IN_HEADER) {
             return this.verifyWithoutKid(token);
           }
@@ -36885,13 +36879,13 @@ var require_jwt = __commonJS({
         });
       }
     };
-    exports.PublicKeySignatureVerifier = PublicKeySignatureVerifier;
+    exports2.PublicKeySignatureVerifier = PublicKeySignatureVerifier;
     var EmulatorSignatureVerifier = class {
       verify(token) {
         return verifyJwtSignature(token, void 0, { algorithms: ["none"] });
       }
     };
-    exports.EmulatorSignatureVerifier = EmulatorSignatureVerifier;
+    exports2.EmulatorSignatureVerifier = EmulatorSignatureVerifier;
     function getKeyCallback(fetcher) {
       return (header, callback) => {
         if (!header.kid) {
@@ -36957,7 +36951,7 @@ var require_jwt = __commonJS({
         this.message = message2;
       }
     };
-    exports.JwtError = JwtError;
+    exports2.JwtError = JwtError;
     var JwtErrorCode;
     (function(JwtErrorCode2) {
       JwtErrorCode2["INVALID_ARGUMENT"] = "invalid-argument";
@@ -36967,19 +36961,19 @@ var require_jwt = __commonJS({
       JwtErrorCode2["NO_MATCHING_KID"] = "no-matching-kid-error";
       JwtErrorCode2["NO_KID_IN_HEADER"] = "no-kid-error";
       JwtErrorCode2["KEY_FETCH_ERROR"] = "key-fetch-error";
-    })(JwtErrorCode || (exports.JwtErrorCode = JwtErrorCode = {}));
+    })(JwtErrorCode || (exports2.JwtErrorCode = JwtErrorCode = {}));
   }
 });
 
 // node_modules/firebase-admin/lib/auth/token-verifier.js
 var require_token_verifier = __commonJS({
-  "node_modules/firebase-admin/lib/auth/token-verifier.js"(exports) {
+  "node_modules/firebase-admin/lib/auth/token-verifier.js"(exports2) {
     "use strict";
-    Object.defineProperty(exports, "__esModule", { value: true });
-    exports.FirebaseTokenVerifier = exports.SESSION_COOKIE_INFO = exports.AUTH_BLOCKING_TOKEN_INFO = exports.ID_TOKEN_INFO = void 0;
-    exports.createIdTokenVerifier = createIdTokenVerifier;
-    exports.createAuthBlockingTokenVerifier = createAuthBlockingTokenVerifier;
-    exports.createSessionCookieVerifier = createSessionCookieVerifier;
+    Object.defineProperty(exports2, "__esModule", { value: true });
+    exports2.FirebaseTokenVerifier = exports2.SESSION_COOKIE_INFO = exports2.AUTH_BLOCKING_TOKEN_INFO = exports2.ID_TOKEN_INFO = void 0;
+    exports2.createIdTokenVerifier = createIdTokenVerifier;
+    exports2.createAuthBlockingTokenVerifier = createAuthBlockingTokenVerifier;
+    exports2.createSessionCookieVerifier = createSessionCookieVerifier;
     var error_1 = require_error3();
     var util = require_utils();
     var validator = require_validator();
@@ -36988,21 +36982,21 @@ var require_token_verifier = __commonJS({
     var CLIENT_CERT_URL = "https://www.googleapis.com/robot/v1/metadata/x509/securetoken@system.gserviceaccount.com";
     var SESSION_COOKIE_CERT_URL = "https://www.googleapis.com/identitytoolkit/v3/relyingparty/publicKeys";
     var EMULATOR_VERIFIER = new jwt_1.EmulatorSignatureVerifier();
-    exports.ID_TOKEN_INFO = {
+    exports2.ID_TOKEN_INFO = {
       url: "https://firebase.google.com/docs/auth/admin/verify-id-tokens",
       verifyApiName: "verifyIdToken()",
       jwtName: "Firebase ID token",
       shortName: "ID token",
       expiredErrorCode: error_1.authClientErrorCode.ID_TOKEN_EXPIRED
     };
-    exports.AUTH_BLOCKING_TOKEN_INFO = {
+    exports2.AUTH_BLOCKING_TOKEN_INFO = {
       url: "https://cloud.google.com/identity-platform/docs/blocking-functions",
       verifyApiName: "_verifyAuthBlockingToken()",
       jwtName: "Firebase Auth Blocking token",
       shortName: "Auth Blocking token",
       expiredErrorCode: error_1.authClientErrorCode.AUTH_BLOCKING_TOKEN_EXPIRED
     };
-    exports.SESSION_COOKIE_INFO = {
+    exports2.SESSION_COOKIE_INFO = {
       url: "https://firebase.google.com/docs/auth/admin/manage-cookies",
       verifyApiName: "verifySessionCookie()",
       jwtName: "Firebase session cookie",
@@ -37168,25 +37162,25 @@ var require_token_verifier = __commonJS({
         return new error_1.FirebaseAuthError(error_1.authClientErrorCode.INVALID_ARGUMENT, error.message);
       }
     };
-    exports.FirebaseTokenVerifier = FirebaseTokenVerifier;
+    exports2.FirebaseTokenVerifier = FirebaseTokenVerifier;
     function createIdTokenVerifier(app2) {
-      return new FirebaseTokenVerifier(CLIENT_CERT_URL, "https://securetoken.google.com/", exports.ID_TOKEN_INFO, app2);
+      return new FirebaseTokenVerifier(CLIENT_CERT_URL, "https://securetoken.google.com/", exports2.ID_TOKEN_INFO, app2);
     }
     function createAuthBlockingTokenVerifier(app2) {
-      return new FirebaseTokenVerifier(CLIENT_CERT_URL, "https://securetoken.google.com/", exports.AUTH_BLOCKING_TOKEN_INFO, app2);
+      return new FirebaseTokenVerifier(CLIENT_CERT_URL, "https://securetoken.google.com/", exports2.AUTH_BLOCKING_TOKEN_INFO, app2);
     }
     function createSessionCookieVerifier(app2) {
-      return new FirebaseTokenVerifier(SESSION_COOKIE_CERT_URL, "https://session.firebase.google.com/", exports.SESSION_COOKIE_INFO, app2);
+      return new FirebaseTokenVerifier(SESSION_COOKIE_CERT_URL, "https://session.firebase.google.com/", exports2.SESSION_COOKIE_INFO, app2);
     }
   }
 });
 
 // node_modules/firebase-admin/lib/auth/user-record.js
 var require_user_record = __commonJS({
-  "node_modules/firebase-admin/lib/auth/user-record.js"(exports) {
+  "node_modules/firebase-admin/lib/auth/user-record.js"(exports2) {
     "use strict";
-    Object.defineProperty(exports, "__esModule", { value: true });
-    exports.UserRecord = exports.UserInfo = exports.UserMetadata = exports.MultiFactorSettings = exports.TotpMultiFactorInfo = exports.TotpInfo = exports.PhoneMultiFactorInfo = exports.MultiFactorInfo = void 0;
+    Object.defineProperty(exports2, "__esModule", { value: true });
+    exports2.UserRecord = exports2.UserInfo = exports2.UserMetadata = exports2.MultiFactorSettings = exports2.TotpMultiFactorInfo = exports2.TotpInfo = exports2.PhoneMultiFactorInfo = exports2.MultiFactorInfo = void 0;
     var deep_copy_1 = require_deep_copy();
     var validator_1 = require_validator();
     var utils = require_utils();
@@ -37271,7 +37265,7 @@ var require_user_record = __commonJS({
         }
       }
     };
-    exports.MultiFactorInfo = MultiFactorInfo2;
+    exports2.MultiFactorInfo = MultiFactorInfo2;
     var PhoneMultiFactorInfo2 = class extends MultiFactorInfo2 {
       /**
        * Initializes the PhoneMultiFactorInfo object using the server side response.
@@ -37305,10 +37299,10 @@ var require_user_record = __commonJS({
         return response && response.phoneInfo ? MultiFactorId.Phone : null;
       }
     };
-    exports.PhoneMultiFactorInfo = PhoneMultiFactorInfo2;
+    exports2.PhoneMultiFactorInfo = PhoneMultiFactorInfo2;
     var TotpInfo = class {
     };
-    exports.TotpInfo = TotpInfo;
+    exports2.TotpInfo = TotpInfo;
     var TotpMultiFactorInfo = class extends MultiFactorInfo2 {
       /**
        * Initializes the `TotpMultiFactorInfo` object using the server side response.
@@ -37342,7 +37336,7 @@ var require_user_record = __commonJS({
         return response && response.totpInfo ? MultiFactorId.Totp : null;
       }
     };
-    exports.TotpMultiFactorInfo = TotpMultiFactorInfo;
+    exports2.TotpMultiFactorInfo = TotpMultiFactorInfo;
     var MultiFactorSettings2 = class {
       /**
        * Initializes the `MultiFactor` object using the server side or JWT format response.
@@ -37376,7 +37370,7 @@ var require_user_record = __commonJS({
         };
       }
     };
-    exports.MultiFactorSettings = MultiFactorSettings2;
+    exports2.MultiFactorSettings = MultiFactorSettings2;
     var UserMetadata2 = class {
       /**
        * @param response - The server side response returned from the `getAccountInfo`
@@ -37403,7 +37397,7 @@ var require_user_record = __commonJS({
         };
       }
     };
-    exports.UserMetadata = UserMetadata2;
+    exports2.UserMetadata = UserMetadata2;
     var UserInfo2 = class {
       /**
        * @param response - The server side response returned from the `getAccountInfo`
@@ -37438,7 +37432,7 @@ var require_user_record = __commonJS({
         };
       }
     };
-    exports.UserInfo = UserInfo2;
+    exports2.UserInfo = UserInfo2;
     var UserRecord2 = class {
       /**
        * @param response - The server side response returned from the getAccountInfo
@@ -37515,17 +37509,17 @@ var require_user_record = __commonJS({
         return json;
       }
     };
-    exports.UserRecord = UserRecord2;
+    exports2.UserRecord = UserRecord2;
   }
 });
 
 // node_modules/firebase-admin/lib/auth/base-auth.js
 var require_base_auth = __commonJS({
-  "node_modules/firebase-admin/lib/auth/base-auth.js"(exports) {
+  "node_modules/firebase-admin/lib/auth/base-auth.js"(exports2) {
     "use strict";
-    Object.defineProperty(exports, "__esModule", { value: true });
-    exports.BaseAuth = void 0;
-    exports.createFirebaseTokenGenerator = createFirebaseTokenGenerator;
+    Object.defineProperty(exports2, "__esModule", { value: true });
+    exports2.BaseAuth = void 0;
+    exports2.createFirebaseTokenGenerator = createFirebaseTokenGenerator;
     var error_1 = require_error3();
     var deep_copy_1 = require_deep_copy();
     var validator = require_validator();
@@ -38393,16 +38387,16 @@ var require_base_auth = __commonJS({
         });
       }
     };
-    exports.BaseAuth = BaseAuth2;
+    exports2.BaseAuth = BaseAuth2;
   }
 });
 
 // node_modules/firebase-admin/lib/auth/tenant-manager.js
 var require_tenant_manager = __commonJS({
-  "node_modules/firebase-admin/lib/auth/tenant-manager.js"(exports) {
+  "node_modules/firebase-admin/lib/auth/tenant-manager.js"(exports2) {
     "use strict";
-    Object.defineProperty(exports, "__esModule", { value: true });
-    exports.TenantManager = exports.TenantAwareAuth = void 0;
+    Object.defineProperty(exports2, "__esModule", { value: true });
+    exports2.TenantManager = exports2.TenantAwareAuth = void 0;
     var validator = require_validator();
     var utils = require_utils();
     var error_1 = require_error3();
@@ -38464,7 +38458,7 @@ var require_tenant_manager = __commonJS({
         });
       }
     };
-    exports.TenantAwareAuth = TenantAwareAuth2;
+    exports2.TenantAwareAuth = TenantAwareAuth2;
     var TenantManager2 = class {
       /**
        * Initializes a TenantManager instance for a specified FirebaseApp.
@@ -38576,16 +38570,16 @@ var require_tenant_manager = __commonJS({
         });
       }
     };
-    exports.TenantManager = TenantManager2;
+    exports2.TenantManager = TenantManager2;
   }
 });
 
 // node_modules/firebase-admin/lib/auth/project-config-manager.js
 var require_project_config_manager = __commonJS({
-  "node_modules/firebase-admin/lib/auth/project-config-manager.js"(exports) {
+  "node_modules/firebase-admin/lib/auth/project-config-manager.js"(exports2) {
     "use strict";
-    Object.defineProperty(exports, "__esModule", { value: true });
-    exports.ProjectConfigManager = void 0;
+    Object.defineProperty(exports2, "__esModule", { value: true });
+    exports2.ProjectConfigManager = void 0;
     var project_config_1 = require_project_config();
     var auth_api_request_1 = require_auth_api_request();
     var ProjectConfigManager2 = class {
@@ -38623,16 +38617,16 @@ var require_project_config_manager = __commonJS({
         });
       }
     };
-    exports.ProjectConfigManager = ProjectConfigManager2;
+    exports2.ProjectConfigManager = ProjectConfigManager2;
   }
 });
 
 // node_modules/firebase-admin/lib/auth/auth.js
 var require_auth = __commonJS({
-  "node_modules/firebase-admin/lib/auth/auth.js"(exports) {
+  "node_modules/firebase-admin/lib/auth/auth.js"(exports2) {
     "use strict";
-    Object.defineProperty(exports, "__esModule", { value: true });
-    exports.Auth = void 0;
+    Object.defineProperty(exports2, "__esModule", { value: true });
+    exports2.Auth = void 0;
     var auth_api_request_1 = require_auth_api_request();
     var tenant_manager_1 = require_tenant_manager();
     var base_auth_1 = require_base_auth();
@@ -38674,17 +38668,17 @@ var require_auth = __commonJS({
         return this.projectConfigManager_;
       }
     };
-    exports.Auth = Auth2;
+    exports2.Auth = Auth2;
   }
 });
 
 // node_modules/firebase-admin/lib/auth/index.js
 var require_auth2 = __commonJS({
-  "node_modules/firebase-admin/lib/auth/index.js"(exports) {
+  "node_modules/firebase-admin/lib/auth/index.js"(exports2) {
     "use strict";
-    Object.defineProperty(exports, "__esModule", { value: true });
-    exports.AuthErrorCode = exports.FirebaseAuthError = exports.UserRecord = exports.UserMetadata = exports.UserInfo = exports.PhoneMultiFactorInfo = exports.MultiFactorSettings = exports.MultiFactorInfo = exports.ProjectConfigManager = exports.ProjectConfig = exports.TenantManager = exports.TenantAwareAuth = exports.Tenant = exports.BaseAuth = exports.Auth = void 0;
-    exports.getAuth = getAuth2;
+    Object.defineProperty(exports2, "__esModule", { value: true });
+    exports2.AuthErrorCode = exports2.FirebaseAuthError = exports2.UserRecord = exports2.UserMetadata = exports2.UserInfo = exports2.PhoneMultiFactorInfo = exports2.MultiFactorSettings = exports2.MultiFactorInfo = exports2.ProjectConfigManager = exports2.ProjectConfig = exports2.TenantManager = exports2.TenantAwareAuth = exports2.Tenant = exports2.BaseAuth = exports2.Auth = void 0;
+    exports2.getAuth = getAuth2;
     var index_1 = require_app();
     var auth_1 = require_auth();
     function getAuth2(app2) {
@@ -38695,68 +38689,75 @@ var require_auth2 = __commonJS({
       return firebaseApp.getOrInitService("auth", (app3) => new auth_1.Auth(app3));
     }
     var auth_2 = require_auth();
-    Object.defineProperty(exports, "Auth", { enumerable: true, get: function() {
+    Object.defineProperty(exports2, "Auth", { enumerable: true, get: function() {
       return auth_2.Auth;
     } });
     var base_auth_1 = require_base_auth();
-    Object.defineProperty(exports, "BaseAuth", { enumerable: true, get: function() {
+    Object.defineProperty(exports2, "BaseAuth", { enumerable: true, get: function() {
       return base_auth_1.BaseAuth;
     } });
     var tenant_1 = require_tenant();
-    Object.defineProperty(exports, "Tenant", { enumerable: true, get: function() {
+    Object.defineProperty(exports2, "Tenant", { enumerable: true, get: function() {
       return tenant_1.Tenant;
     } });
     var tenant_manager_1 = require_tenant_manager();
-    Object.defineProperty(exports, "TenantAwareAuth", { enumerable: true, get: function() {
+    Object.defineProperty(exports2, "TenantAwareAuth", { enumerable: true, get: function() {
       return tenant_manager_1.TenantAwareAuth;
     } });
-    Object.defineProperty(exports, "TenantManager", { enumerable: true, get: function() {
+    Object.defineProperty(exports2, "TenantManager", { enumerable: true, get: function() {
       return tenant_manager_1.TenantManager;
     } });
     var project_config_1 = require_project_config();
-    Object.defineProperty(exports, "ProjectConfig", { enumerable: true, get: function() {
+    Object.defineProperty(exports2, "ProjectConfig", { enumerable: true, get: function() {
       return project_config_1.ProjectConfig;
     } });
     var project_config_manager_1 = require_project_config_manager();
-    Object.defineProperty(exports, "ProjectConfigManager", { enumerable: true, get: function() {
+    Object.defineProperty(exports2, "ProjectConfigManager", { enumerable: true, get: function() {
       return project_config_manager_1.ProjectConfigManager;
     } });
     var user_record_1 = require_user_record();
-    Object.defineProperty(exports, "MultiFactorInfo", { enumerable: true, get: function() {
+    Object.defineProperty(exports2, "MultiFactorInfo", { enumerable: true, get: function() {
       return user_record_1.MultiFactorInfo;
     } });
-    Object.defineProperty(exports, "MultiFactorSettings", { enumerable: true, get: function() {
+    Object.defineProperty(exports2, "MultiFactorSettings", { enumerable: true, get: function() {
       return user_record_1.MultiFactorSettings;
     } });
-    Object.defineProperty(exports, "PhoneMultiFactorInfo", { enumerable: true, get: function() {
+    Object.defineProperty(exports2, "PhoneMultiFactorInfo", { enumerable: true, get: function() {
       return user_record_1.PhoneMultiFactorInfo;
     } });
-    Object.defineProperty(exports, "UserInfo", { enumerable: true, get: function() {
+    Object.defineProperty(exports2, "UserInfo", { enumerable: true, get: function() {
       return user_record_1.UserInfo;
     } });
-    Object.defineProperty(exports, "UserMetadata", { enumerable: true, get: function() {
+    Object.defineProperty(exports2, "UserMetadata", { enumerable: true, get: function() {
       return user_record_1.UserMetadata;
     } });
-    Object.defineProperty(exports, "UserRecord", { enumerable: true, get: function() {
+    Object.defineProperty(exports2, "UserRecord", { enumerable: true, get: function() {
       return user_record_1.UserRecord;
     } });
     var error_1 = require_error3();
-    Object.defineProperty(exports, "FirebaseAuthError", { enumerable: true, get: function() {
+    Object.defineProperty(exports2, "FirebaseAuthError", { enumerable: true, get: function() {
       return error_1.FirebaseAuthError;
     } });
-    Object.defineProperty(exports, "AuthErrorCode", { enumerable: true, get: function() {
+    Object.defineProperty(exports2, "AuthErrorCode", { enumerable: true, get: function() {
       return error_1.AuthErrorCode;
     } });
   }
 });
 
+// server/vercel-entry.ts
+var vercel_entry_exports = {};
+__export(vercel_entry_exports, {
+  default: () => vercel_entry_default
+});
+module.exports = __toCommonJS(vercel_entry_exports);
+
 // server.ts
-import "dotenv/config";
-import express from "express";
-import multer from "multer";
-import path2 from "node:path";
-import fs3 from "node:fs";
-import crypto2 from "node:crypto";
+var import_config = require("dotenv/config");
+var import_express = __toESM(require("express"), 1);
+var import_multer = __toESM(require("multer"), 1);
+var import_node_path3 = __toESM(require("node:path"), 1);
+var import_node_fs3 = __toESM(require("node:fs"), 1);
+var import_node_crypto = __toESM(require("node:crypto"), 1);
 
 // node_modules/firebase-admin/lib/esm/app/index.js
 var import_app = __toESM(require_app(), 1);
@@ -38792,13 +38793,13 @@ var UserRecord = import_auth.default.UserRecord;
 var getAuth = import_auth.default.getAuth;
 
 // server/auth.ts
-import fs2 from "node:fs";
-import path from "node:path";
+var import_node_fs2 = __toESM(require("node:fs"), 1);
+var import_node_path2 = __toESM(require("node:path"), 1);
 function loadProjectId() {
   try {
-    const configPath = path.resolve(process.cwd(), "firebase-applet-config.json");
-    if (!fs2.existsSync(configPath)) return null;
-    const raw = fs2.readFileSync(configPath, "utf-8");
+    const configPath = import_node_path2.default.resolve(process.cwd(), "firebase-applet-config.json");
+    if (!import_node_fs2.default.existsSync(configPath)) return null;
+    const raw = import_node_fs2.default.readFileSync(configPath, "utf-8");
     const parsed = JSON.parse(raw);
     if (!parsed.projectId || parsed.projectId === "remixed-project-id") {
       return null;
@@ -38851,7 +38852,7 @@ async function requireAuth(req, res, next) {
 }
 
 // server/documentParser.ts
-import mammoth from "mammoth";
+var import_mammoth = __toESM(require("mammoth"), 1);
 var MAX_EXTRACTED_CHARS = 55e3;
 async function parseDocumentBuffer(buffer, fileType) {
   let rawText = "";
@@ -38872,7 +38873,7 @@ async function parseDocumentBuffer(buffer, fileType) {
       });
     }
   } else if (fileType === "docx") {
-    const result = await mammoth.extractRawText({ buffer });
+    const result = await import_mammoth.default.extractRawText({ buffer });
     rawText = result.value || "";
   } else {
     rawText = buffer.toString("utf-8");
@@ -38892,10 +38893,10 @@ async function parseDocumentBuffer(buffer, fileType) {
 }
 
 // server/gemini.ts
-import { GoogleGenAI } from "@google/genai";
+var import_genai = require("@google/genai");
 
 // server/validation.ts
-import { z } from "zod";
+var import_zod = require("zod");
 var ALLOWED_MODELS = [
   "gemini-helium",
   "gemini-hydrogen",
@@ -38903,35 +38904,35 @@ var ALLOWED_MODELS = [
   "gemini-3.5-flash",
   "gemini-3.5-flash-lite"
 ];
-var documentContextSchema = z.object({
-  fileId: z.string().min(1).max(128).regex(/^[a-zA-Z0-9_-]+$/),
-  fileName: z.string().min(1).max(255),
-  fileType: z.enum(["pdf", "txt", "docx"]),
-  extractedText: z.string().max(6e4)
+var documentContextSchema = import_zod.z.object({
+  fileId: import_zod.z.string().min(1).max(128).regex(/^[a-zA-Z0-9_-]+$/),
+  fileName: import_zod.z.string().min(1).max(255),
+  fileType: import_zod.z.enum(["pdf", "txt", "docx"]),
+  extractedText: import_zod.z.string().max(6e4)
 });
-var historyMessageSchema = z.object({
-  role: z.enum(["user", "assistant"]),
-  content: z.string().min(1).max(1e5)
+var historyMessageSchema = import_zod.z.object({
+  role: import_zod.z.enum(["user", "assistant"]),
+  content: import_zod.z.string().min(1).max(1e5)
 });
-var chatRequestSchema = z.object({
-  conversationId: z.string().min(1).max(128).regex(/^[a-zA-Z0-9_-]+$/).optional(),
-  message: z.string().trim().min(1, "Message cannot be empty.").max(2e4, "Message is too long (max 20,000 characters)."),
-  history: z.array(historyMessageSchema).max(40).default([]),
-  documents: z.array(documentContextSchema).max(5).default([]),
-  model: z.enum(ALLOWED_MODELS).optional(),
-  systemPrompt: z.string().max(2e3).optional(),
-  mode: z.enum(["chat", "summarize", "key_points", "explain"]).default("chat")
+var chatRequestSchema = import_zod.z.object({
+  conversationId: import_zod.z.string().min(1).max(128).regex(/^[a-zA-Z0-9_-]+$/).optional(),
+  message: import_zod.z.string().trim().min(1, "Message cannot be empty.").max(2e4, "Message is too long (max 20,000 characters)."),
+  history: import_zod.z.array(historyMessageSchema).max(40).default([]),
+  documents: import_zod.z.array(documentContextSchema).max(5).default([]),
+  model: import_zod.z.enum(ALLOWED_MODELS).optional(),
+  systemPrompt: import_zod.z.string().max(2e3).optional(),
+  mode: import_zod.z.enum(["chat", "summarize", "key_points", "explain"]).default("chat")
 });
-var titleRequestSchema = z.object({
-  message: z.string().trim().min(1).max(2e3),
-  model: z.enum(ALLOWED_MODELS).optional()
+var titleRequestSchema = import_zod.z.object({
+  message: import_zod.z.string().trim().min(1).max(2e3),
+  model: import_zod.z.enum(ALLOWED_MODELS).optional()
 });
-var createConversationSchema = z.object({
-  title: z.string().trim().min(1).max(160).default("New conversation"),
-  model: z.enum(ALLOWED_MODELS).default("gemini-helium")
+var createConversationSchema = import_zod.z.object({
+  title: import_zod.z.string().trim().min(1).max(160).default("New conversation"),
+  model: import_zod.z.enum(ALLOWED_MODELS).default("gemini-helium")
 });
-var updateConversationSchema = z.object({
-  title: z.string().trim().min(1).max(160)
+var updateConversationSchema = import_zod.z.object({
+  title: import_zod.z.string().trim().min(1).max(160)
 });
 var MAX_UPLOAD_BYTES = 10 * 1024 * 1024;
 function sanitizeFileName(rawName) {
@@ -38988,7 +38989,7 @@ function getGeminiClient() {
     throw err;
   }
   if (!cachedClient || cachedKey !== apiKey) {
-    cachedClient = new GoogleGenAI({
+    cachedClient = new import_genai.GoogleGenAI({
       apiKey,
       httpOptions: { headers: { "User-Agent": "aistudio-build" } }
     });
@@ -39125,8 +39126,8 @@ function createRateLimiter(options) {
 // server.ts
 var PORT = Number(process.env.PORT || 3e3);
 var isProduction = process.env.NODE_ENV === "production";
-var upload = multer({
-  storage: multer.memoryStorage(),
+var upload = (0, import_multer.default)({
+  storage: import_multer.default.memoryStorage(),
   limits: {
     fileSize: MAX_UPLOAD_BYTES,
     files: 1
@@ -39148,7 +39149,7 @@ var apiLimiter = createRateLimiter({
   keyPrefix: "api"
 });
 function createApp() {
-  const app2 = express();
+  const app2 = (0, import_express.default)();
   app2.set("trust proxy", 1);
   app2.use((_req, res, next) => {
     res.setHeader("X-Content-Type-Options", "nosniff");
@@ -39156,7 +39157,7 @@ function createApp() {
     res.setHeader("Permissions-Policy", "microphone=(self)");
     next();
   });
-  app2.use(express.json({ limit: "2mb" }));
+  app2.use(import_express.default.json({ limit: "2mb" }));
   app2.get("/api/health", (_req, res) => {
     res.json({
       status: "ok",
@@ -39317,7 +39318,7 @@ ${parsed.data.message.slice(0, 600)}`,
     uploadLimiter,
     (req, res, next) => {
       upload.single("file")(req, res, (err) => {
-        if (err instanceof multer.MulterError) {
+        if (err instanceof import_multer.default.MulterError) {
           if (err.code === "LIMIT_FILE_SIZE") {
             res.status(413).json({
               error: `File exceeds the maximum allowed size of ${Math.round(MAX_UPLOAD_BYTES / (1024 * 1024))} MB.`,
@@ -39352,7 +39353,7 @@ ${parsed.data.message.slice(0, 600)}`,
       }
       try {
         const parsed = await parseDocumentBuffer(file.buffer, verifiedType);
-        const fileId = `doc_${crypto2.randomBytes(8).toString("hex")}`;
+        const fileId = `doc_${import_node_crypto.default.randomBytes(8).toString("hex")}`;
         const uid = req.authUser.uid;
         const mimeMap = {
           pdf: "application/pdf",
@@ -39461,11 +39462,11 @@ async function startServer() {
     });
     app2.use(vite.middlewares);
   } else {
-    const distPath = path2.resolve(process.cwd(), "dist");
-    if (fs3.existsSync(distPath)) {
-      app2.use(express.static(distPath));
+    const distPath = import_node_path3.default.resolve(process.cwd(), "dist");
+    if (import_node_fs3.default.existsSync(distPath)) {
+      app2.use(import_express.default.static(distPath));
       app2.get("*", (_req, res) => {
-        res.sendFile(path2.join(distPath, "index.html"));
+        res.sendFile(import_node_path3.default.join(distPath, "index.html"));
       });
     }
   }
@@ -39473,7 +39474,7 @@ async function startServer() {
     console.log(`PITECH AI server running on http://localhost:${PORT}`);
   });
 }
-var isDirectRun = process.argv[1] && path2.resolve(process.argv[1]).endsWith(`${path2.sep}server.ts`);
+var isDirectRun = process.argv[1] && import_node_path3.default.resolve(process.argv[1]).endsWith(`${import_node_path3.default.sep}server.ts`);
 if (isDirectRun) {
   startServer().catch((err) => {
     console.error("Failed to start PITECH AI server:", err);
@@ -39484,9 +39485,6 @@ if (isDirectRun) {
 // server/vercel-entry.ts
 var app = createApp();
 var vercel_entry_default = app;
-export {
-  vercel_entry_default as default
-};
 /*! Bundled license information:
 
 web-streams-polyfill/dist/ponyfill.es2018.js:
