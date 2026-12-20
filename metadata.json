@@ -1,0 +1,6 @@
+{
+  "name": "PITECH AI",
+  "description": "AI-powered chatbot workspace with Gemini streaming, Firebase authentication, document intelligence, voice interaction, and role-based admin analytics.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

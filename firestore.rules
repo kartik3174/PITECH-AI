@@ -1,0 +1,304 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // ---------- Global Security Primitives ----------
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerified() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(uid) {
+      return isSignedIn() && request.auth.uid == uid;
+    }
+
+    function isBootstrappedAdmin() {
+      return isVerified()
+        && request.auth.token.email == 'kartiksinghrajpoot2000@gmail.com';
+    }
+
+    function isAdmin() {
+      return isBootstrappedAdmin()
+        || (isVerified() && exists(/databases/$(database)/documents/admins/$(request.auth.uid)));
+    }
+
+    function isParentConvOwner(conversationId) {
+      return isSignedIn()
+        && exists(/databases/$(database)/documents/conversations/$(conversationId))
+        && get(/databases/$(database)/documents/conversations/$(conversationId)).data.uid == request.auth.uid;
+    }
+
+    // ---------- Validation Blueprints ----------
+    function isValidSettings(s) {
+      return s is map
+        && s.keys().hasOnly([
+          'theme',
+          'notificationsEnabled',
+          'sendWithEnter',
+          'autoTitleConversations',
+          'preferredModel',
+          'systemPrompt',
+          'voiceAutoSpeak',
+          'voiceURI',
+          'speechRate'
+        ])
+        && (!('theme' in s) || s.theme in ['light', 'dark', 'system'])
+        && (!('notificationsEnabled' in s) || s.notificationsEnabled is bool)
+        && (!('sendWithEnter' in s) || s.sendWithEnter is bool)
+        && (!('autoTitleConversations' in s) || s.autoTitleConversations is bool)
+        && (!('preferredModel' in s) || (s.preferredModel is string && s.preferredModel.size() <= 64))
+        && (!('systemPrompt' in s) || (s.systemPrompt is string && s.systemPrompt.size() <= 2000))
+        && (!('voiceAutoSpeak' in s) || s.voiceAutoSpeak is bool)
+        && (!('voiceURI' in s) || (s.voiceURI is string && s.voiceURI.size() <= 200))
+        && (!('speechRate' in s) || (s.speechRate is number && s.speechRate >= 0.5 && s.speechRate <= 2.0));
+    }
+
+    function isValidUserProfile(data, uid) {
+      return data.keys().hasAll(['uid', 'displayName', 'email', 'role', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly([
+          'uid',
+          'displayName',
+          'email',
+          'photoURL',
+          'role',
+          'jobTitle',
+          'organization',
+          'settings',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.uid is string && data.uid == uid && isValidId(data.uid)
+        && data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 120
+        && data.email is string && data.email.size() >= 3 && data.email.size() <= 254
+        && (!('photoURL' in data) || (data.photoURL is string && data.photoURL.size() <= 1000))
+        && data.role in ['user', 'admin']
+        && (!('jobTitle' in data) || (data.jobTitle is string && data.jobTitle.size() <= 120))
+        && (!('organization' in data) || (data.organization is string && data.organization.size() <= 120))
+        && (!('settings' in data) || isValidSettings(data.settings))
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidAdminRecord(data, uid) {
+      return data.keys().hasAll(['uid', 'email', 'grantedBy', 'createdAt'])
+        && data.keys().hasOnly(['uid', 'email', 'grantedBy', 'createdAt'])
+        && data.uid is string && data.uid == uid && isValidId(data.uid)
+        && data.email is string && data.email.size() >= 3 && data.email.size() <= 254
+        && data.grantedBy is string && data.grantedBy.size() >= 1 && data.grantedBy.size() <= 128
+        && data.createdAt is timestamp;
+    }
+
+    function isValidConversation(data) {
+      return data.keys().hasAll(['uid', 'title', 'model', 'messageCount', 'lastMessagePreview', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['uid', 'title', 'model', 'messageCount', 'lastMessagePreview', 'createdAt', 'updatedAt'])
+        && data.uid is string && isValidId(data.uid)
+        && data.title is string && data.title.size() >= 1 && data.title.size() <= 160
+        && data.model is string && data.model.size() >= 1 && data.model.size() <= 64
+        && data.messageCount is number && data.messageCount >= 0 && data.messageCount <= 10000
+        && data.lastMessagePreview is string && data.lastMessagePreview.size() <= 240
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidAttachments(attachments) {
+      return attachments is list
+        && attachments.size() <= 5
+        && (attachments.size() == 0 || (
+          attachments[0] is map
+          && attachments[0].keys().hasAll(['fileId', 'fileName', 'fileType'])
+          && attachments[0].keys().hasOnly(['fileId', 'fileName', 'fileType', 'sizeBytes'])
+          && attachments[0].fileId is string && attachments[0].fileId.size() <= 128
+          && attachments[0].fileName is string && attachments[0].fileName.size() <= 255
+          && attachments[0].fileType in ['pdf', 'txt', 'docx']
+        ));
+    }
+
+    function isValidMessage(data, conversationId) {
+      return data.keys().hasAll(['uid', 'conversationId', 'role', 'content', 'createdAt'])
+        && data.keys().hasOnly(['uid', 'conversationId', 'role', 'content', 'model', 'attachments', 'createdAt'])
+        && data.uid is string && isValidId(data.uid)
+        && data.conversationId is string && data.conversationId == conversationId && isValidId(data.conversationId)
+        && data.role in ['user', 'assistant']
+        && data.content is string && data.content.size() >= 1 && data.content.size() <= 100000
+        && (!('model' in data) || (data.model is string && data.model.size() <= 64))
+        && (!('attachments' in data) || isValidAttachments(data.attachments))
+        && data.createdAt is timestamp;
+    }
+
+    function isValidFile(data) {
+      return data.keys().hasAll(['uid', 'fileName', 'fileType', 'mimeType', 'sizeBytes', 'storagePath', 'uploadedAt'])
+        && data.keys().hasOnly(['uid', 'conversationId', 'fileName', 'fileType', 'mimeType', 'sizeBytes', 'storagePath', 'extractedText', 'uploadedAt'])
+        && data.uid is string && isValidId(data.uid)
+        && (!('conversationId' in data) || (data.conversationId is string && data.conversationId.size() <= 128))
+        && data.fileName is string && data.fileName.size() >= 1 && data.fileName.size() <= 255
+        && data.fileType in ['pdf', 'txt', 'docx']
+        && data.mimeType is string && data.mimeType.size() >= 1 && data.mimeType.size() <= 120
+        && data.sizeBytes is number && data.sizeBytes > 0 && data.sizeBytes <= 10485760
+        && data.storagePath is string && data.storagePath.size() >= 1 && data.storagePath.size() <= 512
+        && (!('extractedText' in data) || (data.extractedText is string && data.extractedText.size() <= 60000))
+        && data.uploadedAt is timestamp;
+    }
+
+    function isValidUsage(data) {
+      return data.keys().hasAll(['uid', 'model', 'tokenCount', 'status', 'timestamp'])
+        && data.keys().hasOnly(['uid', 'model', 'tokenCount', 'promptTokens', 'completionTokens', 'latencyMs', 'status', 'errorCode', 'timestamp'])
+        && data.uid is string && isValidId(data.uid)
+        && data.model is string && data.model.size() >= 1 && data.model.size() <= 64
+        && data.tokenCount is number && data.tokenCount >= 0 && data.tokenCount <= 10000000
+        && (!('promptTokens' in data) || (data.promptTokens is number && data.promptTokens >= 0))
+        && (!('completionTokens' in data) || (data.completionTokens is number && data.completionTokens >= 0))
+        && (!('latencyMs' in data) || (data.latencyMs is number && data.latencyMs >= 0 && data.latencyMs <= 300000))
+        && data.status in ['success', 'error']
+        && (!('errorCode' in data) || (data.errorCode is string && data.errorCode.size() <= 80))
+        && data.timestamp is timestamp;
+    }
+
+    // ---------- /users/{uid} (PII restricted to owner or admin) ----------
+    match /users/{uid} {
+      allow get: if isValidId(uid) && (isOwner(uid) || isAdmin());
+      allow list: if isAdmin();
+
+      allow create: if isVerified()
+        && isValidId(uid)
+        && isOwner(uid)
+        && isValidUserProfile(incoming(), uid)
+        && (incoming().role == 'user' || (isBootstrappedAdmin() && incoming().role == 'admin'))
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      allow update: if isVerified()
+        && isValidId(uid)
+        && isValidUserProfile(incoming(), uid)
+        && incoming().uid == existing().uid
+        && incoming().email == existing().email
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          // Tier 1: Owner edits profile and preferences (cannot escalate role)
+          (isOwner(uid)
+            && incoming().role == existing().role
+            && incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'photoURL', 'jobTitle', 'organization', 'settings', 'updatedAt']))
+          ||
+          // Tier 2: Bootstrapped admin can adjust role
+          (isBootstrappedAdmin()
+            && incoming().diff(existing()).affectedKeys().hasOnly(['role', 'updatedAt']))
+        );
+
+      allow delete: if false;
+    }
+
+    // ---------- /admins/{uid} (RBAC authority table) ----------
+    match /admins/{uid} {
+      allow get: if isValidId(uid) && (isOwner(uid) || isAdmin());
+      allow list: if isAdmin();
+      allow create: if isBootstrappedAdmin()
+        && isValidId(uid)
+        && isValidAdminRecord(incoming(), uid)
+        && incoming().grantedBy == request.auth.uid
+        && incoming().createdAt == request.time;
+      allow update: if false;
+      allow delete: if isBootstrappedAdmin() && isValidId(uid) && uid != request.auth.uid;
+    }
+
+    // ---------- /conversations/{conversationId} (Private per user) ----------
+    match /conversations/{conversationId} {
+      allow get: if isValidId(conversationId) && isSignedIn() && existing().uid == request.auth.uid;
+      allow list: if isSignedIn() && resource.data.uid == request.auth.uid;
+
+      allow create: if isVerified()
+        && isValidId(conversationId)
+        && isValidConversation(incoming())
+        && incoming().uid == request.auth.uid
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      allow update: if isVerified()
+        && isValidId(conversationId)
+        && isValidConversation(incoming())
+        && existing().uid == request.auth.uid
+        && incoming().uid == existing().uid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['title', 'model', 'messageCount', 'lastMessagePreview', 'updatedAt']);
+
+      allow delete: if isVerified()
+        && isValidId(conversationId)
+        && existing().uid == request.auth.uid;
+
+      // ---------- /conversations/{conversationId}/messages/{messageId} ----------
+      match /messages/{messageId} {
+        allow get: if isValidId(conversationId) && isValidId(messageId) && isParentConvOwner(conversationId) && existing().uid == request.auth.uid;
+        allow list: if isSignedIn() && resource.data.uid == request.auth.uid && isParentConvOwner(conversationId);
+
+        allow create: if isVerified()
+          && isValidId(conversationId)
+          && isValidId(messageId)
+          && isValidMessage(incoming(), conversationId)
+          && incoming().uid == request.auth.uid
+          && incoming().createdAt == request.time
+          && isParentConvOwner(conversationId);
+
+        allow update: if false;
+
+        allow delete: if isVerified()
+          && isValidId(conversationId)
+          && isValidId(messageId)
+          && existing().uid == request.auth.uid
+          && isParentConvOwner(conversationId);
+      }
+    }
+
+    // ---------- /files/{fileId} (Owner-scoped document metadata) ----------
+    match /files/{fileId} {
+      allow get: if isValidId(fileId) && isSignedIn() && existing().uid == request.auth.uid;
+      allow list: if isSignedIn() && resource.data.uid == request.auth.uid;
+
+      allow create: if isVerified()
+        && isValidId(fileId)
+        && isValidFile(incoming())
+        && incoming().uid == request.auth.uid
+        && incoming().uploadedAt == request.time;
+
+      allow update: if false;
+
+      allow delete: if isVerified()
+        && isValidId(fileId)
+        && existing().uid == request.auth.uid;
+    }
+
+    // ---------- /usage/{usageId} (Immutable usage & error log) ----------
+    match /usage/{usageId} {
+      allow get: if isValidId(usageId) && isSignedIn() && (existing().uid == request.auth.uid || isAdmin());
+      allow list: if isSignedIn() && (resource.data.uid == request.auth.uid || isAdmin());
+
+      allow create: if isVerified()
+        && isValidId(usageId)
+        && isValidUsage(incoming())
+        && incoming().uid == request.auth.uid
+        && incoming().timestamp == request.time;
+
+      allow update: if false;
+      allow delete: if false;
+    }
+  }
+}

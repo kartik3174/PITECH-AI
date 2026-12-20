@@ -1,0 +1,83 @@
+import type { NextFunction, Request, Response } from 'express';
+import { getApp, getApps, initializeApp } from 'firebase-admin/app';
+import { getAuth } from 'firebase-admin/auth';
+import fs from 'node:fs';
+import path from 'node:path';
+
+export interface AuthenticatedUser {
+  uid: string;
+  email: string | null;
+  emailVerified: boolean;
+  name: string | null;
+}
+
+declare global {
+  namespace Express {
+    interface Request {
+      authUser?: AuthenticatedUser;
+    }
+  }
+}
+
+function loadProjectId(): string | null {
+  try {
+    const configPath = path.resolve(process.cwd(), 'firebase-applet-config.json');
+    if (!fs.existsSync(configPath)) return null;
+    const raw = fs.readFileSync(configPath, 'utf-8');
+    const parsed = JSON.parse(raw) as { projectId?: string };
+    if (!parsed.projectId || parsed.projectId === 'remixed-project-id') {
+      return null;
+    }
+    return parsed.projectId;
+  } catch {
+    return null;
+  }
+}
+
+function getFirebaseAdminAuth() {
+  const projectId = loadProjectId();
+  if (!projectId) {
+    throw new Error('Firebase project configuration is missing or not provisioned.');
+  }
+  const app = getApps().length ? getApp() : initializeApp({ projectId });
+  return getAuth(app);
+}
+
+export async function requireAuth(req: Request, res: Response, next: NextFunction): Promise<void> {
+  const authHeader = req.headers.authorization;
+  if (!authHeader || !authHeader.startsWith('Bearer ')) {
+    res.status(401).json({
+      error: 'Authentication required. Provide a valid Bearer ID token.',
+      code: 'AUTH_MISSING',
+    });
+    return;
+  }
+
+  const token = authHeader.slice(7).trim();
+  if (!token || token.length < 20) {
+    res.status(401).json({
+      error: 'Invalid authentication token format.',
+      code: 'AUTH_INVALID_FORMAT',
+    });
+    return;
+  }
+
+  try {
+    // verifyIdToken without revocation check requires no IAM on any Firebase project
+    const decoded = await getFirebaseAdminAuth().verifyIdToken(token);
+    req.authUser = {
+      uid: decoded.uid,
+      email: decoded.email ?? null,
+      emailVerified: Boolean(decoded.email_verified),
+      name: typeof decoded.name === 'string' ? decoded.name : null,
+    };
+    next();
+  } catch {
+    res.status(401).json({
+      error: 'Authentication token is invalid or expired. Please sign in again.',
+      code: 'AUTH_INVALID_TOKEN',
+    });
+  }
+}
+
+export const BOOTSTRAPPED_ADMIN_EMAIL = 'kartiksinghrajpoot2000@gmail.com';

@@ -1,0 +1,140 @@
+{
+  "entities": {
+    "UserSettings": {
+      "title": "UserSettings",
+      "description": "Persisted user interface, chat, notification, and voice preferences.",
+      "type": "object",
+      "properties": {
+        "theme": { "type": "string", "enum": ["light", "dark", "system"] },
+        "notificationsEnabled": { "type": "boolean" },
+        "sendWithEnter": { "type": "boolean" },
+        "autoTitleConversations": { "type": "boolean" },
+        "preferredModel": { "type": "string", "maxLength": 64 },
+        "systemPrompt": { "type": "string", "maxLength": 2000 },
+        "voiceAutoSpeak": { "type": "boolean" },
+        "voiceURI": { "type": "string", "maxLength": 200 },
+        "speechRate": { "type": "number" }
+      }
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private user account profile and settings document (PII restricted to owner and admin).",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "email": { "type": "string", "format": "email", "maxLength": 254 },
+        "photoURL": { "type": "string", "maxLength": 1000 },
+        "role": { "type": "string", "enum": ["user", "admin"] },
+        "jobTitle": { "type": "string", "maxLength": 120 },
+        "organization": { "type": "string", "maxLength": 120 },
+        "settings": { "$ref": "UserSettings" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "email", "role", "createdAt", "updatedAt"]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Authoritative RBAC administrator registry document.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "maxLength": 254 },
+        "grantedBy": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "grantedBy", "createdAt"]
+    },
+    "Conversation": {
+      "title": "Conversation",
+      "description": "Owner-scoped chat conversation header metadata.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "model": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "messageCount": { "type": "number" },
+        "lastMessagePreview": { "type": "string", "maxLength": 240 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "title", "model", "messageCount", "lastMessagePreview", "createdAt", "updatedAt"]
+    },
+    "Message": {
+      "title": "Message",
+      "description": "Individual immutable message within a conversation subcollection.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "conversationId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "role": { "type": "string", "enum": ["user", "assistant"] },
+        "content": { "type": "string", "minLength": 1, "maxLength": 100000 },
+        "model": { "type": "string", "maxLength": 64 },
+        "attachments": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "conversationId", "role", "content", "createdAt"]
+    },
+    "UploadedFile": {
+      "title": "UploadedFile",
+      "description": "Metadata and bounded extracted text for uploaded PDF/TXT/DOCX documents.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "conversationId": { "type": "string", "maxLength": 128 },
+        "fileName": { "type": "string", "minLength": 1, "maxLength": 255 },
+        "fileType": { "type": "string", "enum": ["pdf", "txt", "docx"] },
+        "mimeType": { "type": "string", "maxLength": 120 },
+        "sizeBytes": { "type": "number" },
+        "storagePath": { "type": "string", "minLength": 1, "maxLength": 512 },
+        "extractedText": { "type": "string", "maxLength": 60000 },
+        "uploadedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "fileName", "fileType", "mimeType", "sizeBytes", "storagePath", "uploadedAt"]
+    },
+    "UsageLog": {
+      "title": "UsageLog",
+      "description": "Immutable AI API usage and error telemetry record.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "model": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "tokenCount": { "type": "number" },
+        "promptTokens": { "type": "number" },
+        "completionTokens": { "type": "number" },
+        "latencyMs": { "type": "number" },
+        "status": { "type": "string", "enum": ["success", "error"] },
+        "errorCode": { "type": "string", "maxLength": 80 },
+        "timestamp": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "model", "tokenCount", "status", "timestamp"]
+    }
+  },
+  "firestore": {
+    "/users/{uid}": {
+      "schema": { "$ref": "UserProfile" },
+      "description": "User profile, role display field, and persisted settings."
+    },
+    "/admins/{uid}": {
+      "schema": { "$ref": "AdminRecord" },
+      "description": "Trusted RBAC registry determining administrator privileges."
+    },
+    "/conversations/{conversationId}": {
+      "schema": { "$ref": "Conversation" },
+      "description": "Owner-scoped chat conversations."
+    },
+    "/conversations/{conversationId}/messages/{messageId}": {
+      "schema": { "$ref": "Message" },
+      "description": "Messages belonging to a parent conversation."
+    },
+    "/files/{fileId}": {
+      "schema": { "$ref": "UploadedFile" },
+      "description": "Uploaded document metadata and bounded extracted text."
+    },
+    "/usage/{usageId}": {
+      "schema": { "$ref": "UsageLog" },
+      "description": "Immutable API usage and error logs for user and admin dashboards."
+    }
+  }
+}

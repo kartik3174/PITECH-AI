@@ -1,0 +1,57 @@
+import mammoth from 'mammoth';
+import { PDFParse } from 'pdf-parse';
+import type { VerifiedFileType } from './validation.ts';
+
+export const MAX_EXTRACTED_CHARS = 55000;
+
+export interface ParsedDocumentResult {
+  text: string;
+  pageCount?: number;
+  truncated: boolean;
+  characterCount: number;
+}
+
+export async function parseDocumentBuffer(
+  buffer: Buffer,
+  fileType: VerifiedFileType
+): Promise<ParsedDocumentResult> {
+  let rawText = '';
+  let pageCount: number | undefined;
+
+  if (fileType === 'pdf') {
+    const parser = new PDFParse({ data: new Uint8Array(buffer) });
+    try {
+      const result = await parser.getText();
+      rawText = result.text || '';
+      pageCount = Array.isArray(result.pages) ? result.pages.length : undefined;
+    } finally {
+      await parser.destroy().catch(() => {});
+    }
+  } else if (fileType === 'docx') {
+    const result = await mammoth.extractRawText({ buffer });
+    rawText = result.value || '';
+  } else {
+    rawText = buffer.toString('utf-8');
+  }
+
+  const normalized = rawText
+    .replace(/\r\n/g, '\n')
+    .replace(/\u0000/g, '')
+    .replace(/[ \t]+\n/g, '\n')
+    .replace(/\n{4,}/g, '\n\n\n')
+    .trim();
+
+  if (!normalized) {
+    throw new Error('No readable text content could be extracted from this file.');
+  }
+
+  const truncated = normalized.length > MAX_EXTRACTED_CHARS;
+  const finalText = truncated ? normalized.slice(0, MAX_EXTRACTED_CHARS) : normalized;
+
+  return {
+    text: finalText,
+    pageCount,
+    truncated,
+    characterCount: finalText.length,
+  };
+}
