@@ -884,7 +884,7 @@ export function ChatWorkspace({
             <span>
               {settings.sendWithEnter ? 'Enter to send · Shift+Enter for new line' : 'Click Send to submit'}
             </span>
-            <span className="font-mono hidden sm:inline">PDF, DOCX, TXT, JPG, PNG, PPT · Max 30 MB</span>
+            <span className="font-mono hidden sm:inline">PDF, DOCX, PPTX, CSV, TXT, JPG, PNG, JSON, MD · Max 30 MB</span>
           </div>
         </div>
       </div>
