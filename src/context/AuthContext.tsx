@@ -96,7 +96,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const isBootstrappedAdmin = Boolean(
     user && user.emailVerified && user.email === BOOTSTRAPPED_ADMIN_EMAIL
   );
-  const needsEmailVerification = false;
+  const needsEmailVerification = Boolean(user && !user.emailVerified);
 
   const loadOrCreateProfile = useCallback(
     async (firebaseUser: User) => {
