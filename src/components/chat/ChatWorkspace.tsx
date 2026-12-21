@@ -806,16 +806,15 @@ export function ChatWorkspace({
             <input
               ref={fileInputRef}
               type="file"
-              accept=".pdf,.txt,.docx"
               onChange={(e) => void handleFileChange(e)}
               className="hidden"
-              aria-label="Upload document"
+              aria-label="Upload file"
             />
             <button
               type="button"
               disabled={uploadingFile || isStreaming}
               onClick={() => fileInputRef.current?.click()}
-              title="Attach PDF, DOCX, or TXT (max 10 MB)"
+              title="Attach file (max 30 MB)"
               aria-label="Attach document"
               className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-slate-100 disabled:opacity-50 transition-colors cursor-pointer"
             >
@@ -885,7 +884,7 @@ export function ChatWorkspace({
             <span>
               {settings.sendWithEnter ? 'Enter to send · Shift+Enter for new line' : 'Click Send to submit'}
             </span>
-            <span className="font-mono hidden sm:inline">PDF, DOCX, TXT · Max 10 MB</span>
+            <span className="font-mono hidden sm:inline">PDF, DOCX, TXT, JPG, PNG, PPT · Max 30 MB</span>
           </div>
         </div>
       </div>

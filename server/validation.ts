@@ -45,7 +45,7 @@ export const updateConversationSchema = z.object({
   title: z.string().trim().min(1).max(160),
 });
 
-export const MAX_UPLOAD_BYTES = 10 * 1024 * 1024; // 10 MB
+export const MAX_UPLOAD_BYTES = 30 * 1024 * 1024; // 30 MB
 
 export function sanitizeFileName(rawName: string): string {
   const base = rawName.split(/[/\\]/).pop() ?? 'document';
@@ -53,7 +53,20 @@ export function sanitizeFileName(rawName: string): string {
   return cleaned.slice(0, 180) || 'document';
 }
 
-export type VerifiedFileType = 'pdf' | 'txt' | 'docx';
+export type VerifiedFileType =
+  | 'pdf'
+  | 'txt'
+  | 'docx'
+  | 'jpg'
+  | 'png'
+  | 'webp'
+  | 'gif'
+  | 'ppt'
+  | 'pptx'
+  | 'csv'
+  | 'json'
+  | 'md'
+  | 'other';
 
 /**
  * Validates file type using binary magic bytes rather than trusting MIME type or extension alone.
@@ -104,7 +117,15 @@ export function verifyFileMagicBytes(buffer: Buffer, originalName: string): Veri
     return 'txt';
   }
 
-  return null;
+  if (lower.endsWith('.jpg') || lower.endsWith('.jpeg')) return 'jpg';
+  if (lower.endsWith('.png')) return 'png';
+  if (lower.endsWith('.webp')) return 'webp';
+  if (lower.endsWith('.gif')) return 'gif';
+  if (lower.endsWith('.ppt')) return 'ppt';
+  if (lower.endsWith('.pptx')) return 'pptx';
+  if (lower.endsWith('.json')) return 'json';
+
+  return 'other';
 }
 
 export function estimateTokens(text: string): number {

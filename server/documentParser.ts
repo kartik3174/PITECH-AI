@@ -33,8 +33,10 @@ export async function parseDocumentBuffer(
   } else if (fileType === 'docx') {
     const result = await mammoth.extractRawText({ buffer });
     rawText = result.value || '';
-  } else {
+  } else if (fileType === 'txt' || fileType === 'md' || fileType === 'csv' || fileType === 'json') {
     rawText = buffer.toString('utf-8');
+  } else {
+    rawText = `[Attached ${fileType.toUpperCase()} file (${buffer.length} bytes)]`;
   }
 
   const normalized = rawText
