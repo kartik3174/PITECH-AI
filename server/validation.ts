@@ -26,14 +26,14 @@ export const chatRequestSchema = z.object({
   message: z.string().trim().min(1, 'Message cannot be empty.').max(20000, 'Message is too long (max 20,000 characters).'),
   history: z.array(historyMessageSchema).max(40).default([]),
   documents: z.array(documentContextSchema).max(5).default([]),
-  model: z.enum(ALLOWED_MODELS).optional(),
+  model: z.string().max(64).optional(),
   systemPrompt: z.string().max(2000).optional(),
   mode: z.enum(['chat', 'summarize', 'key_points', 'explain']).default('chat'),
 });
 
 export const titleRequestSchema = z.object({
   message: z.string().trim().min(1).max(2000),
-  model: z.enum(ALLOWED_MODELS).optional(),
+  model: z.string().max(64).optional(),
 });
 
 export const createConversationSchema = z.object({

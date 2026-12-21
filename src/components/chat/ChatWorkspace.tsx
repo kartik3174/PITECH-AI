@@ -125,12 +125,15 @@ export function ChatWorkspace({
   const scrollEndRef = useRef<HTMLDivElement | null>(null);
   const abortRef = useRef<AbortController | null>(null);
 
+  const GROK_MODELS = ['grok-4.7', 'grok-3', 'grok-3-fast', 'grok-3-mini', 'grok-2-1212'];
+  const resolveModel = (m?: string) => (m && GROK_MODELS.includes(m) ? m : 'grok-4.7');
+
   const [selectedModel, setSelectedModel] = useState<string>(
-    activeConversation?.model || settings.preferredModel || 'grok-4.7'
+    resolveModel(activeConversation?.model || settings.preferredModel)
   );
 
   useEffect(() => {
-    setSelectedModel(activeConversation?.model || settings.preferredModel || 'grok-4.7');
+    setSelectedModel(resolveModel(activeConversation?.model || settings.preferredModel));
   }, [activeConversation?.id, activeConversation?.model, settings.preferredModel]);
 
   const activeModel = selectedModel;

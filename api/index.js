@@ -38943,13 +38943,13 @@ var chatRequestSchema = import_zod.z.object({
   message: import_zod.z.string().trim().min(1, "Message cannot be empty.").max(2e4, "Message is too long (max 20,000 characters)."),
   history: import_zod.z.array(historyMessageSchema).max(40).default([]),
   documents: import_zod.z.array(documentContextSchema).max(5).default([]),
-  model: import_zod.z.enum(ALLOWED_MODELS).optional(),
+  model: import_zod.z.string().max(64).optional(),
   systemPrompt: import_zod.z.string().max(2e3).optional(),
   mode: import_zod.z.enum(["chat", "summarize", "key_points", "explain"]).default("chat")
 });
 var titleRequestSchema = import_zod.z.object({
   message: import_zod.z.string().trim().min(1).max(2e3),
-  model: import_zod.z.enum(ALLOWED_MODELS).optional()
+  model: import_zod.z.string().max(64).optional()
 });
 var createConversationSchema = import_zod.z.object({
   title: import_zod.z.string().trim().min(1).max(160).default("New conversation"),
