@@ -1,8 +1,5 @@
 import { ALLOWED_MODELS, type AllowedModel } from './validation.ts';
 
-let cachedClient: GoogleGenAI | null = null;
-let cachedKey: string | null = null;
-
 export function getDefaultModel(): AllowedModel {
   const configured = process.env.XAI_MODEL?.trim() || process.env.GEMINI_MODEL?.trim();
   if (configured && (ALLOWED_MODELS as readonly string[]).includes(configured)) {
