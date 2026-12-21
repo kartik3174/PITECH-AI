@@ -1,7 +1,11 @@
 {
+  "functions": {
+    "api/index.js": {
+      "includeFiles": "node_modules/pdfjs-dist/**"
+    }
+  },
   "rewrites": [
     { "source": "/api/(.*)", "destination": "/api/index.js" },
     { "source": "/(.*)", "destination": "/index.html" }
   ]
 }
-
