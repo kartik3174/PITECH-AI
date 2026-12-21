@@ -38897,8 +38897,10 @@ async function parseDocumentBuffer(buffer, fileType) {
   } else if (fileType === "docx") {
     const result = await import_mammoth.default.extractRawText({ buffer });
     rawText = result.value || "";
-  } else {
+  } else if (fileType === "txt" || fileType === "md" || fileType === "csv" || fileType === "json") {
     rawText = buffer.toString("utf-8");
+  } else {
+    rawText = `[Attached ${fileType.toUpperCase()} file (${buffer.length} bytes)]`;
   }
   const normalized = rawText.replace(/\r\n/g, "\n").replace(/\u0000/g, "").replace(/[ \t]+\n/g, "\n").replace(/\n{4,}/g, "\n\n\n").trim();
   if (!normalized) {
@@ -38956,7 +38958,7 @@ var createConversationSchema = import_zod.z.object({
 var updateConversationSchema = import_zod.z.object({
   title: import_zod.z.string().trim().min(1).max(160)
 });
-var MAX_UPLOAD_BYTES = 10 * 1024 * 1024;
+var MAX_UPLOAD_BYTES = 30 * 1024 * 1024;
 function sanitizeFileName(rawName) {
   const base = rawName.split(/[/\\]/).pop() ?? "document";
   const cleaned = base.replace(/[^a-zA-Z0-9._\-\s]/g, "_").trim();
@@ -38986,7 +38988,14 @@ function verifyFileMagicBytes(buffer, originalName) {
     }
     return "txt";
   }
-  return null;
+  if (lower2.endsWith(".jpg") || lower2.endsWith(".jpeg")) return "jpg";
+  if (lower2.endsWith(".png")) return "png";
+  if (lower2.endsWith(".webp")) return "webp";
+  if (lower2.endsWith(".gif")) return "gif";
+  if (lower2.endsWith(".ppt")) return "ppt";
+  if (lower2.endsWith(".pptx")) return "pptx";
+  if (lower2.endsWith(".json")) return "json";
+  return "other";
 }
 function estimateTokens(text) {
   return Math.max(1, Math.ceil(text.length / 4));

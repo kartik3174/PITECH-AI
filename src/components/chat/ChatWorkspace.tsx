@@ -178,10 +178,10 @@ export function ChatWorkspace({
       return;
     }
 
-    if (attachments.length >= 5) {
+    if (attachments.length >= 8) {
       toast({
         title: 'Attachment limit reached',
-        description: 'You can attach up to 5 documents per message.',
+        description: 'You can attach up to 8 documents per message.',
         variant: 'error',
       });
       return;
@@ -266,12 +266,12 @@ export function ChatWorkspace({
     const priorHistory =
       regenerateFromIndex !== undefined
         ? messages
-            .slice(0, regenerateFromIndex)
-            .filter((m) => !m.error && m.content.trim().length > 0)
-            .map((m) => ({ role: m.role, content: m.content }))
+          .slice(0, regenerateFromIndex)
+          .filter((m) => !m.error && m.content.trim().length > 0)
+          .map((m) => ({ role: m.role, content: m.content }))
         : messages
-            .filter((m) => !m.error && m.content.trim().length > 0)
-            .map((m) => ({ role: m.role, content: m.content }));
+          .filter((m) => !m.error && m.content.trim().length > 0)
+          .map((m) => ({ role: m.role, content: m.content }));
 
     const attachMeta = docsToSend.map((d) => ({
       fileId: d.fileId,

@@ -219,7 +219,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       try {
         const cred = await createUserWithEmailAndPassword(auth, email.trim(), password);
         await updateFirebaseProfile(cred.user, { displayName: displayName.trim().slice(0, 120) });
-        await sendEmailVerification(cred.user).catch(() => {});
+        await sendEmailVerification(cred.user).catch(() => { });
       } catch (err) {
         throw new Error(friendlyAuthError(err));
       }
@@ -267,7 +267,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       const jobTitle = (updates.jobTitle ?? '').trim().slice(0, 120);
       const organization = (updates.organization ?? '').trim().slice(0, 120);
 
-      await updateFirebaseProfile(auth.currentUser, { displayName }).catch(() => {});
+      await updateFirebaseProfile(auth.currentUser, { displayName }).catch(() => { });
 
       const path = `users/${auth.currentUser.uid}`;
       try {
