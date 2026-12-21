@@ -124,9 +124,6 @@ export function useConversations() {
   const createConversation = useCallback(
     async (title: string, model: string): Promise<Conversation> => {
       if (!user) throw new Error('Please sign in first.');
-      if (!user.emailVerified) {
-        throw new Error('Verify your email address before saving conversations.');
-      }
 
       const id = generateSafeId('conv');
       const safeTitle = (title.trim() || 'New conversation').slice(0, 160);
@@ -165,9 +162,6 @@ export function useConversations() {
   const renameConversation = useCallback(
     async (conversationId: string, newTitle: string) => {
       if (!user) throw new Error('Please sign in first.');
-      if (!user.emailVerified) {
-        throw new Error('Verify your email address before renaming conversations.');
-      }
       const safeTitle = newTitle.trim().slice(0, 160);
       if (!safeTitle) throw new Error('Title cannot be empty.');
       const path = `conversations/${conversationId}`;
@@ -193,7 +187,7 @@ export function useConversations() {
         title?: string;
       }
     ) => {
-      if (!user || !user.emailVerified) return;
+      if (!user) return;
       const path = `conversations/${conversationId}`;
       const payload: Record<string, unknown> = {
         messageCount: Math.max(0, Math.min(10000, updates.messageCount)),
@@ -221,9 +215,6 @@ export function useConversations() {
       attachments?: AttachmentMeta[];
     }): Promise<string> => {
       if (!user) throw new Error('Please sign in first.');
-      if (!user.emailVerified) {
-        throw new Error('Verify your email address to persist messages.');
-      }
       const messageId = generateSafeId('msg');
       const path = `conversations/${params.conversationId}/messages/${messageId}`;
       const safeContent = params.content.slice(0, 100000);
@@ -261,7 +252,7 @@ export function useConversations() {
 
   const clearConversationMessages = useCallback(
     async (conversationId: string) => {
-      if (!user || !user.emailVerified) return;
+      if (!user) return;
       const path = `conversations/${conversationId}/messages`;
       try {
         const q = query(
@@ -292,7 +283,7 @@ export function useConversations() {
 
   const deleteConversation = useCallback(
     async (conversationId: string) => {
-      if (!user || !user.emailVerified) return;
+      if (!user) return;
       const path = `conversations/${conversationId}`;
       try {
         // Delete child messages first so parent Master Gate stays intact during deletes
@@ -322,7 +313,7 @@ export function useConversations() {
   );
 
   const clearAllConversations = useCallback(async () => {
-    if (!user || !user.emailVerified) return;
+    if (!user) return;
     for (const conv of conversations) {
       await deleteConversation(conv.id);
     }
@@ -330,7 +321,7 @@ export function useConversations() {
 
   const saveFileRecord = useCallback(
     async (uploaded: UploadedDocument, conversationId?: string) => {
-      if (!user || !user.emailVerified) return;
+      if (!user) return;
       const path = `files/${uploaded.fileId}`;
       const payload: Record<string, unknown> = {
         uid: user.uid,
@@ -364,7 +355,7 @@ export function useConversations() {
       status: 'success' | 'error';
       errorCode?: string;
     }) => {
-      if (!user || !user.emailVerified) return;
+      if (!user) return;
       const id = generateSafeId('use');
       const path = `usage/${id}`;
       const payload: Record<string, unknown> = {
