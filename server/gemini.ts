@@ -5,11 +5,118 @@ let cachedClient: GoogleGenAI | null = null;
 let cachedKey: string | null = null;
 
 export function getDefaultModel(): AllowedModel {
-  const configured = process.env.GEMINI_MODEL?.trim();
+  const configured = process.env.XAI_MODEL?.trim() || process.env.GEMINI_MODEL?.trim();
   if (configured && (ALLOWED_MODELS as readonly string[]).includes(configured)) {
     return configured as AllowedModel;
   }
-  return 'gemini-helium';
+  return 'grok-4.7';
+}
+
+export function getXaiConfig(): { apiKey: string; baseUrl: string } {
+  const apiKey = process.env.XAI_API_KEY?.trim() || process.env.GEMINI_API_KEY?.trim();
+  if (!apiKey) {
+    const err = new Error('XAI_API_KEY is not configured on the server.');
+    (err as Error & { statusCode?: number; code?: string }).statusCode = 503;
+    (err as Error & { statusCode?: number; code?: string }).code = 'XAI_KEY_MISSING';
+    throw err;
+  }
+  const baseUrl = (process.env.XAI_BASE_URL?.trim() || 'https://api.x.ai/v1').replace(/\/+$/, '');
+  return { apiKey, baseUrl };
+}
+
+export async function* streamGrokChat(params: {
+  model: string;
+  systemInstruction: string;
+  messages: Array<{ role: 'user' | 'assistant' | 'system'; content: string }>;
+  signal?: AbortSignal;
+}): AsyncGenerator<string> {
+  const { apiKey, baseUrl } = getXaiConfig();
+  const response = await fetch(`${baseUrl}/chat/completions`, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${apiKey}`,
+    },
+    body: JSON.stringify({
+      model: params.model,
+      stream: true,
+      messages: [
+        { role: 'system', content: params.systemInstruction },
+        ...params.messages,
+      ],
+    }),
+    signal: params.signal,
+  });
+
+  if (!response.ok || !response.body) {
+    const errText = await response.text().catch(() => '');
+    const err = new Error(errText || `xAI API request failed (${response.status})`);
+    (err as Error & { status?: number }).status = response.status;
+    throw err;
+  }
+
+  const reader = response.body.getReader();
+  const decoder = new TextDecoder();
+  let buffer = '';
+
+  while (true) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    buffer += decoder.decode(value, { stream: true });
+    const lines = buffer.split('\n');
+    buffer = lines.pop() ?? '';
+
+    for (const rawLine of lines) {
+      const line = rawLine.trim();
+      if (!line.startsWith('data:')) continue;
+      const payload = line.slice(5).trim();
+      if (!payload || payload === '[DONE]') continue;
+      try {
+        const parsed = JSON.parse(payload) as {
+          choices?: Array<{ delta?: { content?: string } }>;
+        };
+        const delta = parsed.choices?.[0]?.delta?.content;
+        if (delta) yield delta;
+      } catch {
+        // Ignore malformed SSE chunk
+      }
+    }
+  }
+}
+
+export async function createGrokCompletion(params: {
+  model: string;
+  systemInstruction: string;
+  prompt: string;
+}): Promise<string> {
+  const { apiKey, baseUrl } = getXaiConfig();
+  const response = await fetch(`${baseUrl}/chat/completions`, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${apiKey}`,
+    },
+    body: JSON.stringify({
+      model: params.model,
+      stream: false,
+      messages: [
+        { role: 'system', content: params.systemInstruction },
+        { role: 'user', content: params.prompt },
+      ],
+    }),
+  });
+
+  if (!response.ok) {
+    const errText = await response.text().catch(() => '');
+    const err = new Error(errText || `xAI API request failed (${response.status})`);
+    (err as Error & { status?: number }).status = response.status;
+    throw err;
+  }
+
+  const data = (await response.json()) as {
+    choices?: Array<{ message?: { content?: string } }>;
+  };
+  return data.choices?.[0]?.message?.content?.trim() || '';
 }
 
 export function getGeminiClient(): GoogleGenAI {

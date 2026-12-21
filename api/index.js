@@ -38922,11 +38922,11 @@ var import_genai = require("@google/genai");
 // server/validation.ts
 var import_zod = require("zod");
 var ALLOWED_MODELS = [
-  "gemini-helium",
-  "gemini-hydrogen",
-  "gemini-3.5-pro",
-  "gemini-3.5-flash",
-  "gemini-3.5-flash-lite"
+  "grok-4.7",
+  "grok-3",
+  "grok-3-mini",
+  "grok-3-fast",
+  "grok-2-1212"
 ];
 var documentContextSchema = import_zod.z.object({
   fileId: import_zod.z.string().min(1).max(128).regex(/^[a-zA-Z0-9_-]+$/),
@@ -38953,7 +38953,7 @@ var titleRequestSchema = import_zod.z.object({
 });
 var createConversationSchema = import_zod.z.object({
   title: import_zod.z.string().trim().min(1).max(160).default("New conversation"),
-  model: import_zod.z.enum(ALLOWED_MODELS).default("gemini-helium")
+  model: import_zod.z.enum(ALLOWED_MODELS).default("grok-4.7")
 });
 var updateConversationSchema = import_zod.z.object({
   title: import_zod.z.string().trim().min(1).max(160)
@@ -39002,31 +39002,96 @@ function estimateTokens(text) {
 }
 
 // server/gemini.ts
-var cachedClient = null;
-var cachedKey = null;
 function getDefaultModel() {
-  const configured = process.env.GEMINI_MODEL?.trim();
+  const configured = process.env.XAI_MODEL?.trim() || process.env.GEMINI_MODEL?.trim();
   if (configured && ALLOWED_MODELS.includes(configured)) {
     return configured;
   }
-  return "gemini-helium";
+  return "grok-4.7";
 }
-function getGeminiClient() {
-  const apiKey = process.env.GEMINI_API_KEY?.trim();
+function getXaiConfig() {
+  const apiKey = process.env.XAI_API_KEY?.trim() || process.env.GEMINI_API_KEY?.trim();
   if (!apiKey) {
-    const err = new Error("GEMINI_API_KEY is not configured on the server.");
+    const err = new Error("XAI_API_KEY is not configured on the server.");
     err.statusCode = 503;
-    err.code = "GEMINI_KEY_MISSING";
+    err.code = "XAI_KEY_MISSING";
     throw err;
   }
-  if (!cachedClient || cachedKey !== apiKey) {
-    cachedClient = new import_genai.GoogleGenAI({
-      apiKey,
-      httpOptions: { headers: { "User-Agent": "aistudio-build" } }
-    });
-    cachedKey = apiKey;
+  const baseUrl = (process.env.XAI_BASE_URL?.trim() || "https://api.x.ai/v1").replace(/\/+$/, "");
+  return { apiKey, baseUrl };
+}
+async function* streamGrokChat(params) {
+  const { apiKey, baseUrl } = getXaiConfig();
+  const response = await fetch(`${baseUrl}/chat/completions`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${apiKey}`
+    },
+    body: JSON.stringify({
+      model: params.model,
+      stream: true,
+      messages: [
+        { role: "system", content: params.systemInstruction },
+        ...params.messages
+      ]
+    }),
+    signal: params.signal
+  });
+  if (!response.ok || !response.body) {
+    const errText = await response.text().catch(() => "");
+    const err = new Error(errText || `xAI API request failed (${response.status})`);
+    err.status = response.status;
+    throw err;
   }
-  return cachedClient;
+  const reader = response.body.getReader();
+  const decoder2 = new TextDecoder();
+  let buffer = "";
+  while (true) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    buffer += decoder2.decode(value, { stream: true });
+    const lines = buffer.split("\n");
+    buffer = lines.pop() ?? "";
+    for (const rawLine of lines) {
+      const line = rawLine.trim();
+      if (!line.startsWith("data:")) continue;
+      const payload = line.slice(5).trim();
+      if (!payload || payload === "[DONE]") continue;
+      try {
+        const parsed = JSON.parse(payload);
+        const delta = parsed.choices?.[0]?.delta?.content;
+        if (delta) yield delta;
+      } catch {
+      }
+    }
+  }
+}
+async function createGrokCompletion(params) {
+  const { apiKey, baseUrl } = getXaiConfig();
+  const response = await fetch(`${baseUrl}/chat/completions`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${apiKey}`
+    },
+    body: JSON.stringify({
+      model: params.model,
+      stream: false,
+      messages: [
+        { role: "system", content: params.systemInstruction },
+        { role: "user", content: params.prompt }
+      ]
+    })
+  });
+  if (!response.ok) {
+    const errText = await response.text().catch(() => "");
+    const err = new Error(errText || `xAI API request failed (${response.status})`);
+    err.status = response.status;
+    throw err;
+  }
+  const data = await response.json();
+  return data.choices?.[0]?.message?.content?.trim() || "";
 }
 var BASE_SYSTEM_INSTRUCTION = `You are PITECH AI, a precise, helpful, and security-conscious engineering and knowledge assistant developed for PITECHPEDIA.
 - Provide clear, structured Markdown answers with fenced code blocks specifying the language when sharing code.
@@ -39230,32 +39295,11 @@ ${systemPrompt.trim()}` : BASE_SYSTEM_INSTRUCTION;
       }
     });
     try {
-      const ai = getGeminiClient();
+      const grokMessages = typeof interactionInput === "string" ? [{ role: "user", content: interactionInput }] : interactionInput.map((turn) => ({
+        role: turn.type === "model_output" ? "assistant" : "user",
+        content: turn.content.map((c) => c.text).join("\n")
+      }));
       let activeModel = model;
-      let stream;
-      try {
-        stream = await ai.interactions.create({
-          model: activeModel,
-          input: interactionInput,
-          system_instruction: combinedSystemInstruction,
-          stream: true,
-          store: false
-        });
-      } catch (primaryErr) {
-        const fallbackModel = getDefaultModel();
-        if (activeModel !== fallbackModel) {
-          activeModel = fallbackModel;
-          stream = await ai.interactions.create({
-            model: activeModel,
-            input: interactionInput,
-            system_instruction: combinedSystemInstruction,
-            stream: true,
-            store: false
-          });
-        } else {
-          throw primaryErr;
-        }
-      }
       res.setHeader("Content-Type", "text/event-stream; charset=utf-8");
       res.setHeader("Cache-Control", "no-cache, no-transform");
       res.setHeader("Connection", "keep-alive");
@@ -39269,13 +39313,33 @@ data: ${JSON.stringify(data)}
 `);
         }
       };
-      writeEvent("meta", { model, startedAt });
+      writeEvent("meta", { model: activeModel, startedAt });
       let outputText = "";
-      for await (const event of stream) {
-        if (clientClosed) break;
-        if (event.event_type === "step.delta" && event.delta.type === "text" && event.delta.text) {
-          outputText += event.delta.text;
-          writeEvent("delta", { text: event.delta.text });
+      try {
+        for await (const delta of streamGrokChat({
+          model: activeModel,
+          systemInstruction: combinedSystemInstruction,
+          messages: grokMessages
+        })) {
+          if (clientClosed) break;
+          outputText += delta;
+          writeEvent("delta", { text: delta });
+        }
+      } catch (primaryErr) {
+        const fallbackModel = getDefaultModel();
+        if (activeModel !== fallbackModel && !outputText) {
+          activeModel = fallbackModel;
+          for await (const delta of streamGrokChat({
+            model: activeModel,
+            systemInstruction: combinedSystemInstruction,
+            messages: grokMessages
+          })) {
+            if (clientClosed) break;
+            outputText += delta;
+            writeEvent("delta", { text: delta });
+          }
+        } else {
+          throw primaryErr;
         }
       }
       if (!clientClosed) {
@@ -39322,17 +39386,15 @@ data: ${JSON.stringify({
       return;
     }
     try {
-      const ai = getGeminiClient();
       const model = parsed.data.model || getDefaultModel();
-      const interaction = await ai.interactions.create({
+      const completionText = await createGrokCompletion({
         model,
-        input: `Write a concise 3 to 6 word title (no quotes, no trailing punctuation, no markdown) for a chat that starts with:
+        systemInstruction: "Return only a plain, concise conversation title under 50 characters.",
+        prompt: `Write a concise 3 to 6 word title (no quotes, no trailing punctuation, no markdown) for a chat that starts with:
 
-${parsed.data.message.slice(0, 600)}`,
-        system_instruction: "Return only a plain, concise conversation title under 50 characters.",
-        store: false
+${parsed.data.message.slice(0, 600)}`
       });
-      const raw = (interaction.output_text || "").trim().replace(/^["'`]+|["'`]+$/g, "").replace(/[.!?]+$/, "");
+      const raw = completionText.trim().replace(/^["'`]+|["'`]+$/g, "").replace(/[.!?]+$/, "");
       if (!raw) {
         res.status(502).json({ error: "Unable to generate title.", code: "EMPTY_TITLE" });
         return;

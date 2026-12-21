@@ -14,11 +14,11 @@ interface SettingsViewProps {
 }
 
 const MODELS = [
-  { id: 'gemini-helium', label: 'gemini-helium', note: 'Default balanced reasoning & speed' },
-  { id: 'gemini-hydrogen', label: 'gemini-hydrogen', note: 'High-capability reasoning & coding' },
-  { id: 'gemini-3.5-pro', label: 'gemini-3.5-pro', note: 'Deep reasoning & complex problem solving' },
-  { id: 'gemini-3.5-flash', label: 'gemini-3.5-flash', note: 'Fast, capable everyday responses' },
-  { id: 'gemini-3.5-flash-lite', label: 'gemini-3.5-flash-lite', note: 'Lightweight & ultra-fast' },
+  { id: 'grok-4.7', label: 'grok-4.7', note: 'Default balanced reasoning & speed' },
+  { id: 'grok-3', label: 'grok-3', note: 'Deep reasoning & complex problem solving' },
+  { id: 'grok-3-fast', label: 'grok-3-fast', note: 'Fast, capable everyday responses' },
+  { id: 'grok-3-mini', label: 'grok-3-mini', note: 'Lightweight & ultra-fast' },
+  { id: 'grok-2-1212', label: 'grok-2-1212', note: 'Reliable fallback model' },
 ];
 
 export function SettingsView({ conversationCount, onClearAllHistory }: SettingsViewProps) {

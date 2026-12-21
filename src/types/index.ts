@@ -22,7 +22,7 @@ export const DEFAULT_USER_SETTINGS: UserSettings = {
   notificationsEnabled: true,
   sendWithEnter: true,
   autoTitleConversations: true,
-  preferredModel: 'gemini-helium',
+  preferredModel: 'grok-4.7',
   systemPrompt: '',
   voiceAutoSpeak: false,
   voiceURI: '',

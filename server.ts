@@ -9,9 +9,10 @@ import { parseDocumentBuffer } from './server/documentParser.ts';
 import {
   BASE_SYSTEM_INSTRUCTION,
   buildInteractionInput,
+  createGrokCompletion,
   getDefaultModel,
-  getGeminiClient,
   mapGeminiError,
+  streamGrokChat,
 } from './server/gemini.ts';
 import { createRateLimiter } from './server/rateLimit.ts';
 import {
@@ -120,32 +121,15 @@ export function createApp() {
     });
 
     try {
-      const ai = getGeminiClient();
+      const grokMessages: Array<{ role: 'user' | 'assistant' | 'system'; content: string }> =
+        typeof interactionInput === 'string'
+          ? [{ role: 'user', content: interactionInput }]
+          : interactionInput.map((turn) => ({
+              role: turn.type === 'model_output' ? 'assistant' : 'user',
+              content: turn.content.map((c) => c.text).join('\n'),
+            }));
+
       let activeModel = model;
-      let stream;
-      try {
-        stream = await ai.interactions.create({
-          model: activeModel,
-          input: interactionInput,
-          system_instruction: combinedSystemInstruction,
-          stream: true,
-          store: false,
-        });
-      } catch (primaryErr) {
-        const fallbackModel = getDefaultModel();
-        if (activeModel !== fallbackModel) {
-          activeModel = fallbackModel;
-          stream = await ai.interactions.create({
-            model: activeModel,
-            input: interactionInput,
-            system_instruction: combinedSystemInstruction,
-            stream: true,
-            store: false,
-          });
-        } else {
-          throw primaryErr;
-        }
-      }
 
       res.setHeader('Content-Type', 'text/event-stream; charset=utf-8');
       res.setHeader('Cache-Control', 'no-cache, no-transform');
@@ -159,14 +143,34 @@ export function createApp() {
         }
       };
 
-      writeEvent('meta', { model, startedAt });
+      writeEvent('meta', { model: activeModel, startedAt });
 
       let outputText = '';
-      for await (const event of stream) {
-        if (clientClosed) break;
-        if (event.event_type === 'step.delta' && event.delta.type === 'text' && event.delta.text) {
-          outputText += event.delta.text;
-          writeEvent('delta', { text: event.delta.text });
+      try {
+        for await (const delta of streamGrokChat({
+          model: activeModel,
+          systemInstruction: combinedSystemInstruction,
+          messages: grokMessages,
+        })) {
+          if (clientClosed) break;
+          outputText += delta;
+          writeEvent('delta', { text: delta });
+        }
+      } catch (primaryErr) {
+        const fallbackModel = getDefaultModel();
+        if (activeModel !== fallbackModel && !outputText) {
+          activeModel = fallbackModel;
+          for await (const delta of streamGrokChat({
+            model: activeModel,
+            systemInstruction: combinedSystemInstruction,
+            messages: grokMessages,
+          })) {
+            if (clientClosed) break;
+            outputText += delta;
+            writeEvent('delta', { text: delta });
+          }
+        } else {
+          throw primaryErr;
         }
       }
 
@@ -215,16 +219,14 @@ export function createApp() {
     }
 
     try {
-      const ai = getGeminiClient();
       const model = parsed.data.model || getDefaultModel();
-      const interaction = await ai.interactions.create({
+      const completionText = await createGrokCompletion({
         model,
-        input: `Write a concise 3 to 6 word title (no quotes, no trailing punctuation, no markdown) for a chat that starts with:\n\n${parsed.data.message.slice(0, 600)}`,
-        system_instruction: 'Return only a plain, concise conversation title under 50 characters.',
-        store: false,
+        systemInstruction: 'Return only a plain, concise conversation title under 50 characters.',
+        prompt: `Write a concise 3 to 6 word title (no quotes, no trailing punctuation, no markdown) for a chat that starts with:\n\n${parsed.data.message.slice(0, 600)}`,
       });
 
-      const raw = (interaction.output_text || '').trim().replace(/^["'`]+|["'`]+$/g, '').replace(/[.!?]+$/, '');
+      const raw = completionText.trim().replace(/^["'`]+|["'`]+$/g, '').replace(/[.!?]+$/, '');
       if (!raw) {
         res.status(502).json({ error: 'Unable to generate title.', code: 'EMPTY_TITLE' });
         return;

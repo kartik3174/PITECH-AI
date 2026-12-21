@@ -1,11 +1,11 @@
 import { z } from 'zod';
 
 export const ALLOWED_MODELS = [
-  'gemini-helium',
-  'gemini-hydrogen',
-  'gemini-3.5-pro',
-  'gemini-3.5-flash',
-  'gemini-3.5-flash-lite',
+  'grok-4.7',
+  'grok-3',
+  'grok-3-mini',
+  'grok-3-fast',
+  'grok-2-1212',
 ] as const;
 export type AllowedModel = (typeof ALLOWED_MODELS)[number];
 
@@ -38,7 +38,7 @@ export const titleRequestSchema = z.object({
 
 export const createConversationSchema = z.object({
   title: z.string().trim().min(1).max(160).default('New conversation'),
-  model: z.enum(ALLOWED_MODELS).default('gemini-helium'),
+  model: z.enum(ALLOWED_MODELS).default('grok-4.7'),
 });
 
 export const updateConversationSchema = z.object({
