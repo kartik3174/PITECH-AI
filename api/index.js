@@ -39146,38 +39146,38 @@ ${promptText}` : promptText;
 function mapGeminiError(error) {
   const rawMessage = error instanceof Error ? error.message : String(error);
   const statusMatch = error?.status ?? error?.statusCode;
-  if (error?.code === "GEMINI_KEY_MISSING") {
+  if (error?.code === "GEMINI_KEY_MISSING" || error?.code === "XAI_KEY_MISSING") {
     return {
       status: 503,
-      code: "GEMINI_KEY_MISSING",
-      message: "The AI service is not configured yet. Please check your Gemini API key in Settings > Secrets."
+      code: "XAI_KEY_MISSING",
+      message: "The AI service is not configured yet. Please check your XAI_API_KEY in .env or Vercel Environment Variables."
     };
   }
   if (statusMatch === 429 || rawMessage.includes("RESOURCE_EXHAUSTED") || rawMessage.includes("429")) {
     return {
       status: 429,
-      code: "GEMINI_RATE_LIMIT",
-      message: "Gemini API quota or rate limit reached. Please wait briefly or check your billing quota in Settings > Secrets."
+      code: "XAI_RATE_LIMIT",
+      message: "xAI API quota or rate limit reached. Please wait briefly or switch models."
     };
   }
-  if (statusMatch === 403 || rawMessage.includes("PERMISSION_DENIED") || rawMessage.includes("API_KEY_INVALID")) {
+  if (statusMatch === 401 || statusMatch === 403 || rawMessage.includes("PERMISSION_DENIED") || rawMessage.includes("API_KEY_INVALID")) {
     return {
       status: 403,
-      code: "GEMINI_AUTH_ERROR",
-      message: "Gemini API rejected the configured key. Please verify your API key in Settings > Secrets."
+      code: "XAI_AUTH_ERROR",
+      message: `xAI API rejected the configured key (${statusMatch || 401}). Please verify XAI_API_KEY.`
     };
   }
-  if (statusMatch === 404 || rawMessage.includes("NOT_FOUND")) {
+  if (statusMatch === 400 || statusMatch === 404 || rawMessage.includes("NOT_FOUND")) {
     return {
       status: 404,
-      code: "GEMINI_MODEL_NOT_FOUND",
-      message: "The requested Gemini model is unavailable. Switch to gemini-helium in Settings."
+      code: "XAI_MODEL_NOT_FOUND",
+      message: `xAI model error (${statusMatch || 404}): ${rawMessage.slice(0, 180)}`
     };
   }
   return {
     status: 502,
-    code: "GEMINI_UPSTREAM_ERROR",
-    message: "Unable to reach Gemini right now. Please try again in a moment."
+    code: "XAI_UPSTREAM_ERROR",
+    message: `Unable to reach xAI Grok (${statusMatch || "network"}): ${rawMessage.slice(0, 180)}`
   };
 }
 
