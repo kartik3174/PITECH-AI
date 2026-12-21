@@ -39226,7 +39226,7 @@ var PROVIDER_CONFIGS = {
   gemini: {
     id: "gemini",
     label: "Google Gemini",
-    defaultModel: process.env.GEMINI_MODEL?.trim() || "gemini-2.5-flash",
+    defaultModel: process.env.GEMINI_MODEL?.trim() || "gemini-helium",
     supportedTasks: ["general", "image", "coding", "reasoning", "research"],
     supportsStreaming: true,
     supportsVision: true,
