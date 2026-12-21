@@ -39377,7 +39377,7 @@ ${parsed.data.message.slice(0, 600)}`,
       const verifiedType = verifyFileMagicBytes(file.buffer, safeName);
       if (!verifiedType) {
         res.status(400).json({
-          error: "Unsupported or invalid file content. Only valid PDF, TXT, and DOCX documents are accepted.",
+          error: "Unsupported or invalid file content.",
           code: "INVALID_FILE_TYPE"
         });
         return;
