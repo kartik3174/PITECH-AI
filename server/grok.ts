@@ -115,24 +115,6 @@ export async function createGrokCompletion(params: {
   return data.choices?.[0]?.message?.content?.trim() || '';
 }
 
-export function getGeminiClient(): GoogleGenAI {
-  const apiKey = process.env.GEMINI_API_KEY?.trim();
-  if (!apiKey) {
-    const err = new Error('GEMINI_API_KEY is not configured on the server.');
-    (err as Error & { statusCode?: number; code?: string }).statusCode = 503;
-    (err as Error & { statusCode?: number; code?: string }).code = 'GEMINI_KEY_MISSING';
-    throw err;
-  }
-  if (!cachedClient || cachedKey !== apiKey) {
-    cachedClient = new GoogleGenAI({
-      apiKey,
-      httpOptions: { headers: { 'User-Agent': 'aistudio-build' } },
-    });
-    cachedKey = apiKey;
-  }
-  return cachedClient;
-}
-
 export const BASE_SYSTEM_INSTRUCTION = `You are PITECH AI, a precise, helpful, and security-conscious engineering and knowledge assistant developed for PITECHPEDIA.
 - Provide clear, structured Markdown answers with fenced code blocks specifying the language when sharing code.
 - Be accurate and concise. Never invent facts, test results, credentials, or API outputs.
