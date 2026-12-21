@@ -12,8 +12,12 @@ import {
   createGrokCompletion,
   getDefaultModel,
   mapGeminiError,
-  streamGrokChat,
+  streamProviderChat,
 } from './server/grok.ts';
+import { resolveModelRoute } from './src/lib/ai/model-router.ts';
+import { getFallbackCandidates } from './src/lib/ai/fallback-manager.ts';
+import { recordUsage } from './src/lib/ai/usage-tracker.ts';
+import type { ModelSelectionMode } from './src/lib/ai/providers.ts';
 import { createRateLimiter } from './server/rateLimit.ts';
 import {
   ALLOWED_MODELS,
@@ -129,7 +133,23 @@ export function createApp() {
               content: turn.content.map((c) => c.text).join('\n'),
             }));
 
-      let activeModel = model;
+      const requestedSelection = (['auto', 'gemini', 'grok', 'deepseek', 'ollama'].includes(model)
+        ? model
+        : 'auto') as ModelSelectionMode;
+
+      const hasImageAttachment = (documents || []).some((d) =>
+        ['jpg', 'jpeg', 'png', 'webp', 'gif'].includes(d.fileType.toLowerCase())
+      );
+
+      const route = resolveModelRoute({
+        message,
+        requestedSelection,
+        hasImageAttachment,
+      });
+
+      let activeProvider = route.provider;
+      let activeModel = route.model;
+      let fallbackUsed = false;
 
       res.setHeader('Content-Type', 'text/event-stream; charset=utf-8');
       res.setHeader('Cache-Control', 'no-cache, no-transform');
@@ -143,11 +163,18 @@ export function createApp() {
         }
       };
 
-      writeEvent('meta', { model: activeModel, startedAt });
+      writeEvent('meta', {
+        provider: activeProvider,
+        model: activeModel,
+        taskType: route.taskType,
+        reason: route.reason,
+        startedAt,
+      });
 
       let outputText = '';
       try {
-        for await (const delta of streamGrokChat({
+        for await (const delta of streamProviderChat({
+          provider: activeProvider,
           model: activeModel,
           systemInstruction: combinedSystemInstruction,
           messages: grokMessages,
@@ -157,22 +184,44 @@ export function createApp() {
           writeEvent('delta', { text: delta });
         }
       } catch (primaryErr) {
-        const fallbackModel = getDefaultModel();
-        if (activeModel !== fallbackModel && !outputText) {
-          activeModel = fallbackModel;
-          for await (const delta of streamGrokChat({
-            model: activeModel,
-            systemInstruction: combinedSystemInstruction,
-            messages: grokMessages,
-          })) {
-            if (clientClosed) break;
-            outputText += delta;
-            writeEvent('delta', { text: delta });
+        const fallbacks = getFallbackCandidates(activeProvider, route.taskType, requestedSelection === 'auto');
+        let succeeded = false;
+        for (const fb of fallbacks) {
+          if (outputText) break;
+          try {
+            activeProvider = fb.provider;
+            activeModel = fb.model;
+            fallbackUsed = true;
+            for await (const delta of streamProviderChat({
+              provider: activeProvider,
+              model: activeModel,
+              systemInstruction: combinedSystemInstruction,
+              messages: grokMessages,
+            })) {
+              if (clientClosed) break;
+              outputText += delta;
+              writeEvent('delta', { text: delta });
+            }
+            succeeded = true;
+            break;
+          } catch {
+            // Try next fallback candidate
           }
-        } else {
+        }
+        if (!succeeded) {
           throw primaryErr;
         }
       }
+
+      const latencyMs = Date.now() - startedAt;
+      recordUsage({
+        provider: activeProvider,
+        model: activeModel,
+        taskType: route.taskType,
+        latencyMs,
+        fallbackUsed,
+        timestamp: new Date().toISOString(),
+      });
 
       if (!clientClosed) {
         const promptInputText =

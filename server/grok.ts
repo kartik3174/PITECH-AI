@@ -1,4 +1,5 @@
 import { ALLOWED_MODELS, type AllowedModel } from './validation.ts';
+import type { AIProviderId } from '../src/lib/ai/providers.ts';
 
 export function getDefaultModel(): AllowedModel {
   const configured = process.env.XAI_MODEL?.trim() || process.env.GEMINI_MODEL?.trim();
@@ -113,6 +114,122 @@ export async function createGrokCompletion(params: {
     choices?: Array<{ message?: { content?: string } }>;
   };
   return data.choices?.[0]?.message?.content?.trim() || '';
+}
+
+async function* streamOpenAICompatible(params: {
+  baseUrl: string;
+  apiKey?: string;
+  model: string;
+  systemInstruction: string;
+  messages: Array<{ role: 'user' | 'assistant' | 'system'; content: string }>;
+  signal?: AbortSignal;
+}): AsyncGenerator<string> {
+  const headers: Record<string, string> = { 'Content-Type': 'application/json' };
+  if (params.apiKey) headers.Authorization = `Bearer ${params.apiKey}`;
+
+  const response = await fetch(`${params.baseUrl.replace(/\/+$/, '')}/chat/completions`, {
+    method: 'POST',
+    headers,
+    body: JSON.stringify({
+      model: params.model,
+      stream: true,
+      messages: [
+        { role: 'system', content: params.systemInstruction },
+        ...params.messages,
+      ],
+    }),
+    signal: params.signal,
+  });
+
+  if (!response.ok || !response.body) {
+    const errText = await response.text().catch(() => '');
+    const err = new Error(errText || `Provider API request failed (${response.status})`);
+    (err as Error & { status?: number }).status = response.status;
+    throw err;
+  }
+
+  const reader = response.body.getReader();
+  const decoder = new TextDecoder();
+  let buffer = '';
+
+  while (true) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    buffer += decoder.decode(value, { stream: true });
+    const lines = buffer.split('\n');
+    buffer = lines.pop() ?? '';
+
+    for (const rawLine of lines) {
+      const line = rawLine.trim();
+      if (!line.startsWith('data:')) continue;
+      const payload = line.slice(5).trim();
+      if (!payload || payload === '[DONE]') continue;
+      try {
+        const parsed = JSON.parse(payload) as {
+          choices?: Array<{ delta?: { content?: string } }>;
+        };
+        const delta = parsed.choices?.[0]?.delta?.content;
+        if (delta) yield delta;
+      } catch {
+        // Ignore malformed SSE chunk
+      }
+    }
+  }
+}
+
+export async function* streamProviderChat(params: {
+  provider: AIProviderId;
+  model: string;
+  systemInstruction: string;
+  messages: Array<{ role: 'user' | 'assistant' | 'system'; content: string }>;
+  signal?: AbortSignal;
+}): AsyncGenerator<string> {
+  if (params.provider === 'gemini') {
+    const apiKey = process.env.GEMINI_API_KEY?.trim();
+    if (!apiKey) {
+      const err = new Error('GEMINI_API_KEY is not configured.');
+      (err as Error & { status?: number; code?: string }).status = 503;
+      (err as Error & { status?: number; code?: string }).code = 'GEMINI_KEY_MISSING';
+      throw err;
+    }
+    const { GoogleGenAI } = await import('@google/genai');
+    const ai = new GoogleGenAI({ apiKey });
+    const contents = params.messages.map((m) => ({
+      role: m.role === 'assistant' ? 'model' : 'user',
+      parts: [{ text: m.content }],
+    }));
+    const stream = await ai.models.generateContentStream({
+      model: params.model,
+      contents,
+      config: { systemInstruction: params.systemInstruction },
+    });
+    for await (const chunk of stream) {
+      if (chunk.text) yield chunk.text;
+    }
+    return;
+  }
+
+  if (params.provider === 'grok') {
+    const { apiKey, baseUrl } = getXaiConfig();
+    yield* streamOpenAICompatible({ ...params, baseUrl, apiKey });
+    return;
+  }
+
+  if (params.provider === 'deepseek') {
+    const apiKey = process.env.DEEPSEEK_API_KEY?.trim();
+    if (!apiKey) {
+      const err = new Error('DEEPSEEK_API_KEY is not configured.');
+      (err as Error & { status?: number; code?: string }).status = 503;
+      (err as Error & { status?: number; code?: string }).code = 'DEEPSEEK_KEY_MISSING';
+      throw err;
+    }
+    const baseUrl = process.env.DEEPSEEK_BASE_URL?.trim() || 'https://api.deepseek.com/v1';
+    yield* streamOpenAICompatible({ ...params, baseUrl, apiKey });
+    return;
+  }
+
+  const ollamaBase = process.env.OLLAMA_BASE_URL?.trim() || 'http://127.0.0.1:11434/v1';
+  yield* streamOpenAICompatible({ ...params, baseUrl: ollamaBase });
 }
 
 export const BASE_SYSTEM_INSTRUCTION = `You are PITECH AI, a precise, helpful, and security-conscious engineering and knowledge assistant developed for PITECHPEDIA.

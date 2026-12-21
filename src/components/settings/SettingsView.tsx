@@ -14,11 +14,11 @@ interface SettingsViewProps {
 }
 
 const MODELS = [
-  { id: 'grok-4.7', label: 'grok-4.7', note: 'Default balanced reasoning & speed' },
-  { id: 'grok-3', label: 'grok-3', note: 'Deep reasoning & complex problem solving' },
-  { id: 'grok-3-fast', label: 'grok-3-fast', note: 'Fast, capable everyday responses' },
-  { id: 'grok-3-mini', label: 'grok-3-mini', note: 'Lightweight & ultra-fast' },
-  { id: 'grok-2-1212', label: 'grok-2-1212', note: 'Reliable fallback model' },
+  { id: 'auto', label: 'Auto (Intelligent Router)', note: 'Automatically picks the best provider for each task' },
+  { id: 'gemini', label: 'Google Gemini', note: 'General conversation & image understanding' },
+  { id: 'grok', label: 'xAI Grok', note: 'Research & real-time knowledge' },
+  { id: 'deepseek', label: 'DeepSeek', note: 'Coding, debugging & complex reasoning' },
+  { id: 'ollama', label: 'Ollama (Local)', note: 'Private & offline local models' },
 ];
 
 export function SettingsView({ conversationCount, onClearAllHistory }: SettingsViewProps) {
