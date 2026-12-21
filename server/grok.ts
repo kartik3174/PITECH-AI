@@ -1,4 +1,3 @@
-import { GoogleGenAI } from '@google/genai';
 import { ALLOWED_MODELS, type AllowedModel } from './validation.ts';
 
 let cachedClient: GoogleGenAI | null = null;

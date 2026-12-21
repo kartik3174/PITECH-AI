@@ -213,7 +213,7 @@ export function SettingsView({ conversationCount, onClearAllHistory }: SettingsV
 
           <div>
             <label htmlFor="set-model" className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1.5">
-              Default Gemini model
+              Default Grok model
             </label>
             <select
               id="set-model"

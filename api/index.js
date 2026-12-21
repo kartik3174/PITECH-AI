@@ -38916,9 +38916,6 @@ async function parseDocumentBuffer(buffer, fileType) {
   };
 }
 
-// server/gemini.ts
-var import_genai = require("@google/genai");
-
 // server/validation.ts
 var import_zod = require("zod");
 var ALLOWED_MODELS = [
@@ -39001,7 +38998,7 @@ function estimateTokens(text) {
   return Math.max(1, Math.ceil(text.length / 4));
 }
 
-// server/gemini.ts
+// server/grok.ts
 function getDefaultModel() {
   const configured = process.env.XAI_MODEL?.trim() || process.env.GEMINI_MODEL?.trim();
   if (configured && ALLOWED_MODELS.includes(configured)) {

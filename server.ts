@@ -13,7 +13,7 @@ import {
   getDefaultModel,
   mapGeminiError,
   streamGrokChat,
-} from './server/gemini.ts';
+} from './server/grok.ts';
 import { createRateLimiter } from './server/rateLimit.ts';
 import {
   ALLOWED_MODELS,
