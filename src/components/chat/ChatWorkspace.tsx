@@ -599,16 +599,6 @@ export function ChatWorkspace({
                     <span className="font-medium text-slate-700 dark:text-slate-300">
                       {isUser ? 'You' : 'PITECH AI'}
                     </span>
-                    {!isUser && msg.model && (
-                      <>
-                        <span aria-hidden="true">·</span>
-                        <span className="font-mono">{msg.model}</span>
-                      </>
-                    )}
-                    <span aria-hidden="true">·</span>
-                    <span className="font-mono tabular-nums">
-                      {formatTimestamp(msg.createdAt)}
-                    </span>
                   </div>
 
                   {isUser ? (
