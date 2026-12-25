@@ -125,16 +125,11 @@ export function ChatWorkspace({
   const scrollEndRef = useRef<HTMLDivElement | null>(null);
   const abortRef = useRef<AbortController | null>(null);
 
-  const PROVIDER_OPTIONS = ['auto', 'gemini', 'grok', 'deepseek', 'ollama'];
-  const resolveModel = (m?: string) => (m && PROVIDER_OPTIONS.includes(m) ? m : 'auto');
-
-  const [selectedModel, setSelectedModel] = useState<string>(
-    resolveModel(activeConversation?.model || settings.preferredModel)
-  );
+  const [selectedModel, setSelectedModel] = useState<string>('groq');
 
   useEffect(() => {
-    setSelectedModel(resolveModel(activeConversation?.model || settings.preferredModel));
-  }, [activeConversation?.id, activeConversation?.model, settings.preferredModel]);
+    setSelectedModel('groq');
+  }, [activeConversation?.id]);
 
   const activeModel = selectedModel;
 
@@ -511,11 +506,7 @@ export function ChatWorkspace({
               disabled={isStreaming}
               className="rounded-md border border-slate-200 dark:border-slate-700/80 bg-slate-50 dark:bg-slate-900 px-2 py-1 font-mono text-[11px] text-slate-700 dark:text-slate-300 focus:border-blue-500 focus:outline-none cursor-pointer disabled:opacity-50"
             >
-              <option value="auto">Auto (Intelligent Router)</option>
-              <option value="gemini">Google Gemini</option>
-              <option value="grok">xAI Grok</option>
-              <option value="deepseek">DeepSeek</option>
-              <option value="ollama">Ollama (Local)</option>
+              <option value="groq">GroqCloud (GROQ_MODEL)</option>
             </select>
             {confirmClear ? (
               <div className="flex items-center gap-1.5">

@@ -14,11 +14,7 @@ interface SettingsViewProps {
 }
 
 const MODELS = [
-  { id: 'auto', label: 'Auto (Intelligent Router)', note: 'Automatically picks the best provider for each task' },
-  { id: 'gemini', label: 'Google Gemini', note: 'General conversation & image understanding' },
-  { id: 'grok', label: 'xAI Grok', note: 'Research & real-time knowledge' },
-  { id: 'deepseek', label: 'DeepSeek', note: 'Coding, debugging & complex reasoning' },
-  { id: 'ollama', label: 'Ollama (Local)', note: 'Private & offline local models' },
+  { id: 'groq', label: 'GroqCloud (Configured GROQ_MODEL)', note: 'Server-configured GroqCloud model' },
 ];
 
 export function SettingsView({ conversationCount, onClearAllHistory }: SettingsViewProps) {
@@ -213,7 +209,7 @@ export function SettingsView({ conversationCount, onClearAllHistory }: SettingsV
 
           <div>
             <label htmlFor="set-model" className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1.5">
-              Default Grok model
+              Default GroqCloud model
             </label>
             <select
               id="set-model"

@@ -8,16 +8,12 @@ import { requireAuth } from './server/auth.ts';
 import { parseDocumentBuffer } from './server/documentParser.ts';
 import {
   BASE_SYSTEM_INSTRUCTION,
-  buildInteractionInput,
-  createGrokCompletion,
+  buildGroqMessages,
+  createGroqCompletion,
   getDefaultModel,
-  mapGeminiError,
-  streamProviderChat,
-} from './server/grok.ts';
-import { resolveModelRoute } from './src/lib/ai/model-router.ts';
-import { getFallbackCandidates } from './src/lib/ai/fallback-manager.ts';
-import { recordUsage } from './src/lib/ai/usage-tracker.ts';
-import type { ModelSelectionMode } from './src/lib/ai/providers.ts';
+  mapGroqError,
+  streamGroqChat,
+} from './server/groq.ts';
 import { createRateLimiter } from './server/rateLimit.ts';
 import {
   ALLOWED_MODELS,
@@ -114,7 +110,7 @@ export function createApp() {
       ? `${BASE_SYSTEM_INSTRUCTION}\n\nAdditional user preferences:\n${systemPrompt.trim()}`
       : BASE_SYSTEM_INSTRUCTION;
 
-    const interactionInput = buildInteractionInput(history, message, documents, mode);
+    const grokMessages = buildGroqMessages(history, message, documents, mode);
 
     // AbortController cancels upstream generation cleanly when client disconnects
     let clientClosed = false;
@@ -125,31 +121,7 @@ export function createApp() {
     });
 
     try {
-      const grokMessages: Array<{ role: 'user' | 'assistant' | 'system'; content: string }> =
-        typeof interactionInput === 'string'
-          ? [{ role: 'user', content: interactionInput }]
-          : interactionInput.map((turn) => ({
-              role: turn.type === 'model_output' ? 'assistant' : 'user',
-              content: turn.content.map((c) => c.text).join('\n'),
-            }));
-
-      const requestedSelection = (['auto', 'gemini', 'grok', 'deepseek', 'ollama'].includes(model)
-        ? model
-        : 'auto') as ModelSelectionMode;
-
-      const hasImageAttachment = (documents || []).some((d) =>
-        ['jpg', 'jpeg', 'png', 'webp', 'gif'].includes(d.fileType.toLowerCase())
-      );
-
-      const route = resolveModelRoute({
-        message,
-        requestedSelection,
-        hasImageAttachment,
-      });
-
-      let activeProvider = route.provider;
-      let activeModel = route.model;
-      let fallbackUsed = false;
+      const activeModel = getDefaultModel();
 
       res.setHeader('Content-Type', 'text/event-stream; charset=utf-8');
       res.setHeader('Cache-Control', 'no-cache, no-transform');
@@ -164,68 +136,24 @@ export function createApp() {
       };
 
       writeEvent('meta', {
-        provider: activeProvider,
+        provider: 'groq',
         model: activeModel,
-        taskType: route.taskType,
-        reason: route.reason,
         startedAt,
       });
 
       let outputText = '';
-      try {
-        for await (const delta of streamProviderChat({
-          provider: activeProvider,
-          model: activeModel,
-          systemInstruction: combinedSystemInstruction,
-          messages: grokMessages,
-        })) {
-          if (clientClosed) break;
-          outputText += delta;
-          writeEvent('delta', { text: delta });
-        }
-      } catch (primaryErr) {
-        const fallbacks = getFallbackCandidates(activeProvider, route.taskType, requestedSelection === 'auto');
-        let succeeded = false;
-        for (const fb of fallbacks) {
-          if (outputText) break;
-          try {
-            activeProvider = fb.provider;
-            activeModel = fb.model;
-            fallbackUsed = true;
-            for await (const delta of streamProviderChat({
-              provider: activeProvider,
-              model: activeModel,
-              systemInstruction: combinedSystemInstruction,
-              messages: grokMessages,
-            })) {
-              if (clientClosed) break;
-              outputText += delta;
-              writeEvent('delta', { text: delta });
-            }
-            succeeded = true;
-            break;
-          } catch {
-            // Try next fallback candidate
-          }
-        }
-        if (!succeeded) {
-          throw primaryErr;
-        }
+      for await (const delta of streamGroqChat({
+        model: activeModel,
+        systemInstruction: combinedSystemInstruction,
+        messages: grokMessages,
+      })) {
+        if (clientClosed) break;
+        outputText += delta;
+        writeEvent('delta', { text: delta });
       }
 
-      const latencyMs = Date.now() - startedAt;
-      recordUsage({
-        provider: activeProvider,
-        model: activeModel,
-        taskType: route.taskType,
-        latencyMs,
-        fallbackUsed,
-        timestamp: new Date().toISOString(),
-      });
-
       if (!clientClosed) {
-        const promptInputText =
-          typeof interactionInput === 'string' ? interactionInput : JSON.stringify(interactionInput);
+        const promptInputText = JSON.stringify(grokMessages);
         const promptTokens = estimateTokens(promptInputText);
         const completionTokens = estimateTokens(outputText);
         writeEvent('done', {
@@ -238,7 +166,7 @@ export function createApp() {
         res.end();
       }
     } catch (error) {
-      const mapped = mapGeminiError(error);
+      const mapped = mapGroqError(error);
       if (!res.headersSent) {
         res.status(mapped.status).json({
           error: mapped.message,
@@ -268,8 +196,8 @@ export function createApp() {
     }
 
     try {
-      const model = parsed.data.model || getDefaultModel();
-      const completionText = await createGrokCompletion({
+      const model = getDefaultModel();
+      const completionText = await createGroqCompletion({
         model,
         systemInstruction: 'Return only a plain, concise conversation title under 50 characters.',
         prompt: `Write a concise 3 to 6 word title (no quotes, no trailing punctuation, no markdown) for a chat that starts with:\n\n${parsed.data.message.slice(0, 600)}`,
@@ -283,7 +211,7 @@ export function createApp() {
 
       res.json({ title: raw.slice(0, 80) });
     } catch (error) {
-      const mapped = mapGeminiError(error);
+      const mapped = mapGroqError(error);
       res.status(mapped.status).json({ error: mapped.message, code: mapped.code });
     }
   });

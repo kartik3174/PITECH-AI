@@ -100,7 +100,7 @@ export async function streamChatCompletion(params: StreamChatParams): Promise<St
 
     if (eventName === 'meta' && params.onMeta) {
       params.onMeta({
-        model: String(parsed.model ?? 'grok-4.7'),
+        model: String(parsed.model ?? 'groq'),
         startedAt: Number(parsed.startedAt ?? Date.now()),
       });
     } else if (eventName === 'delta' && typeof parsed.text === 'string') {
@@ -109,7 +109,7 @@ export async function streamChatCompletion(params: StreamChatParams): Promise<St
       throw new Error(String(parsed.error ?? 'Gemini streaming error occurred.'));
     } else if (eventName === 'done') {
       donePayload = {
-        model: String(parsed.model ?? 'grok-4.7'),
+        model: String(parsed.model ?? 'groq'),
         latencyMs: Number(parsed.latencyMs ?? 0),
         promptTokens: Number(parsed.promptTokens ?? 0),
         completionTokens: Number(parsed.completionTokens ?? 0),
@@ -137,7 +137,7 @@ export async function streamChatCompletion(params: StreamChatParams): Promise<St
 
   return (
     donePayload ?? {
-      model: params.model ?? 'grok-4.7',
+      model: params.model ?? 'groq',
       latencyMs: 0,
       promptTokens: 0,
       completionTokens: 0,

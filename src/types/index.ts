@@ -22,7 +22,7 @@ export const DEFAULT_USER_SETTINGS: UserSettings = {
   notificationsEnabled: true,
   sendWithEnter: true,
   autoTitleConversations: true,
-  preferredModel: 'grok-4.7',
+  preferredModel: 'groq',
   systemPrompt: '',
   voiceAutoSpeak: false,
   voiceURI: '',
