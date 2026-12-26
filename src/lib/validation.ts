@@ -67,6 +67,10 @@ export const profileFormSchema = z.object({
 export function validateUploadFile(file: File): string | null {
   if (!file) return 'Select a file to upload.';
   if (file.size === 0) return 'The selected file is empty.';
+  const extension = file.name.toLowerCase().slice(file.name.lastIndexOf('.'));
+  if (!ALLOWED_UPLOAD_EXTENSIONS.includes(extension)) {
+    return 'Only PDF, TXT, and DOCX files are supported.';
+  }
   if (file.size > MAX_UPLOAD_BYTES) {
     return 'File exceeds the 30 MB upload limit.';
   }
