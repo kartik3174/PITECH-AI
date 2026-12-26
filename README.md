@@ -1,257 +1,301 @@
-Act as a Senior Technical Documentation Engineer and Open-Source Project Maintainer.
+# PITECH-AI
 
-Create a comprehensive, professional, visually attractive GitHub README.md for my internship project developed under PITECHPEDIA (OPC) Private Limited.
+**An AI-powered conversational assistant for learning, programming guidance, document assistance, and software-testing support.**
 
-# PROJECT INFORMATION
+PITECH-AI is a full-stack web application with a React and TypeScript interface, an Express API, Firebase Authentication, and GroqCloud-powered chat generation.
 
-Project Name: PITECH AI – Intelligent AI Chatbot
+> **Provider configuration:** The application source currently contains a GroqCloud integration. Keep the Groq API key in a server-side environment file; never commit real credentials.
 
-Organization: PITECHPEDIA (OPC) Private Limited
+## Contents
 
-Internship Program: Software Testing & QA Internship Program
+- [Overview](#overview)
+- [Current architecture](#current-architecture)
+- [Features reflected in the codebase](#features-reflected-in-the-codebase)
+- [Technology stack](#technology-stack)
+- [Repository structure](#repository-structure)
+- [Prerequisites](#prerequisites)
+- [Local setup](#local-setup)
+- [Environment variables](#environment-variables)
+- [API endpoints](#api-endpoints)
+- [Authentication and data persistence](#authentication-and-data-persistence)
+- [Document handling](#document-handling)
+- [Quality checks](#quality-checks)
+- [Deployment notes](#deployment-notes)
+- [Security notes](#security-notes)
+- [Current implementation notes](#current-implementation-notes)
+- [Internship context](#internship-context)
+- [License](#license)
 
-Internship Role: Software Testing & QA Intern
+## Overview
 
-Internship Duration: 21 December 2026 – 10 January 2027
+PITECH-AI is intended to provide an interactive assistant experience for interns and developers. Users can ask technical questions, work through programming concepts, request help with software-testing scenarios, and use document-related chat modes.
 
-Project Category: Artificial Intelligence / Full-Stack Web Development
+The repository includes a browser-based React application, a Node.js/Express server, Firebase client authentication, Firestore-oriented conversation synchronization, document text extraction, and a server-side GroqCloud integration.
 
-Project Description:
+## Current architecture
 
-PITECH AI is an advanced AI-powered conversational web application that uses Google's Gemini API to provide intelligent responses, maintain conversational context, and support multiple productivity features through a modern and responsive interface.
+```mermaid
+flowchart TD
+    U[User] --> UI[React + TypeScript UI]
+    UI -->|Firebase ID token| API[Express API]
+    API --> AUTH[Firebase Admin token verification]
+    AUTH --> CHAT[Chat and document routes]
+    CHAT --> GROQ[GroqCloud API]
+    GROQ -->|streamed response| API
+    API --> UI
+    UI <--> FIRESTORE[Cloud Firestore via Firebase client SDK]
+```
 
-The application is designed to provide users with an interactive AI assistant experience, including conversation management, document intelligence, voice interaction, and secure authentication.
+The chat endpoint streams server-generated responses using Server-Sent Events (SSE). The frontend consumes the stream and updates the conversation interface. Conversation persistence is handled by the Firebase client-side integration and Firestore security rules in this project.
 
-# TECHNOLOGY STACK
+## Features reflected in the codebase
 
-Document the actual technologies used in the implementation, including:
+The repository contains implementation for the following areas:
 
-- Next.js
-- React
-- TypeScript
-- Tailwind CSS
-- shadcn/ui
-- Google Gemini API
-- @google/genai
-- Firebase Authentication
-- Cloud Firestore
-- Firebase Storage
-- Zod
-- Vitest
-- React Testing Library
-- Playwright
-- Postman
-- Vercel
-- GitHub
+- Chat workspace with streamed assistant responses.
+- Firebase Authentication integration and server-side ID-token verification.
+- Firestore conversation hooks and security rules.
+- Conversation title generation through the configured Groq model.
+- Document upload and text extraction for supported PDF, TXT, and DOCX files.
+- Document-aware chat modes, including summarization and question answering.
+- Request validation, rate limiting, and upload size/type checks.
+- Markdown and code response rendering.
+- Theme, toast, and authentication contexts.
+- Unit/component tests using Vitest and React Testing Library.
 
-Only list technologies that are actually implemented in the project.
+Feature behaviour should be verified in the running application and deployed environment before being described as production-ready.
 
-# README STRUCTURE
+## Technology stack
 
-Create the README with the following sections:
+| Area | Technologies present in the repository |
+|---|---|
+| Frontend | React, TypeScript, Vite |
+| Styling | Tailwind CSS |
+| Backend | Node.js, Express, TypeScript |
+| LLM inference | GroqCloud API via `groq-sdk` |
+| Authentication | Firebase Authentication, Firebase Admin |
+| Conversation data | Cloud Firestore |
+| Validation | Zod |
+| Document processing | `pdf-parse`, Mammoth |
+| Upload handling | Multer |
+| Testing | Vitest, React Testing Library, jsdom |
+| Code quality | TypeScript, ESLint |
+| Deployment configuration | Vercel configuration is present |
 
-1. Project Title
-   - PITECH AI branding
-   - Professional project tagline
-   - Relevant technology badges
+The project uses Vite, not Next.js, according to the current root `package.json` and `vite.config.ts`.
 
-2. Overview
-   - Introduction to PITECH AI
-   - Project purpose
-   - Problem statement
-   - Project objectives
+## Repository structure
 
-3. Internship Information
-   - Organization: PITECHPEDIA
-   - Internship role
-   - Internship program
-   - Project contribution and learning objectives
+```text
+.
+├── api/
+│   └── index.js
+├── docs/
+│   └── qa/
+│       └── TEST_PLAN.md
+├── server/
+│   ├── auth.ts
+│   ├── documentParser.ts
+│   ├── groq.ts
+│   ├── rateLimit.ts
+│   ├── validation.ts
+│   └── vercel-entry.ts
+├── src/
+│   ├── components/
+│   │   ├── admin/
+│   │   ├── auth/
+│   │   ├── chat/
+│   │   ├── layout/
+│   │   ├── settings/
+│   │   └── ui/
+│   ├── context/
+│   ├── hooks/
+│   ├── lib/
+│   └── types/
+├── tests/
+├── .env.example
+├── firestore.rules
+├── storage.rules
+├── package.json
+├── server.ts
+├── vite.config.ts
+└── vitest.config.ts
+```
 
-4. Key Features
-   - AI-powered conversations
-   - Gemini API integration
-   - Context-aware responses
-   - Streaming responses
-   - User authentication
-   - Persistent conversation history
-   - New conversation creation
-   - Rename and delete conversations
-   - Document upload and analysis
-   - Voice input and text-to-speech
-   - Markdown and code rendering
-   - Dark and light themes
-   - Responsive user interface
-   - Error handling and security
+## Prerequisites
 
-   Only mark features as available when they are implemented and tested.
+- Node.js 22.x (the root package declares Node 22).
+- npm.
+- A Firebase project with Authentication and Firestore configured.
+- A GroqCloud account and API key.
+- Git.
 
-5. Screenshots and Application Preview
-   - Create organized screenshot placeholders.
-   - Include login screen, dashboard, chat interface, document upload, and settings.
-   - Use actual project screenshot paths if available.
-   - Do not invent screenshot URLs.
+## Local setup
 
-6. Technology Stack
-   - Explain frontend, backend, AI, database, testing, and deployment technologies.
+1. Clone the repository:
 
-7. System Architecture
-   - Explain the frontend-to-backend-to-Gemini workflow.
-   - Explain Firebase Authentication and Firestore integration.
-   - Include a Mermaid architecture diagram.
+   ```bash
+   git clone https://github.com/kartik3174/PITECH-AI.git
+   cd PITECH-AI
+   ```
 
-8. Project Folder Structure
-   - Document the actual source directory structure.
-   - Explain important folders and files.
+2. Install dependencies:
 
-9. Installation and Setup
-   - Explain prerequisites.
-   - Clone the GitHub repository.
-   - Install dependencies.
-   - Configure environment variables.
-   - Start the development server.
+   ```bash
+   npm install
+   ```
 
-10. Environment Variables
-    Include a .env.example section with:
-    GEMINI_API_KEY=
-    GEMINI_MODEL=
-    NEXT_PUBLIC_FIREBASE_API_KEY=
-    NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN=
-    NEXT_PUBLIC_FIREBASE_PROJECT_ID=
-    NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET=
-    NEXT_PUBLIC_FIREBASE_APP_ID=
-    FIREBASE_ADMIN_CLIENT_EMAIL=
-    FIREBASE_ADMIN_PRIVATE_KEY=
+3. Create a local environment file:
 
-    Explain how to obtain and configure the required credentials.
+   **Windows PowerShell**
+   ```powershell
+   Copy-Item .env.example .env
+   ```
 
-    Never include actual API keys, passwords, private keys, or credentials.
+   **macOS / Linux**
+   ```bash
+   cp .env.example .env
+   ```
 
-11. Application Workflow
-    - User registration and login.
-    - Creating a conversation.
-    - Sending messages.
-    - Gemini response generation.
-    - Saving conversation history.
-    - Document processing.
-    - Voice interaction.
+4. Add the required values to `.env`. Do not commit this file.
 
-12. API Documentation
-    - List implemented API endpoints.
-    - Explain HTTP methods.
-    - Explain request and response formats.
-    - Document authentication requirements.
-    - Include example API requests where appropriate.
+5. Start the development server:
 
-13. Database Architecture
-    - Explain Firestore collections.
-    - Describe user profiles, conversations, messages, and file metadata.
-    - Explain data ownership and security rules.
+   ```bash
+   npm run dev
+   ```
 
-14. Software Testing and Quality Assurance
-    - Unit testing.
-    - Integration testing.
-    - API testing.
-    - End-to-end testing.
-    - Authentication testing.
-    - Security testing.
-    - Bug tracking.
-    - Test case documentation.
+The server script starts the Express API and mounts Vite middleware in development. The default port is 3000 unless `PORT` is set.
 
-15. Running Tests
-    Include the actual available test commands from package.json.
-    Explain how to run unit tests, end-to-end tests, linting, and production builds.
+## Environment variables
 
-16. Security Implementation
-    - API key protection.
-    - Authentication verification.
-    - Firestore access rules.
-    - File validation.
-    - Input validation.
-    - Role-based access control.
-    - Rate limiting.
+The committed `.env.example` provides the GroqCloud and application URL placeholders:
 
-17. Deployment
-    - Explain deployment using Vercel.
-    - Configure production environment variables.
-    - Connect GitHub.
-    - Verify deployment.
+| Variable | Purpose |
+|---|---|
+| `GROQ_API_KEY` | Secret GroqCloud API key; server-side only |
+| `GROQ_BASE_URL` | Groq API base URL |
+| `GROQ_MODEL` | Model ID available to the GroqCloud project |
+| `APP_URL` | Application URL used by deployment/configuration |
 
-18. Future Enhancements
-    - Multiple AI model providers.
-    - Advanced RAG architecture.
-    - Multilingual conversations.
-    - More document formats.
-    - Advanced analytics.
-    - Additional integrations.
+Example (replace the placeholder with your own key locally):
 
-19. Challenges and Learning Outcomes
-    - AI API integration.
-    - Full-stack development.
-    - Database management.
-    - Authentication and security.
-    - Software testing.
-    - Debugging and deployment.
+```env
+GROQ_API_KEY="YOUR_GROQ_API_KEY"
+GROQ_BASE_URL="https://api.groq.com/openai/v1"
+GROQ_MODEL="openai/gpt-oss-20b"
+APP_URL="http://localhost:3000"
+```
 
-20. Contribution Guidelines
+The model ID must be enabled and available for the GroqCloud account. The server reads the API key from its environment; do not use a `VITE_` or other browser-exposed prefix for the secret.
 
-21. License
-    - Do not invent a license.
-    - If no license exists, clearly state that the project currently has no specified open-source license.
+Firebase client configuration is read by the Firebase client module. Consult `src/lib/firebase.ts` and configure the Firebase values required by that module in the local environment. Server-side token verification is implemented in `server/auth.ts`; configure the Firebase Admin credentials required there for the target environment. Never place private service-account keys in source control.
 
-22. Acknowledgements
-    - PITECHPEDIA (OPC) Private Limited.
-    - Google Gemini.
-    - Firebase.
-    - Open-source technologies used.
+## API endpoints
 
-23. Author
-    - Author: Kartik Singh
-    - Project: PITECH AI
-    - Internship: Software Testing & QA Internship
-    - Organization: PITECHPEDIA
+The Express application in `server.ts` defines the following routes:
 
-# DESIGN REQUIREMENTS
+| Method | Endpoint | Purpose |
+|---|---|---|
+| GET | `/api/health` | API health and configured default model |
+| GET | `/api/auth/verify` | Verify the authenticated Firebase user |
+| POST | `/api/chat` | Authenticated streaming chat (SSE) |
+| POST | `/api/title` | Generate a conversation title |
+| POST | `/api/documents` | Authenticated document upload and text extraction |
+| GET | `/api/conversations` | Return conversation persistence information |
+| POST | `/api/conversations` | Validate a new conversation payload |
+| PATCH | `/api/conversations/:id` | Validate conversation updates |
+| DELETE | `/api/conversations/:id` | Validate a conversation deletion request |
+| GET | `/api/usage` | Return usage persistence information |
 
-Make the README visually appealing and professional.
+Protected endpoints require a Firebase ID token in the `Authorization: Bearer <token>` header. The chat route streams events such as `meta`, `delta`, `done`, and `error`.
 
-Use:
-- Clean Markdown.
-- Organized headings.
-- GitHub-compatible badges.
-- Tables where useful.
-- Mermaid diagrams.
-- Code blocks.
-- A clickable table of contents.
-- Properly formatted installation instructions.
-- Clear feature descriptions.
+Example health check:
 
-Avoid:
-- Excessive emojis.
-- Unnecessary marketing language.
-- Fake statistics.
-- Fake test results.
-- Broken image links.
-- Invented deployment URLs.
-- Invented GitHub links.
-- Unsupported claims.
+```bash
+curl http://localhost:3000/api/health
+```
 
-# IMPORTANT INSTRUCTIONS
+Example authenticated chat request (replace the token with a short-lived Firebase ID token; do not publish it):
 
-First inspect the complete existing project codebase.
+```bash
+curl -N http://localhost:3000/api/chat \
+  -H "Authorization: Bearer YOUR_FIREBASE_ID_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "message": "Explain boundary value analysis.",
+    "history": [],
+    "documents": [],
+    "mode": "chat"
+  }'
+```
 
-Identify the actual implemented features, dependencies, API routes, database schema, tests, and folder structure.
+## Authentication and data persistence
 
-Generate documentation based on the actual implementation rather than assuming that every planned feature has been completed.
+- The frontend obtains a Firebase ID token for the signed-in user.
+- Protected Express routes use Firebase Admin verification middleware.
+- Firestore access is governed by the rules in `firestore.rules`.
+- The client-side conversation hook is located at `src/hooks/useConversations.ts`.
+- Review Firestore rules before deploying and test access using separate user accounts.
 
-Clearly separate:
-- Implemented features.
-- Features currently under development.
-- Planned future enhancements.
+The conversation REST routes currently validate request data and describe client-side Firestore persistence; the client SDK and Firestore rules are responsible for the actual conversation synchronization.
 
-Verify all installation commands against package.json.
+## Document handling
 
-Create or update the root README.md file.
+The upload endpoint accepts supported PDF, TXT, and DOCX files. It uses an in-memory upload handler, file-size limits, filename sanitisation, file-content checks, and a document parser. Extracted text is returned to the client for use in document-aware chat requests.
 
-Ensure the final README is ready for a professional GitHub repository and internship project evaluation.
+Do not upload confidential or sensitive documents unless the deployment's data-handling and retention requirements have been reviewed.
 
-Do not modify application source code while generating the README unless explicitly required for documentation accuracy.
+## Quality checks
+
+The root `package.json` defines these scripts:
+
+```bash
+npm run lint       # TypeScript type-check (tsc --noEmit)
+npm test           # Vitest test suite
+npm run build      # Vite production build
+npm run lint:rules # ESLint Firestore rules configuration
+```
+
+Run the checks locally before submitting changes. This README does not claim that the checks have been run for every commit or deployment.
+
+## Deployment notes
+
+A Vercel configuration and serverless entry file are present in the repository. Before deployment:
+
+1. Configure the environment variables in the hosting provider's project settings.
+2. Set the GroqCloud key only as a server-side secret.
+3. Configure Firebase authorised domains and production Firebase settings.
+4. Review Firestore and Storage security rules.
+5. Run the build and tests.
+6. Verify the serverless route behaviour and streamed responses in the deployed environment.
+
+The local development command uses the Express server in `server.ts`; confirm the production routing configuration in `vercel.json` and `server/vercel-entry.ts` before deployment.
+
+## Security notes
+
+- Never commit `.env`, `.env.local`, API keys, Firebase service-account JSON, or private keys.
+- The repository's `.gitignore` excludes `.env*` while allowing `.env.example`.
+- Keep GroqCloud API calls on the server.
+- Keep Firebase Authentication and Firestore security rules enabled.
+- Apply rate limits and validate user input; review limits for the production hosting topology.
+- Rotate any credential that has been exposed in chat, logs, screenshots, or source control.
+
+## Current implementation notes
+
+- GroqCloud is the LLM provider referenced by the current server integration.
+- The default model is controlled by `GROQ_MODEL`; the example value is a configuration example and must be confirmed as available in your account.
+- Firebase conversation synchronisation is client-side under Firestore rules.
+- Confirm all features and tests in the actual target environment before treating them as production-verified.
+
+## Internship context
+
+- **Organization:** PITECHPEDIA (OPC) Private Limited
+- **Program:** Software Testing & QA Internship Program
+- **Role:** Software Testing & QA Intern
+- **Internship period:** 21 December 2026 – 10 January 2027
+- **Project:** PITECH-AI – Intelligent AI Chatbot
+
+## License
+
+No open-source license is specified in the repository at the time this README was updated. All rights remain with the project owner unless a license is added.
