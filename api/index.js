@@ -39110,7 +39110,7 @@ var chatRequestSchema = import_zod.z.object({
   message: import_zod.z.string().trim().min(1, "Message cannot be empty.").max(2e4, "Message is too long (max 20,000 characters)."),
   history: import_zod.z.array(historyMessageSchema).max(40).default([]),
   documents: import_zod.z.array(documentContextSchema).max(5).default([]),
-  model: import_zod.z.string().max(64).optional(),
+  model: import_zod.z.enum(ALLOWED_MODELS).optional(),
   systemPrompt: import_zod.z.string().max(2e3).optional(),
   mode: import_zod.z.enum(["chat", "summarize", "key_points", "explain"]).default("chat")
 });
@@ -39135,11 +39135,13 @@ function verifyFileMagicBytes(buffer, originalName) {
   if (!buffer || buffer.length === 0) return null;
   const lower2 = originalName.toLowerCase();
   if (buffer.length >= 5 && buffer[0] === 37 && buffer[1] === 80 && buffer[2] === 68 && buffer[3] === 70 && buffer[4] === 45) {
-    return "pdf";
+    return lower2.endsWith(".pdf") ? "pdf" : null;
   }
+  if (lower2.endsWith(".pdf")) return null;
   if (buffer.length >= 4 && buffer[0] === 80 && buffer[1] === 75 && buffer[2] === 3 && buffer[3] === 4 && lower2.endsWith(".docx")) {
     return "docx";
   }
+  if (lower2.endsWith(".docx")) return null;
   if (lower2.endsWith(".txt") || lower2.endsWith(".md") || lower2.endsWith(".csv") || lower2.endsWith(".log")) {
     const sample = buffer.subarray(0, Math.min(buffer.length, 4096));
     let suspicious = 0;
@@ -39366,9 +39368,9 @@ ${parsed.data.message.slice(0, 600)}`
       }
       const safeName = sanitizeFileName(file.originalname || "document");
       const verifiedType = verifyFileMagicBytes(file.buffer, safeName);
-      if (!verifiedType) {
+      if (!verifiedType || verifiedType !== "pdf" && verifiedType !== "txt" && verifiedType !== "docx") {
         res.status(400).json({
-          error: "Unsupported or invalid file content.",
+          error: "Unsupported or invalid file content. Only PDF, TXT, and DOCX files are supported.",
           code: "INVALID_FILE_TYPE"
         });
         return;
