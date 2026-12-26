@@ -106,7 +106,7 @@ export async function streamChatCompletion(params: StreamChatParams): Promise<St
     } else if (eventName === 'delta' && typeof parsed.text === 'string') {
       params.onDelta(parsed.text);
     } else if (eventName === 'error') {
-      throw new Error(String(parsed.error ?? 'Gemini streaming error occurred.'));
+      throw new Error(String(parsed.error ?? 'GroqCloud streaming error occurred.'));
     } else if (eventName === 'done') {
       donePayload = {
         model: String(parsed.model ?? 'groq'),
