@@ -16,7 +16,6 @@ import {
 } from './server/groq.ts';
 import { createRateLimiter } from './server/rateLimit.ts';
 import {
-  ALLOWED_MODELS,
   chatRequestSchema,
   createConversationSchema,
   estimateTokens,
@@ -76,8 +75,7 @@ export function createApp() {
       status: 'ok',
       service: 'PITECH AI API',
       defaultModel: getDefaultModel(),
-      allowedModels: ALLOWED_MODELS,
-      geminiConfigured: Boolean(process.env.GEMINI_API_KEY?.trim()),
+      provider: 'groq',
       timestamp: new Date().toISOString(),
     });
   });
@@ -90,7 +88,7 @@ export function createApp() {
     });
   });
 
-  // Streaming Gemini Chat Endpoint (SSE)
+  // Streaming GroqCloud Chat Endpoint (SSE)
   app.post('/api/chat', requireAuth, chatLimiter, async (req: Request, res: Response) => {
     const parsed = chatRequestSchema.safeParse(req.body);
     if (!parsed.success) {
@@ -102,15 +100,14 @@ export function createApp() {
       return;
     }
 
-    const { message, history, documents, model: requestedModel, systemPrompt, mode } = parsed.data;
-    const model = requestedModel || getDefaultModel();
+    const { message, history, documents, systemPrompt, mode } = parsed.data;
     const startedAt = Date.now();
 
     const combinedSystemInstruction = systemPrompt?.trim()
       ? `${BASE_SYSTEM_INSTRUCTION}\n\nAdditional user preferences:\n${systemPrompt.trim()}`
       : BASE_SYSTEM_INSTRUCTION;
 
-    const grokMessages = buildGroqMessages(history, message, documents, mode);
+    const chatMessages = buildGroqMessages(history, message, documents, mode);
 
     // AbortController cancels upstream generation cleanly when client disconnects
     let clientClosed = false;
@@ -145,7 +142,7 @@ export function createApp() {
       for await (const delta of streamGroqChat({
         model: activeModel,
         systemInstruction: combinedSystemInstruction,
-        messages: grokMessages,
+        messages: chatMessages,
       })) {
         if (clientClosed) break;
         outputText += delta;
@@ -153,11 +150,11 @@ export function createApp() {
       }
 
       if (!clientClosed) {
-        const promptInputText = JSON.stringify(grokMessages);
+        const promptInputText = JSON.stringify(chatMessages);
         const promptTokens = estimateTokens(promptInputText);
         const completionTokens = estimateTokens(outputText);
         writeEvent('done', {
-          model,
+          model: activeModel,
           latencyMs: Date.now() - startedAt,
           promptTokens,
           completionTokens,
