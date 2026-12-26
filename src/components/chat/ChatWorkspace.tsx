@@ -499,15 +499,6 @@ export function ChatWorkspace({
             {activeConversation.title}
           </div>
           <div className="flex items-center gap-3 shrink-0">
-            <select
-              aria-label="Select AI model"
-              value={activeModel}
-              onChange={(e) => setSelectedModel(e.target.value)}
-              disabled={isStreaming}
-              className="rounded-md border border-slate-200 dark:border-slate-700/80 bg-slate-50 dark:bg-slate-900 px-2 py-1 font-mono text-[11px] text-slate-700 dark:text-slate-300 focus:border-blue-500 focus:outline-none cursor-pointer disabled:opacity-50"
-            >
-              <option value="groq">GroqCloud (GROQ_MODEL)</option>
-            </select>
             {confirmClear ? (
               <div className="flex items-center gap-1.5">
                 <span className="text-[11px] text-red-600 dark:text-red-400 font-medium">
@@ -598,6 +589,10 @@ export function ChatWorkspace({
                   <div className="mb-1.5 flex items-center gap-2 text-[11px] text-slate-500 dark:text-slate-400">
                     <span className="font-medium text-slate-700 dark:text-slate-300">
                       {isUser ? 'You' : 'PITECH AI'}
+                    </span>
+                    <span aria-hidden="true">·</span>
+                    <span className="font-mono tabular-nums">
+                      {formatTimestamp(msg.createdAt)}
                     </span>
                   </div>
 
