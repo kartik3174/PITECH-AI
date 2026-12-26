@@ -247,9 +247,9 @@ export function createApp() {
 
       const safeName = sanitizeFileName(file.originalname || 'document');
       const verifiedType = verifyFileMagicBytes(file.buffer, safeName);
-      if (!verifiedType) {
+      if (!verifiedType || (verifiedType !== 'pdf' && verifiedType !== 'txt' && verifiedType !== 'docx')) {
         res.status(400).json({
-          error: 'Unsupported or invalid file content.',
+          error: 'Unsupported or invalid file content. Only PDF, TXT, and DOCX files are supported.',
           code: 'INVALID_FILE_TYPE',
         });
         return;
