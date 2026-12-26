@@ -26,7 +26,7 @@ describe('Server Validation & File Security', () => {
       message: 'Explain Zod validation',
       history: [{ role: 'user', content: 'Hi' }],
       documents: [],
-      model: 'gemini-helium',
+      model: 'groq',
       mode: 'chat',
     });
     expect(res.success).toBe(true);
