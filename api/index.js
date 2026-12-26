@@ -39094,13 +39094,7 @@ function createRateLimiter(options) {
 
 // server/validation.ts
 var import_zod = require("zod");
-var ALLOWED_MODELS = [
-  "grok-4.7",
-  "grok-3",
-  "grok-3-mini",
-  "grok-3-fast",
-  "grok-2-1212"
-];
+var ALLOWED_MODELS = ["groq"];
 var documentContextSchema = import_zod.z.object({
   fileId: import_zod.z.string().min(1).max(128).regex(/^[a-zA-Z0-9_-]+$/),
   fileName: import_zod.z.string().min(1).max(255),
@@ -39126,7 +39120,7 @@ var titleRequestSchema = import_zod.z.object({
 });
 var createConversationSchema = import_zod.z.object({
   title: import_zod.z.string().trim().min(1).max(160).default("New conversation"),
-  model: import_zod.z.enum(ALLOWED_MODELS).default("grok-4.7")
+  model: import_zod.z.enum(ALLOWED_MODELS).default("groq")
 });
 var updateConversationSchema = import_zod.z.object({
   title: import_zod.z.string().trim().min(1).max(160)
@@ -39214,8 +39208,7 @@ function createApp() {
       status: "ok",
       service: "PITECH AI API",
       defaultModel: getDefaultModel(),
-      allowedModels: ALLOWED_MODELS,
-      geminiConfigured: Boolean(process.env.GEMINI_API_KEY?.trim()),
+      provider: "groq",
       timestamp: (/* @__PURE__ */ new Date()).toISOString()
     });
   });
@@ -39235,14 +39228,13 @@ function createApp() {
       });
       return;
     }
-    const { message: message2, history, documents, model: requestedModel, systemPrompt, mode } = parsed.data;
-    const model = requestedModel || getDefaultModel();
+    const { message: message2, history, documents, systemPrompt, mode } = parsed.data;
     const startedAt = Date.now();
     const combinedSystemInstruction = systemPrompt?.trim() ? `${BASE_SYSTEM_INSTRUCTION}
 
 Additional user preferences:
 ${systemPrompt.trim()}` : BASE_SYSTEM_INSTRUCTION;
-    const grokMessages = buildGroqMessages(history, message2, documents, mode);
+    const chatMessages = buildGroqMessages(history, message2, documents, mode);
     let clientClosed = false;
     req.on("close", () => {
       if (!res.writableEnded) {
@@ -39273,18 +39265,18 @@ data: ${JSON.stringify(data)}
       for await (const delta of streamGroqChat({
         model: activeModel,
         systemInstruction: combinedSystemInstruction,
-        messages: grokMessages
+        messages: chatMessages
       })) {
         if (clientClosed) break;
         outputText += delta;
         writeEvent("delta", { text: delta });
       }
       if (!clientClosed) {
-        const promptInputText = JSON.stringify(grokMessages);
+        const promptInputText = JSON.stringify(chatMessages);
         const promptTokens = estimateTokens(promptInputText);
         const completionTokens = estimateTokens(outputText);
         writeEvent("done", {
-          model,
+          model: activeModel,
           latencyMs: Date.now() - startedAt,
           promptTokens,
           completionTokens,
