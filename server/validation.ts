@@ -20,7 +20,7 @@ export const chatRequestSchema = z.object({
   message: z.string().trim().min(1, 'Message cannot be empty.').max(20000, 'Message is too long (max 20,000 characters).'),
   history: z.array(historyMessageSchema).max(40).default([]),
   documents: z.array(documentContextSchema).max(5).default([]),
-  model: z.string().max(64).optional(),
+  model: z.enum(ALLOWED_MODELS).optional(),
   systemPrompt: z.string().max(2000).optional(),
   mode: z.enum(['chat', 'summarize', 'key_points', 'explain']).default('chat'),
 });
@@ -79,8 +79,10 @@ export function verifyFileMagicBytes(buffer: Buffer, originalName: string): Veri
     buffer[3] === 0x46 &&
     buffer[4] === 0x2d
   ) {
-    return 'pdf';
+    return lower.endsWith('.pdf') ? 'pdf' : null;
   }
+
+  if (lower.endsWith('.pdf')) return null;
 
   // DOCX (OpenXML ZIP) signature: "PK\x03\x04"
   if (
@@ -93,6 +95,8 @@ export function verifyFileMagicBytes(buffer: Buffer, originalName: string): Veri
   ) {
     return 'docx';
   }
+
+  if (lower.endsWith('.docx')) return null;
 
   // TXT verification: reject null bytes / predominantly non-text binary payloads
   if (lower.endsWith('.txt') || lower.endsWith('.md') || lower.endsWith('.csv') || lower.endsWith('.log')) {
