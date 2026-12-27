@@ -1,55 +1,94 @@
 import type { NextFunction, Request, Response } from 'express';
-
-interface Bucket {
-  timestamps: number[];
-}
+import { Ratelimit } from '@upstash/ratelimit';
+import { Redis } from '@upstash/redis';
 
 export interface RateLimitOptions {
   windowMs: number;
-  maxRequests: number;
+  max?: number;
+  maxRequests?: number;
   keyPrefix: string;
 }
 
-const buckets = new Map<string, Bucket>();
+const localStore = new Map<string, { count: number; resetAt: number }>();
 
-// Clean up expired buckets periodically so memory stays bounded
-const cleanupInterval = setInterval(() => {
-  const now = Date.now();
-  for (const [key, bucket] of buckets.entries()) {
-    bucket.timestamps = bucket.timestamps.filter((t) => now - t < 15 * 60 * 1000);
-    if (bucket.timestamps.length === 0) {
-      buckets.delete(key);
-    }
-  }
-}, 5 * 60 * 1000);
-
-if (typeof cleanupInterval.unref === 'function') {
-  cleanupInterval.unref();
+function getRedisClient(): Redis | null {
+  const url = process.env.UPSTASH_REDIS_REST_URL?.trim();
+  const token = process.env.UPSTASH_REDIS_REST_TOKEN?.trim();
+  if (!url || !token) return null;
+  return new Redis({ url, token });
 }
 
 export function createRateLimiter(options: RateLimitOptions) {
-  return (req: Request, res: Response, next: NextFunction): void => {
-    const identity = req.authUser?.uid || req.ip || 'anonymous';
-    const key = `${options.keyPrefix}:${identity}`;
-    const now = Date.now();
+  const redis = getRedisClient();
+  const windowSeconds = Math.max(1, Math.ceil(options.windowMs / 1000));
+  const max = options.maxRequests ?? options.max ?? 60;
+  const upstashLimiter = redis
+    ? new Ratelimit({
+        redis,
+        limiter: Ratelimit.slidingWindow(max, `${windowSeconds} s`),
+        prefix: `pitech:${options.keyPrefix}`,
+      })
+    : null;
 
-    const existing = buckets.get(key) ?? { timestamps: [] };
-    existing.timestamps = existing.timestamps.filter((ts) => now - ts < options.windowMs);
+  return async (req: Request, res: Response, next: NextFunction): Promise<void> => {
+    const identity = req.authUser?.uid ? `uid:${req.authUser.uid}` : `ip:${req.ip || 'unknown'}`;
+    const isProd = process.env.NODE_ENV === 'production' || Boolean(process.env.VERCEL);
 
-    if (existing.timestamps.length >= options.maxRequests) {
-      const oldest = existing.timestamps[0] ?? now;
-      const retryAfterSec = Math.max(1, Math.ceil((options.windowMs - (now - oldest)) / 1000));
-      res.setHeader('Retry-After', String(retryAfterSec));
-      res.status(429).json({
-        error: `Rate limit exceeded. Please wait ${retryAfterSec} seconds and try again.`,
-        code: 'RATE_LIMITED',
-        retryAfterSec,
-      });
+    if (!upstashLimiter) {
+      if (isProd) {
+        res.status(503).json({
+          error: 'Distributed rate limiter is not configured.',
+          code: 'RATE_LIMITER_UNAVAILABLE',
+        });
+        return;
+      }
+
+      // Local development fallback only
+      const now = Date.now();
+      const key = `${options.keyPrefix}:${identity}`;
+      const existing = localStore.get(key);
+      if (!existing || existing.resetAt <= now) {
+        localStore.set(key, { count: 1, resetAt: now + options.windowMs });
+        next();
+        return;
+      }
+      if (existing.count >= max) {
+        const retryAfter = Math.max(1, Math.ceil((existing.resetAt - now) / 1000));
+        res.setHeader('Retry-After', String(retryAfter));
+        res.status(429).json({
+          error: 'Too many requests. Please slow down and try again shortly.',
+          code: 'RATE_LIMITED',
+          retryAfter,
+        });
+        return;
+      }
+      existing.count += 1;
+      next();
       return;
     }
 
-    existing.timestamps.push(now);
-    buckets.set(key, existing);
-    next();
+    try {
+      const result = await upstashLimiter.limit(identity);
+      if (!result.success) {
+        const retryAfter = Math.max(1, Math.ceil((result.reset - Date.now()) / 1000));
+        res.setHeader('Retry-After', String(retryAfter));
+        res.status(429).json({
+          error: 'Too many requests. Please slow down and try again shortly.',
+          code: 'RATE_LIMITED',
+          retryAfter,
+        });
+        return;
+      }
+      next();
+    } catch {
+      if (isProd) {
+        res.status(503).json({
+          error: 'Rate-limiting service unavailable.',
+          code: 'RATE_LIMITER_ERROR',
+        });
+        return;
+      }
+      next();
+    }
   };
 }

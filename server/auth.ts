@@ -101,4 +101,48 @@ export function requireVerifiedAuth(req: Request, res: Response, next: NextFunct
   });
 }
 
+export function requireAdmin(req: Request, res: Response, next: NextFunction): void {
+  void requireVerifiedAuth(req, res, async () => {
+    try {
+      const userRecord = await getFirebaseAdminAuth().getUser(req.authUser!.uid);
+      const claims = userRecord.customClaims || {};
+      if (claims.admin !== true && claims.superAdmin !== true) {
+        res.status(403).json({
+          error: 'Administrator privileges required.',
+          code: 'ADMIN_REQUIRED',
+        });
+        return;
+      }
+      next();
+    } catch {
+      res.status(403).json({
+        error: 'Unable to verify administrator privileges.',
+        code: 'ADMIN_CHECK_FAILED',
+      });
+    }
+  });
+}
+
+export function requireSuperAdmin(req: Request, res: Response, next: NextFunction): void {
+  void requireVerifiedAuth(req, res, async () => {
+    try {
+      const userRecord = await getFirebaseAdminAuth().getUser(req.authUser!.uid);
+      const claims = userRecord.customClaims || {};
+      if (claims.superAdmin !== true) {
+        res.status(403).json({
+          error: 'Super-administrator privileges required.',
+          code: 'SUPER_ADMIN_REQUIRED',
+        });
+        return;
+      }
+      next();
+    } catch {
+      res.status(403).json({
+        error: 'Unable to verify super-administrator privileges.',
+        code: 'ADMIN_CHECK_FAILED',
+      });
+    }
+  });
+}
+
 export const BOOTSTRAPPED_ADMIN_EMAIL = 'kartiksinghrajpoot2000@gmail.com';

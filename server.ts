@@ -15,6 +15,8 @@ import {
   streamGroqChat,
 } from './server/groq.ts';
 import { createRateLimiter } from './server/rateLimit.ts';
+import { recordServerUsage } from './server/usage.ts';
+import { getFirestore } from 'firebase-admin/firestore';
 import {
   chatRequestSchema,
   createConversationSchema,
@@ -154,6 +156,18 @@ export function createApp() {
         const promptInputText = JSON.stringify(chatMessages);
         const promptTokens = estimateTokens(promptInputText);
         const completionTokens = estimateTokens(outputText);
+        void recordServerUsage({
+          uid: req.authUser!.uid,
+          provider: 'groq',
+          model: activeModel,
+          promptTokens: estimateTokens(promptInputText),
+          completionTokens: estimateTokens(outputText),
+          totalTokens: estimateTokens(promptInputText) + estimateTokens(outputText),
+          latencyMs: Date.now() - startedAt,
+          status: 'success',
+          usageSource: 'estimated',
+        });
+
         writeEvent('done', {
           model: activeModel,
           latencyMs: Date.now() - startedAt,
@@ -357,6 +371,50 @@ export function createApp() {
   // Unknown API route handler
   app.use('/api', (_req, res) => {
     res.status(404).json({ error: 'API endpoint not found.', code: 'NOT_FOUND' });
+  });
+
+  app.delete('/api/conversations/:id/messages', requireVerifiedAuth, async (req: Request, res: Response) => {
+    const convId = String(req.params.id || '').trim();
+    const uid = req.authUser!.uid;
+    try {
+      const db = getFirestore();
+      const convRef = db.collection('conversations').doc(convId);
+      const convSnap = await convRef.get();
+      if (!convSnap.exists || convSnap.data()?.uid !== uid) {
+        res.status(403).json({ error: 'Forbidden', code: 'FORBIDDEN' });
+        return;
+      }
+      const msgsRef = convRef.collection('messages');
+      while (true) {
+        const snap = await msgsRef.limit(400).get();
+        if (snap.empty) break;
+        const batch = db.batch();
+        snap.docs.forEach((d) => batch.delete(d.ref));
+        await batch.commit();
+      }
+      await convRef.update({ messageCount: 0, lastMessagePreview: '' });
+      res.json({ ok: true });
+    } catch {
+      res.status(500).json({ error: 'Failed to clear messages.', code: 'CLEAR_FAILED' });
+    }
+  });
+
+  app.delete('/api/conversations/:id', requireVerifiedAuth, async (req: Request, res: Response) => {
+    const convId = String(req.params.id || '').trim();
+    const uid = req.authUser!.uid;
+    try {
+      const db = getFirestore();
+      const convRef = db.collection('conversations').doc(convId);
+      const convSnap = await convRef.get();
+      if (!convSnap.exists || convSnap.data()?.uid !== uid) {
+        res.status(403).json({ error: 'Forbidden', code: 'FORBIDDEN' });
+        return;
+      }
+      await db.recursiveDelete(convRef);
+      res.json({ ok: true });
+    } catch {
+      res.status(500).json({ error: 'Failed to delete conversation.', code: 'DELETE_FAILED' });
+    }
   });
 
   // Centralized error handler (never leaks stack traces to clients)
