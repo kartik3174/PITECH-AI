@@ -1,5 +1,5 @@
 import type { NextFunction, Request, Response } from 'express';
-import { getApp, getApps, initializeApp } from 'firebase-admin/app';
+import { cert, getApp, getApps, initializeApp, type ServiceAccount } from 'firebase-admin/app';
 import { getAuth } from 'firebase-admin/auth';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -47,7 +47,28 @@ function getFirebaseAdminAuth() {
   if (!projectId) {
     throw new Error('Firebase project configuration is missing or not provisioned.');
   }
-  const app = getApps().length ? getApp() : initializeApp({ projectId });
+  let app;
+  if (getApps().length) {
+    app = getApp();
+  } else {
+    const saJson = process.env.FIREBASE_SERVICE_ACCOUNT_JSON?.trim();
+    if (saJson) {
+      const parsed = JSON.parse(saJson) as { private_key?: string; [key: string]: unknown };
+      if (typeof parsed.private_key === 'string') {
+        parsed.private_key = parsed.private_key.replace(/\\n/g, '\n');
+      }
+      app = initializeApp({
+        credential: cert(parsed as ServiceAccount),
+        projectId,
+        ...(process.env.FIREBASE_STORAGE_BUCKET ? { storageBucket: process.env.FIREBASE_STORAGE_BUCKET } : {}),
+      });
+    } else {
+      app = initializeApp({
+        projectId,
+        ...(process.env.FIREBASE_STORAGE_BUCKET ? { storageBucket: process.env.FIREBASE_STORAGE_BUCKET } : {}),
+      });
+    }
+  }
   return getAuth(app);
 }
 

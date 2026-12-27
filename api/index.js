@@ -183190,7 +183190,28 @@ function getFirebaseAdminAuth() {
   if (!projectId) {
     throw new Error("Firebase project configuration is missing or not provisioned.");
   }
-  const app2 = getApps().length ? getApp() : initializeApp({ projectId });
+  let app2;
+  if (getApps().length) {
+    app2 = getApp();
+  } else {
+    const saJson = process.env.FIREBASE_SERVICE_ACCOUNT_JSON?.trim();
+    if (saJson) {
+      const parsed = JSON.parse(saJson);
+      if (typeof parsed.private_key === "string") {
+        parsed.private_key = parsed.private_key.replace(/\\n/g, "\n");
+      }
+      app2 = initializeApp({
+        credential: cert(parsed),
+        projectId,
+        ...process.env.FIREBASE_STORAGE_BUCKET ? { storageBucket: process.env.FIREBASE_STORAGE_BUCKET } : {}
+      });
+    } else {
+      app2 = initializeApp({
+        projectId,
+        ...process.env.FIREBASE_STORAGE_BUCKET ? { storageBucket: process.env.FIREBASE_STORAGE_BUCKET } : {}
+      });
+    }
+  }
   return getAuth(app2);
 }
 async function requireAuth(req, res, next) {

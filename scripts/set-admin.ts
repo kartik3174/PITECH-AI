@@ -18,9 +18,13 @@ async function main() {
     initializeApp(projectId ? { projectId } : undefined);
   }
 
+  const user = await getAuth().getUser(uid);
+  const existingClaims = user.customClaims || {};
   const revoke = flags.includes('--revoke');
   const superAdmin = flags.includes('--super-admin');
-  const claims = revoke ? { admin: false, superAdmin: false } : { admin: true, superAdmin };
+  const claims = revoke
+    ? { ...existingClaims, admin: false, superAdmin: false }
+    : { ...existingClaims, admin: true, superAdmin };
 
   await getAuth().setCustomUserClaims(uid, claims);
   console.log(`Updated custom claims for ${uid}:`, claims);
