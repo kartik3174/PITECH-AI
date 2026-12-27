@@ -1,5 +1,17 @@
 import { useState, type FormEvent } from 'react';
-import { ArrowRight, Eye, EyeOff, Loader2 } from 'lucide-react';
+import {
+  ArrowLeft,
+  ArrowRight,
+  Eye,
+  EyeOff,
+  Loader2,
+  Lock,
+  Mail,
+  Moon,
+  Sun,
+  User,
+} from 'lucide-react';
+import { AuthHeroPreview } from '@/src/components/auth/AuthHeroPreview';
 import { Logo } from '@/src/components/ui/Logo';
 import { useAuth } from '@/src/context/AuthContext';
 import { useTheme } from '@/src/context/ThemeContext';
@@ -118,311 +130,317 @@ export function AuthScreen() {
   };
 
   return (
-    <div className="min-h-screen w-full grid grid-cols-1 lg:grid-cols-12 bg-slate-50 dark:bg-[#0B0F17] text-slate-900 dark:text-slate-100">
-      {/* Left Architectural Visual Panel */}
-      <aside className="relative hidden lg:flex lg:col-span-5 xl:col-span-6 overflow-hidden bg-slate-900 items-stretch">
+    <div className="min-h-screen w-full grid grid-cols-1 lg:grid-cols-12 bg-slate-50 dark:bg-[#070B14] text-slate-900 dark:text-slate-100">
+      {/* Left Interactive Showcase (~55% desktop width) */}
+      <aside className="relative hidden lg:flex lg:col-span-7 overflow-hidden bg-slate-950 items-stretch">
         {!imgFailed ? (
           <img
             src={BACKDROP_IMAGE}
-            alt="Frosted architectural glass workspace backdrop"
+            alt="PITECH-AI intelligent workspace backdrop"
             referrerPolicy="no-referrer"
             onError={() => setImgFailed(true)}
-            className="h-full w-full object-cover object-center"
+            className="absolute inset-0 h-full w-full object-cover object-center opacity-35"
           />
-        ) : (
-          <div className="h-full w-full bg-gradient-to-br from-slate-900 via-slate-800 to-blue-950" />
-        )}
+        ) : null}
         <div
-          className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/45 to-slate-950/25"
+          className="absolute inset-0 bg-gradient-to-br from-slate-950 via-[#0B1426]/95 to-blue-950/90"
+          aria-hidden="true"
+        />
+        <div
+          className="absolute -top-24 -left-24 h-96 w-96 rounded-full bg-blue-600/20 blur-3xl"
+          aria-hidden="true"
+        />
+        <div
+          className="absolute -bottom-24 right-10 h-96 w-96 rounded-full bg-cyan-500/15 blur-3xl"
           aria-hidden="true"
         />
 
-        <div className="absolute inset-0 flex flex-col justify-between p-10 xl:p-14 text-white">
+        <div className="relative z-10 flex w-full flex-col justify-between p-10 xl:p-14 text-white">
           <div className="flex items-center justify-between">
-            <div className="inline-flex items-center gap-2.5">
-              <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-white text-slate-950">
-                <svg viewBox="0 0 24 24" className="h-[60%] w-[60%]" fill="none" aria-hidden="true">
-                  <path
-                    d="M5 4.5H13.25C16.4256 4.5 19 7.07436 19 10.25C19 13.4256 16.4256 16 13.25 16H9.5V19.5H5V4.5Z"
-                    fill="currentColor"
-                  />
-                  <rect x="9.5" y="8.25" width="4.2" height="4" rx="1" fill="#2563EB" />
-                </svg>
+            <div className="flex items-center gap-3">
+              <div className="dark">
+                <Logo size="md" />
               </div>
-              <span className="font-display text-lg font-bold tracking-tight">PITECH AI</span>
+              <div>
+                <p className="font-display text-lg font-bold tracking-tight">PITECH-AI</p>
+                <p className="text-xs text-cyan-300/90">Intelligent AI Workspace</p>
+              </div>
             </div>
           </div>
 
-          <div className="max-w-lg">
-            <h1 className="font-display text-3xl xl:text-4xl font-semibold tracking-tight leading-tight text-balance">
-              Structured intelligence for engineering, research, and QA workflows.
-            </h1>
-            <p className="mt-4 text-sm xl:text-base text-slate-200/90 leading-relaxed">
-              Context-aware Gemini conversations, private document analysis, browser voice interaction, and role-based usage analytics in one workspace.
-            </p>
-            <div className="mt-8 grid grid-cols-3 gap-6 border-t border-white/20 pt-6 text-xs text-slate-200">
-              <div>
-                <p className="font-display text-sm font-semibold text-white">Streaming Chat</p>
-                <p className="mt-1 text-slate-300">Server-side Gemini with full context replay</p>
-              </div>
-              <div>
-                <p className="font-display text-sm font-semibold text-white">Document QA</p>
-                <p className="mt-1 text-slate-300">Validated PDF, DOCX, and TXT analysis</p>
-              </div>
-              <div>
-                <p className="font-display text-sm font-semibold text-white">Verified Access</p>
-                <p className="mt-1 text-slate-300">Owner-scoped rules and token auth</p>
-              </div>
+          <div className="my-auto space-y-6 max-w-2xl">
+            <div className="space-y-3">
+              <h1 className="font-display text-3xl xl:text-4xl font-bold tracking-tight leading-tight">
+                Think smarter. Build better. Test with confidence.
+              </h1>
+              <p className="text-sm xl:text-base text-slate-300 leading-relaxed">
+                Your intelligent companion for programming, engineering, technical research, debugging, and software quality assurance.
+              </p>
             </div>
+
+            <AuthHeroPreview />
           </div>
+
+          <p className="text-xs text-slate-400">
+            Your intelligent workspace for smarter engineering.
+          </p>
         </div>
       </aside>
 
-      {/* Right Authentication Form Panel */}
-      <main className="lg:col-span-7 xl:col-span-6 flex flex-col justify-between px-6 py-8 sm:px-12 lg:px-16">
+      {/* Right Authentication Card (~45% desktop width) */}
+      <main className="lg:col-span-5 flex flex-col justify-between p-5 sm:p-8 lg:p-10">
         <div className="flex items-center justify-between">
-          <div className="lg:hidden">
-            <Logo size="md" />
+          <div className="flex items-center gap-2.5 lg:hidden">
+            <Logo size="sm" />
+            <span className="font-display text-base font-bold tracking-tight">PITECH-AI</span>
           </div>
           <div className="ml-auto">
             <button
               type="button"
               onClick={toggleTheme}
-              className="rounded-lg border border-slate-200 dark:border-slate-800 px-3 py-1.5 text-xs font-medium text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/70 transition-colors cursor-pointer whitespace-nowrap"
+              aria-label={`Switch to ${resolvedTheme === 'dark' ? 'light' : 'dark'} theme`}
+              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-3 py-1.5 text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
             >
-              {resolvedTheme === 'dark' ? 'Light theme' : 'Dark theme'}
+              {resolvedTheme === 'dark' ? <Sun className="h-3.5 w-3.5" /> : <Moon className="h-3.5 w-3.5" />}
+              <span>{resolvedTheme === 'dark' ? 'Light' : 'Dark'}</span>
             </button>
           </div>
         </div>
 
-        <div className="mx-auto w-full max-w-md py-10">
-          <h2 className="font-display text-2xl sm:text-3xl font-semibold tracking-tight text-slate-900 dark:text-white">
-            {mode === 'login'
-              ? 'Sign in to your workspace'
-              : mode === 'register'
-                ? 'Create your account'
-                : 'Reset your password'}
-          </h2>
-          <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">
-            {mode === 'login'
-              ? 'Access your saved conversations, documents, and preferences.'
-              : mode === 'register'
-                ? 'Start using PITECH AI with private, synced conversation history.'
-                : 'Enter your account email to receive a password reset link.'}
-          </p>
-
-          {mode !== 'forgot' && (
-            <>
-              <button
-                type="button"
-                onClick={handleGoogleSignIn}
-                disabled={googleLoading || submitting}
-                className="mt-7 flex h-11 w-full items-center justify-center gap-3 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#111827] px-4 text-sm font-medium text-slate-800 dark:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-800/70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 disabled:opacity-60 transition-colors cursor-pointer"
-              >
-                {googleLoading ? (
-                  <Loader2 className="h-4 w-4 animate-spin" />
-                ) : (
-                  <svg className="h-4 w-4" viewBox="0 0 24 24" aria-hidden="true">
-                    <path
-                      fill="#4285F4"
-                      d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"
-                    />
-                    <path
-                      fill="#34A853"
-                      d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"
-                    />
-                    <path
-                      fill="#FBBC05"
-                      d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"
-                    />
-                    <path
-                      fill="#EA4335"
-                      d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"
-                    />
-                  </svg>
-                )}
-                Continue with Google
-              </button>
-
-              <div className="my-6 flex items-center gap-3 text-xs text-slate-400">
-                <div className="h-px flex-1 bg-slate-200 dark:bg-slate-800" />
-                <span>or continue with email</span>
-                <div className="h-px flex-1 bg-slate-200 dark:bg-slate-800" />
-              </div>
-            </>
-          )}
-
-          {error && (
-            <div
-              role="alert"
-              className="mb-4 rounded-lg border border-red-200 dark:border-red-900/70 bg-red-50 dark:bg-red-950/40 px-4 py-3 text-xs text-red-700 dark:text-red-300 leading-relaxed"
-            >
-              {error}
-            </div>
-          )}
-
-          {successNotice && (
-            <div
-              role="status"
-              className="mb-4 rounded-lg border border-emerald-200 dark:border-emerald-900/70 bg-emerald-50 dark:bg-emerald-950/40 px-4 py-3 text-xs text-emerald-800 dark:text-emerald-300 leading-relaxed"
-            >
-              {successNotice}
-            </div>
-          )}
-
-          <form onSubmit={handleSubmit} className="space-y-4" noValidate>
-            {mode === 'register' && (
-              <div>
-                <label
-                  htmlFor="auth-name"
-                  className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1.5"
-                >
-                  Full name
-                </label>
-                <input
-                  id="auth-name"
-                  type="text"
-                  autoComplete="name"
-                  value={displayName}
-                  onChange={(e) => setDisplayName(e.target.value)}
-                  placeholder="Ada Lovelace"
-                  className="h-11 w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#111827] px-3.5 text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20"
-                />
-              </div>
-            )}
-
-            <div>
-              <label
-                htmlFor="auth-email"
-                className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1.5"
-              >
-                Email address
-              </label>
-              <input
-                id="auth-email"
-                type="email"
-                autoComplete="email"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                placeholder="you@company.com"
-                className="h-11 w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#111827] px-3.5 text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20"
-              />
+        <div className="mx-auto my-auto w-full max-w-md py-6">
+          <div className="rounded-2xl border border-slate-200/90 dark:border-slate-800/90 bg-white dark:bg-[#0E1420] p-6 sm:p-8 shadow-xl shadow-slate-200/50 dark:shadow-black/40">
+            <div className="mb-6">
+              <h2 className="font-display text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
+                {mode === 'login' && 'Welcome back'}
+                {mode === 'register' && 'Create your account'}
+                {mode === 'forgot' && 'Reset password'}
+              </h2>
+              <p className="mt-1.5 text-sm text-slate-500 dark:text-slate-400">
+                {mode === 'login' && 'Sign in to continue to your intelligent workspace.'}
+                {mode === 'register' && 'Start building and researching with PITECH-AI.'}
+                {mode === 'forgot' && 'Enter your email to receive a password reset link.'}
+              </p>
             </div>
 
             {mode !== 'forgot' && (
-              <div>
-                <div className="flex items-center justify-between mb-1.5">
-                  <label
-                    htmlFor="auth-password"
-                    className="block text-xs font-medium text-slate-700 dark:text-slate-300"
-                  >
-                    Password
-                  </label>
-                  {mode === 'login' && (
-                    <button
-                      type="button"
-                      onClick={() => switchMode('forgot')}
-                      className="text-xs font-medium text-blue-600 dark:text-blue-400 hover:underline cursor-pointer"
-                    >
-                      Forgot password?
-                    </button>
-                  )}
-                </div>
-                <div className="relative">
-                  <input
-                    id="auth-password"
-                    type={showPassword ? 'text' : 'password'}
-                    autoComplete={mode === 'login' ? 'current-password' : 'new-password'}
-                    value={password}
-                    onChange={(e) => setPassword(e.target.value)}
-                    placeholder={mode === 'register' ? 'Minimum 8 characters' : 'Enter your password'}
-                    className="h-11 w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#111827] pl-3.5 pr-10 text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20"
-                  />
-                  <button
-                    type="button"
-                    onClick={() => setShowPassword((prev) => !prev)}
-                    aria-label={showPassword ? 'Hide password' : 'Show password'}
-                    className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded p-1 text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 cursor-pointer"
-                  >
-                    {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
-                  </button>
-                </div>
-              </div>
-            )}
-
-            {mode === 'register' && (
-              <div>
-                <label
-                  htmlFor="auth-confirm-password"
-                  className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1.5"
-                >
-                  Confirm password
-                </label>
-                <input
-                  id="auth-confirm-password"
-                  type={showPassword ? 'text' : 'password'}
-                  autoComplete="new-password"
-                  value={confirmPassword}
-                  onChange={(e) => setConfirmPassword(e.target.value)}
-                  placeholder="Re-enter your password"
-                  className="h-11 w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#111827] px-3.5 text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20"
-                />
-              </div>
-            )}
-
-            <button
-              type="submit"
-              disabled={submitting || googleLoading}
-              className="mt-2 flex h-11 w-full items-center justify-center gap-2 rounded-lg bg-blue-600 px-5 text-sm font-medium text-white hover:bg-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 disabled:opacity-60 transition-colors cursor-pointer"
-            >
-              {submitting ? (
-                <Loader2 className="h-4 w-4 animate-spin" />
-              ) : (
-                <>
-                  <span>
-                    {mode === 'login'
-                      ? 'Sign in'
-                      : mode === 'register'
-                        ? 'Create account'
-                        : 'Send reset link'}
-                  </span>
-                  <ArrowRight className="h-4 w-4" />
-                </>
-              )}
-            </button>
-          </form>
-
-          <div className="mt-6 text-center text-xs text-slate-600 dark:text-slate-400">
-            {mode === 'login' ? (
               <>
-                New to PITECH AI?{' '}
                 <button
                   type="button"
-                  onClick={() => switchMode('register')}
-                  className="font-medium text-blue-600 dark:text-blue-400 hover:underline cursor-pointer"
+                  onClick={() => void handleGoogleSignIn()}
+                  disabled={googleLoading || submitting}
+                  className="flex w-full items-center justify-center gap-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-4 py-2.5 text-sm font-medium text-slate-800 dark:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-800/80 disabled:opacity-60 transition-all cursor-pointer"
                 >
-                  Create an account
+                  {googleLoading ? (
+                    <Loader2 className="h-4 w-4 animate-spin" />
+                  ) : (
+                    <svg className="h-4 w-4" viewBox="0 0 24 24" aria-hidden="true">
+                      <path
+                        fill="#4285F4"
+                        d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"
+                      />
+                      <path
+                        fill="#34A853"
+                        d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24Z"
+                      />
+                      <path
+                        fill="#FBBC05"
+                        d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14Z"
+                      />
+                      <path
+                        fill="#EA4335"
+                        d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96Z"
+                      />
+                    </svg>
+                  )}
+                  <span>Continue with Google</span>
                 </button>
+
+                <div className="my-5 flex items-center gap-3">
+                  <div className="h-px flex-1 bg-slate-200 dark:bg-slate-800" />
+                  <span className="text-xs font-medium text-slate-400">or</span>
+                  <div className="h-px flex-1 bg-slate-200 dark:bg-slate-800" />
+                </div>
               </>
-            ) : (
-              <>
-                Already have an account?{' '}
+            )}
+
+            {error && (
+              <div
+                role="alert"
+                className="mb-4 rounded-xl border border-red-200 dark:border-red-900/60 bg-red-50 dark:bg-red-950/40 px-3.5 py-2.5 text-xs text-red-700 dark:text-red-300"
+              >
+                {error}
+              </div>
+            )}
+
+            {successNotice && (
+              <div
+                role="status"
+                className="mb-4 rounded-xl border border-emerald-200 dark:border-emerald-900/60 bg-emerald-50 dark:bg-emerald-950/40 px-3.5 py-2.5 text-xs text-emerald-700 dark:text-emerald-300"
+              >
+                {successNotice}
+              </div>
+            )}
+
+            <form onSubmit={(e) => void handleSubmit(e)} className="space-y-4">
+              {mode === 'register' && (
+                <div>
+                  <label htmlFor="auth-name" className="mb-1.5 block text-xs font-medium text-slate-700 dark:text-slate-300">
+                    Full name
+                  </label>
+                  <div className="relative">
+                    <User className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+                    <input
+                      id="auth-name"
+                      type="text"
+                      value={displayName}
+                      onChange={(e) => setDisplayName(e.target.value)}
+                      placeholder="Kartik Singh"
+                      required
+                      className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/80 pl-9 pr-3.5 py-2.5 text-sm focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20 transition-all"
+                    />
+                  </div>
+                </div>
+              )}
+
+              <div>
+                <label htmlFor="auth-email" className="mb-1.5 block text-xs font-medium text-slate-700 dark:text-slate-300">
+                  Email address
+                </label>
+                <div className="relative">
+                  <Mail className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+                  <input
+                    id="auth-email"
+                    type="email"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    placeholder="you@example.com"
+                    required
+                    className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/80 pl-9 pr-3.5 py-2.5 text-sm focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20 transition-all"
+                  />
+                </div>
+              </div>
+
+              {mode !== 'forgot' && (
+                <div>
+                  <div className="mb-1.5 flex items-center justify-between">
+                    <label htmlFor="auth-password" className="block text-xs font-medium text-slate-700 dark:text-slate-300">
+                      Password
+                    </label>
+                    {mode === 'login' && (
+                      <button
+                        type="button"
+                        onClick={() => switchMode('forgot')}
+                        className="text-xs font-medium text-blue-600 dark:text-blue-400 hover:underline cursor-pointer"
+                      >
+                        Forgot password?
+                      </button>
+                    )}
+                  </div>
+                  <div className="relative">
+                    <Lock className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+                    <input
+                      id="auth-password"
+                      type={showPassword ? 'text' : 'password'}
+                      value={password}
+                      onChange={(e) => setPassword(e.target.value)}
+                      placeholder="••••••••"
+                      required
+                      className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/80 pl-9 pr-10 py-2.5 text-sm focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20 transition-all"
+                    />
+                    <button
+                      type="button"
+                      onClick={() => setShowPassword((prev) => !prev)}
+                      aria-label={showPassword ? 'Hide password' : 'Show password'}
+                      className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded-md p-1 text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 cursor-pointer"
+                    >
+                      {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                    </button>
+                  </div>
+                </div>
+              )}
+
+              {mode === 'register' && (
+                <div>
+                  <label htmlFor="auth-confirm" className="mb-1.5 block text-xs font-medium text-slate-700 dark:text-slate-300">
+                    Confirm password
+                  </label>
+                  <div className="relative">
+                    <Lock className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+                    <input
+                      id="auth-confirm"
+                      type={showPassword ? 'text' : 'password'}
+                      value={confirmPassword}
+                      onChange={(e) => setConfirmPassword(e.target.value)}
+                      placeholder="••••••••"
+                      required
+                      className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/80 pl-9 pr-3.5 py-2.5 text-sm focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20 transition-all"
+                    />
+                  </div>
+                </div>
+              )}
+
+              <button
+                type="submit"
+                disabled={submitting || googleLoading}
+                className="flex w-full items-center justify-center gap-2 rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-blue-700 disabled:opacity-60 transition-all cursor-pointer"
+              >
+                {submitting ? (
+                  <Loader2 className="h-4 w-4 animate-spin" />
+                ) : (
+                  <>
+                    <span>
+                      {mode === 'login' && 'Sign in'}
+                      {mode === 'register' && 'Create account'}
+                      {mode === 'forgot' && 'Send reset link'}
+                    </span>
+                    <ArrowRight className="h-4 w-4" />
+                  </>
+                )}
+              </button>
+            </form>
+
+            <div className="mt-6 text-center text-xs text-slate-500 dark:text-slate-400">
+              {mode === 'login' && (
+                <span>
+                  New to PITECH-AI?{' '}
+                  <button
+                    type="button"
+                    onClick={() => switchMode('register')}
+                    className="font-semibold text-blue-600 dark:text-blue-400 hover:underline cursor-pointer"
+                  >
+                    Create your account
+                  </button>
+                </span>
+              )}
+              {mode === 'register' && (
+                <span>
+                  Already have an account?{' '}
+                  <button
+                    type="button"
+                    onClick={() => switchMode('login')}
+                    className="font-semibold text-blue-600 dark:text-blue-400 hover:underline cursor-pointer"
+                  >
+                    Sign in
+                  </button>
+                </span>
+              )}
+              {mode === 'forgot' && (
                 <button
                   type="button"
                   onClick={() => switchMode('login')}
-                  className="font-medium text-blue-600 dark:text-blue-400 hover:underline cursor-pointer"
+                  className="inline-flex items-center gap-1 font-semibold text-blue-600 dark:text-blue-400 hover:underline cursor-pointer"
                 >
-                  Sign in
+                  <ArrowLeft className="h-3.5 w-3.5" />
+                  Back to sign in
                 </button>
-              </>
-            )}
+              )}
+            </div>
           </div>
         </div>
 
-        <footer className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-200 dark:border-slate-800/80 pt-4 text-xs text-slate-500 dark:text-slate-400">
-          <span>PITECH AI · PITECHPEDIA</span>
-          <span>Secured by Firebase Authentication</span>
-        </footer>
+        <p className="text-center text-[11px] text-slate-400">
+          PITECH-AI · Intelligent Engineering Workspace
+        </p>
       </main>
     </div>
   );

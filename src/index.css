@@ -185,3 +185,25 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.animate-float-slow {
+  animation: floatSlow 5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-message-in,
+  .animate-typing-dot,
+  .animate-streaming-glow,
+  .animate-float-slow {
+    animation: none !important;
+  }
+}
