@@ -4,7 +4,7 @@ import multer from 'multer';
 import path from 'node:path';
 import fs from 'node:fs';
 import crypto from 'node:crypto';
-import { requireAuth } from './server/auth.ts';
+import { requireAuth, requireVerifiedAuth } from './server/auth.ts';
 import { parseDocumentBuffer } from './server/documentParser.ts';
 import {
   BASE_SYSTEM_INSTRUCTION,
@@ -89,7 +89,7 @@ export function createApp() {
   });
 
   // Streaming GroqCloud Chat Endpoint (SSE)
-  app.post('/api/chat', requireAuth, chatLimiter, async (req: Request, res: Response) => {
+  app.post('/api/chat', requireVerifiedAuth, chatLimiter, async (req: Request, res: Response) => {
     const parsed = chatRequestSchema.safeParse(req.body);
     if (!parsed.success) {
       res.status(400).json({
@@ -109,11 +109,12 @@ export function createApp() {
 
     const chatMessages = buildGroqMessages(history, message, documents, mode);
 
-    // AbortController cancels upstream generation cleanly when client disconnects
+    const upstreamAbort = new AbortController();
     let clientClosed = false;
-    req.on('close', () => {
+    res.on('close', () => {
       if (!res.writableEnded) {
         clientClosed = true;
+        upstreamAbort.abort();
       }
     });
 

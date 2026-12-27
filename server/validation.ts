@@ -39,7 +39,7 @@ export const updateConversationSchema = z.object({
   title: z.string().trim().min(1).max(160),
 });
 
-export const MAX_UPLOAD_BYTES = 30 * 1024 * 1024; // 30 MB
+export const MAX_UPLOAD_BYTES = 10 * 1024 * 1024; // 10 MiB
 
 export function sanitizeFileName(rawName: string): string {
   const base = rawName.split(/[/\\]/).pop() ?? 'document';

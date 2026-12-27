@@ -8,7 +8,7 @@ export const MAX_PREVIEW = 240;
 export const MAX_MESSAGE_CONTENT = 100000;
 export const MAX_PROMPT_INPUT = 20000;
 export const MAX_SYSTEM_PROMPT = 2000;
-export const MAX_UPLOAD_BYTES = 30 * 1024 * 1024;
+export const MAX_UPLOAD_BYTES = 10 * 1024 * 1024;
 export const ALLOWED_UPLOAD_EXTENSIONS = ['.pdf', '.txt', '.docx'];
 
 export const emailSchema = z
@@ -72,7 +72,7 @@ export function validateUploadFile(file: File): string | null {
     return 'Only PDF, TXT, and DOCX files are supported.';
   }
   if (file.size > MAX_UPLOAD_BYTES) {
-    return 'File exceeds the 30 MB upload limit.';
+    return 'File exceeds the 10 MB upload limit.';
   }
   return null;
 }

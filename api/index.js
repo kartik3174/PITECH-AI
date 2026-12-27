@@ -38872,6 +38872,18 @@ async function requireAuth(req, res, next) {
     });
   }
 }
+function requireVerifiedAuth(req, res, next) {
+  void requireAuth(req, res, () => {
+    if (!req.authUser?.emailVerified) {
+      res.status(403).json({
+        error: "Email verification is required to access this resource.",
+        code: "EMAIL_NOT_VERIFIED"
+      });
+      return;
+    }
+    next();
+  });
+}
 
 // server/documentParser.ts
 var import_mammoth = __toESM(require("mammoth"), 1);
@@ -38950,7 +38962,7 @@ function getGroqClient() {
   }
   return cachedClient;
 }
-var BASE_SYSTEM_INSTRUCTION = `You are PITECH AI, a precise, helpful, and security-conscious engineering and knowledge assistant developed for PITECHPEDIA.
+var BASE_SYSTEM_INSTRUCTION = `You are PITECH AI, a precise, helpful, and security-conscious engineering and knowledge assistant created and developed by Kartik Singh.
 - Provide clear, structured Markdown answers with fenced code blocks specifying the language when sharing code.
 - Be accurate and concise. Never invent facts, test results, credentials, or API outputs.
 - When analyzing uploaded documents, cite specific sections or points from the provided document content and clearly note when something is not found in the document.
@@ -38963,7 +38975,19 @@ function buildGroqMessages(history, currentMessage, documents, mode) {
 ${doc.extractedText}`
     ).join("\n\n");
     if (mode === "summarize") {
-      userPayload = `Please provide a clear, structured summary of the attached document(s).
+      userPayload = `Please provide a clear, structured summary with headings and essential conclusions of the attached document(s).
+
+${docContext}
+
+User instructions: ${currentMessage}`;
+    } else if (mode === "key_points") {
+      userPayload = `Extract concise, meaningful key points, important terminology, figures, and actionable findings from the attached document(s).
+
+${docContext}
+
+User instructions: ${currentMessage}`;
+    } else if (mode === "explain") {
+      userPayload = `Explain the attached document's concepts in clear language, retaining technical accuracy and using examples where useful.
 
 ${docContext}
 
@@ -38987,17 +39011,21 @@ User message: ${currentMessage}`;
 }
 async function* streamGroqChat(params) {
   const client = getGroqClient();
-  const stream = await client.chat.completions.create({
-    model: params.model,
-    stream: true,
-    temperature: params.temperature ?? 0.7,
-    max_tokens: params.maxTokens ?? 2048,
-    messages: [
-      { role: "system", content: params.systemInstruction },
-      ...params.messages
-    ]
-  });
+  const stream = await client.chat.completions.create(
+    {
+      model: params.model,
+      stream: true,
+      temperature: params.temperature ?? 0.7,
+      max_tokens: params.maxTokens ?? 2048,
+      messages: [
+        { role: "system", content: params.systemInstruction },
+        ...params.messages
+      ]
+    },
+    params.signal ? { signal: params.signal } : void 0
+  );
   for await (const chunk of stream) {
+    if (params.signal?.aborted) break;
     const delta = chunk.choices?.[0]?.delta?.content;
     if (delta) yield delta;
   }
@@ -39125,7 +39153,7 @@ var createConversationSchema = import_zod.z.object({
 var updateConversationSchema = import_zod.z.object({
   title: import_zod.z.string().trim().min(1).max(160)
 });
-var MAX_UPLOAD_BYTES = 30 * 1024 * 1024;
+var MAX_UPLOAD_BYTES = 10 * 1024 * 1024;
 function sanitizeFileName(rawName) {
   const base = rawName.split(/[/\\]/).pop() ?? "document";
   const cleaned = base.replace(/[^a-zA-Z0-9._\-\s]/g, "_").trim();
@@ -39220,7 +39248,7 @@ function createApp() {
       user: req.authUser
     });
   });
-  app2.post("/api/chat", requireAuth, chatLimiter, async (req, res) => {
+  app2.post("/api/chat", requireVerifiedAuth, chatLimiter, async (req, res) => {
     const parsed = chatRequestSchema.safeParse(req.body);
     if (!parsed.success) {
       res.status(400).json({
@@ -39237,10 +39265,12 @@ function createApp() {
 Additional user preferences:
 ${systemPrompt.trim()}` : BASE_SYSTEM_INSTRUCTION;
     const chatMessages = buildGroqMessages(history, message2, documents, mode);
+    const upstreamAbort = new AbortController();
     let clientClosed = false;
-    req.on("close", () => {
+    res.on("close", () => {
       if (!res.writableEnded) {
         clientClosed = true;
+        upstreamAbort.abort();
       }
     });
     try {

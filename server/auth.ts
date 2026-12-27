@@ -88,4 +88,17 @@ export async function requireAuth(req: Request, res: Response, next: NextFunctio
   }
 }
 
+export function requireVerifiedAuth(req: Request, res: Response, next: NextFunction): void {
+  void requireAuth(req, res, () => {
+    if (!req.authUser?.emailVerified) {
+      res.status(403).json({
+        error: 'Email verification is required to access this resource.',
+        code: 'EMAIL_NOT_VERIFIED',
+      });
+      return;
+    }
+    next();
+  });
+}
+
 export const BOOTSTRAPPED_ADMIN_EMAIL = 'kartiksinghrajpoot2000@gmail.com';

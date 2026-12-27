@@ -40,7 +40,7 @@ export function getGroqClient(): Groq {
   return cachedClient;
 }
 
-export const BASE_SYSTEM_INSTRUCTION = `You are PITECH AI, a precise, helpful, and security-conscious engineering and knowledge assistant developed for PITECHPEDIA.
+export const BASE_SYSTEM_INSTRUCTION = `You are PITECH AI, a precise, helpful, and security-conscious engineering and knowledge assistant created and developed by Kartik Singh.
 - Provide clear, structured Markdown answers with fenced code blocks specifying the language when sharing code.
 - Be accurate and concise. Never invent facts, test results, credentials, or API outputs.
 - When analyzing uploaded documents, cite specific sections or points from the provided document content and clearly note when something is not found in the document.
@@ -63,7 +63,11 @@ export function buildGroqMessages(
       .join('\n\n');
 
     if (mode === 'summarize') {
-      userPayload = `Please provide a clear, structured summary of the attached document(s).\n\n${docContext}\n\nUser instructions: ${currentMessage}`;
+      userPayload = `Please provide a clear, structured summary with headings and essential conclusions of the attached document(s).\n\n${docContext}\n\nUser instructions: ${currentMessage}`;
+    } else if (mode === 'key_points') {
+      userPayload = `Extract concise, meaningful key points, important terminology, figures, and actionable findings from the attached document(s).\n\n${docContext}\n\nUser instructions: ${currentMessage}`;
+    } else if (mode === 'explain') {
+      userPayload = `Explain the attached document's concepts in clear language, retaining technical accuracy and using examples where useful.\n\n${docContext}\n\nUser instructions: ${currentMessage}`;
     } else if (mode === 'qa') {
       userPayload = `Answer the user's question using the attached document(s). If the answer is not present in the documents, state that clearly.\n\n${docContext}\n\nQuestion: ${currentMessage}`;
     } else {
@@ -80,23 +84,28 @@ export function buildGroqMessages(
 export async function* streamGroqChat(params: {
   model: string;
   systemInstruction: string;
-  messages: Array<{ role: 'user' | 'assistant'; content: string }>;
+  messages: Array<{ role: 'user' | 'assistant' | 'content' extends never ? never : 'user' | 'assistant'; content: string }>;
   temperature?: number;
   maxTokens?: number;
+  signal?: AbortSignal;
 }): AsyncGenerator<string> {
   const client = getGroqClient();
-  const stream = await client.chat.completions.create({
-    model: params.model,
-    stream: true,
-    temperature: params.temperature ?? 0.7,
-    max_tokens: params.maxTokens ?? 2048,
-    messages: [
-      { role: 'system', content: params.systemInstruction },
-      ...params.messages,
-    ],
-  });
+  const stream = await client.chat.completions.create(
+    {
+      model: params.model,
+      stream: true,
+      temperature: params.temperature ?? 0.7,
+      max_tokens: params.maxTokens ?? 2048,
+      messages: [
+        { role: 'system', content: params.systemInstruction },
+        ...params.messages,
+      ],
+    },
+    params.signal ? { signal: params.signal } : undefined
+  );
 
   for await (const chunk of stream) {
+    if (params.signal?.aborted) break;
     const delta = chunk.choices?.[0]?.delta?.content;
     if (delta) yield delta;
   }
