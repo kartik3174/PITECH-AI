@@ -96,7 +96,7 @@ export function AdminDashboard() {
   }, [users, usageLogs]);
 
   const handleToggleAdminRole = async (target: UserProfile) => {
-    if (!isBootstrappedAdmin || !user || target.uid === user.id) return;
+    if (!isBootstrappedAdmin || !user || target.uid === user.id || target.role === 'super_admin') return;
     setBusyUid(target.uid);
     const currentlyAdmin = adminUids.has(target.uid) || target.role !== 'user';
     try {
@@ -284,7 +284,7 @@ export function AdminDashboard() {
                 <tbody className="divide-y divide-slate-100 dark:divide-slate-800/70">
                   {users.map((u) => {
                     const rowIsAdmin = adminUids.has(u.uid) || u.role !== 'user';
-                    const isSelf = u.uid === user?.id;
+                    const isSelf = u.uid === user?.id || u.role === 'super_admin';
                     return (
                       <tr key={u.uid} className="hover:bg-slate-50 dark:hover:bg-slate-800/35">
                         <td className="py-3 pr-4 font-medium text-slate-900 dark:text-slate-100">
