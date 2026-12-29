@@ -488,19 +488,31 @@ export function createApp() {
     }
 
     try {
-      const { data, error } = await getSupabaseAdminClient()
+      const supabase = getSupabaseAdminClient();
+      const { data: target, error: lookupError } = await supabase
+        .from('profiles')
+        .select('role')
+        .eq('id', targetUid)
+        .maybeSingle();
+
+      if (lookupError) throw lookupError;
+      if (!target) {
+        res.status(404).json({ error: 'User profile not found.', code: 'USER_NOT_FOUND' });
+        return;
+      }
+      if (target.role === 'super_admin') {
+        res.status(403).json({ error: 'A super-administrator role cannot be changed through this endpoint.', code: 'SUPER_ADMIN_PROTECTED' });
+        return;
+      }
+
+      const { data, error } = await supabase
         .from('profiles')
         .update({ role, updated_at: new Date().toISOString() })
         .eq('id', targetUid)
         .select('id, role')
-        .maybeSingle();
+        .single();
 
       if (error) throw error;
-      if (!data) {
-        res.status(404).json({ error: 'User profile not found.', code: 'USER_NOT_FOUND' });
-        return;
-      }
-
       res.json({ ok: true, uid: data.id, role: data.role });
     } catch (error) {
       console.error('Failed to update administrator role:', error instanceof Error ? error.message : error);
