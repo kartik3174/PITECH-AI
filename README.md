@@ -116,7 +116,7 @@ Document uploads are currently parsed in server memory. The app stores document 
 3. Run the complete migration in supabase/migrations/202612290001_initial_schema.sql. It creates the required tables, signup profile trigger, indexes, RLS policies, and Realtime publication membership.
 4. In Project Settings → API, copy the Project URL and publishable/anon key. Copy the service-role/secret key separately for the server only.
 5. In Authentication → URL Configuration, set the Site URL and add your local and production callback URLs to the allowed redirect URLs. For local development, use http://localhost:3000; add your deployed Vercel origin for production.
-6. In Authentication → Providers, enable Email. Enable Google only if you want the Google sign-in button to work; that provider requires its own Google OAuth client configuration and authorized redirect URI in Google Cloud Console.
+6. In Authentication → Providers, enable Email. Google sign-in is disabled by default. Keep VITE_ENABLE_GOOGLE_SIGN_IN=false to use email/password only and avoid Google Cloud OAuth setup. To show the Google sign-in button, set VITE_ENABLE_GOOGLE_SIGN_IN=true, enable Google in Supabase Auth, and configure its Google OAuth client and authorized redirect URI.
 
 The database migration creates each user's profile automatically when Supabase Auth creates the account. Do not manually create profile rows for new registrations.
 
@@ -162,6 +162,7 @@ The Express server mounts Vite in development. The default port is 3000 unless P
 |---|---|---|
 | VITE_SUPABASE_URL | Browser | Supabase project URL |
 | VITE_SUPABASE_ANON_KEY | Browser | Public publishable/anon key; protected by RLS |
+| VITE_ENABLE_GOOGLE_SIGN_IN | Browser | Optional Google OAuth button; defaults to false |
 | SUPABASE_URL | Server | Supabase project URL |
 | SUPABASE_ANON_KEY | Server | Public key used to verify access tokens |
 | SUPABASE_SERVICE_ROLE_KEY | Server only | Privileged database operations; bypasses RLS |
