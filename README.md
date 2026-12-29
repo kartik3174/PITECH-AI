@@ -193,7 +193,7 @@ The Express server mounts Vite in development. The default port is 3000 unless P
 | GET | /api/admin/overview | Protected administrator overview |
 | PATCH | /api/admin/users/:uid/role | Grant/revoke ordinary administrator role |
 
-Protected endpoints require a Supabase access token in the Authorization: Bearer <token> header. The chat endpoint streams events such as meta, delta, done, and error.
+Protected endpoints require a Supabase access token in the Authorization: Bearer SUPABASE_ACCESS_TOKEN header. The chat endpoint streams events such as meta, delta, done, and error.
 
 ## Provision the first super administrator
 
