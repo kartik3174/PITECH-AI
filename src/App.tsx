@@ -111,7 +111,7 @@ function WorkspaceShell() {
           <div className="w-10" aria-hidden="true" />
         </header>
 
-        {/* Email Verification Banner (required by Firestore security rules for writes) */}
+        {/* Email Verification Banner (required for verified Supabase operations) */}
         {needsEmailVerification && (
           <div
             role="alert"
