@@ -25,6 +25,7 @@ import {
 type AuthMode = 'login' | 'register' | 'forgot';
 
 const BACKDROP_IMAGE = '/src/assets/images/auth_workspace_backdrop_1797778961796.jpg';
+const GOOGLE_SIGN_IN_ENABLED = import.meta.env.VITE_ENABLE_GOOGLE_SIGN_IN === 'true';
 
 export function AuthScreen() {
   const { signInWithGoogle, signInWithEmail, registerWithEmail, requestPasswordReset } = useAuth();
@@ -222,7 +223,7 @@ export function AuthScreen() {
               </p>
             </div>
 
-            {mode !== 'forgot' && (
+            {mode !== 'forgot' && GOOGLE_SIGN_IN_ENABLED && (
               <>
                 <button
                   type="button"
