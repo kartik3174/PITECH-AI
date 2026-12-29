@@ -2,291 +2,246 @@
 
 **An AI-powered conversational assistant for learning, programming guidance, document assistance, and software-testing support.**
 
-PITECH-AI is a full-stack web application with a React and TypeScript interface, an Express API, Firebase Authentication, and GroqCloud-powered chat generation.
+PITECH-AI is a full-stack web application built with React, TypeScript, Vite, Node.js, Express, Supabase Auth, Supabase Postgres, and GroqCloud.
 
-> **Provider configuration:** The application source currently contains a GroqCloud integration. Keep the Groq API key in a server-side environment file; never commit real credentials.
+The application uses **Supabase for authentication and application data** and **GroqCloud for AI responses**. It does not require Firebase or a Google Cloud backend. Google OAuth can be enabled as an optional sign-in method; email/password authentication works without Google OAuth credentials.
 
-## Contents
+## Architecture
 
-- [Overview](#overview)
-- [Current architecture](#current-architecture)
-- [Features reflected in the codebase](#features-reflected-in-the-codebase)
-- [Technology stack](#technology-stack)
-- [Repository structure](#repository-structure)
-- [Prerequisites](#prerequisites)
-- [Local setup](#local-setup)
-- [Environment variables](#environment-variables)
-- [API endpoints](#api-endpoints)
-- [Authentication and data persistence](#authentication-and-data-persistence)
-- [Document handling](#document-handling)
-- [Quality checks](#quality-checks)
-- [Deployment notes](#deployment-notes)
-- [Security notes](#security-notes)
-- [Current implementation notes](#current-implementation-notes)
-- [Internship context](#internship-context)
-- [License](#license)
-
-## Overview
-
-PITECH-AI is intended to provide an interactive assistant experience for interns and developers. Users can ask technical questions, work through programming concepts, request help with software-testing scenarios, and use document-related chat modes.
-
-The repository includes a browser-based React application, a Node.js/Express server, Firebase client authentication, Firestore-oriented conversation synchronization, document text extraction, and a server-side GroqCloud integration.
-
-## Current architecture
-
-```mermaid
+~~~mermaid
 flowchart TD
-    U[User] --> UI[React + TypeScript UI]
-    UI -->|Firebase ID token| API[Express API]
-    API --> AUTH[Firebase Admin token verification]
-    AUTH --> CHAT[Chat and document routes]
-    CHAT --> GROQ[GroqCloud API]
-    GROQ -->|streamed response| API
-    API --> UI
-    UI <--> FIRESTORE[Cloud Firestore via Firebase client SDK]
-```
+  U[User] --> UI[React + TypeScript]
+  UI --> AUTH[Supabase Auth]
+  UI <--> DB[Supabase Postgres with RLS]
+  UI --> API[Express API]
+  AUTH -->|Supabase access token| API
+  API -->|Verify token| AUTH
+  API --> GROQ[GroqCloud]
+  GROQ -->|Streamed response| API
+  API --> UI
+  API -->|Server-only service key| DB
+~~~
 
-The chat endpoint streams server-generated responses using Server-Sent Events (SSE). The frontend consumes the stream and updates the conversation interface. Conversation persistence is handled by the Firebase client-side integration and Firestore security rules in this project.
+- **Supabase Auth:** email/password registration, email confirmation, Google OAuth (optional), password reset, and user sessions.
+- **Supabase Postgres:** user profiles, preferences, conversations, messages, uploaded-file metadata, and server-side AI usage logs.
+- **Row Level Security (RLS):** authenticated users can only access their own profiles, chats, messages, and file metadata.
+- **Express API:** verifies Supabase access tokens, streams chat responses, parses documents, and performs privileged admin operations.
+- **GroqCloud:** generates assistant responses and conversation titles.
+- **Vercel:** deployment configuration is included.
 
-## Features reflected in the codebase
+Document uploads are currently parsed in server memory. The app stores document metadata and extracted text in Postgres; it does not persist the original file bytes in object storage.
 
-The repository contains implementation for the following areas:
+## Features
 
-- Chat workspace with streamed assistant responses.
-- Firebase Authentication integration and server-side ID-token verification.
-- Firestore conversation hooks and security rules.
-- Conversation title generation through the configured Groq model.
-- Document upload and text extraction for supported PDF, TXT, and DOCX files.
-- Document-aware chat modes, including summarization and question answering.
-- Request validation, rate limiting, and upload size/type checks.
+- Streaming assistant responses using Server-Sent Events (SSE).
+- Email/password registration and login.
+- Email confirmation and password-reset flows.
+- Optional Google sign-in through Supabase OAuth.
+- Persistent user profiles and application settings.
+- Conversation history, rename, clear, and delete.
+- PDF, TXT, and DOCX text extraction and document-aware chat modes.
+- Protected administrator dashboard and usage metrics.
+- Server-side rate limiting, request validation, and upload checks.
 - Markdown and code response rendering.
-- Theme, toast, and authentication contexts.
 - Unit/component tests using Vitest and React Testing Library.
-
-Feature behaviour should be verified in the running application and deployed environment before being described as production-ready.
 
 ## Technology stack
 
-| Area | Technologies present in the repository |
+| Area | Technologies |
 |---|---|
 | Frontend | React, TypeScript, Vite |
 | Styling | Tailwind CSS |
 | Backend | Node.js, Express, TypeScript |
-| LLM inference | GroqCloud API via `groq-sdk` |
-| Authentication | Firebase Authentication, Firebase Admin |
-| Conversation data | Cloud Firestore |
-| Validation | Zod |
-| Document processing | `pdf-parse`, Mammoth |
+| AI inference | GroqCloud API via groq-sdk |
+| Authentication | Supabase Auth |
+| Database | Supabase Postgres |
+| Database security | PostgreSQL Row Level Security |
+| Document processing | pdf-parse, Mammoth |
 | Upload handling | Multer |
+| Validation | Zod |
 | Testing | Vitest, React Testing Library, jsdom |
-| Code quality | TypeScript, ESLint |
-| Deployment configuration | Vercel configuration is present |
-
-The project uses Vite, not Next.js, according to the current root `package.json` and `vite.config.ts`.
+| Deployment | Vercel |
 
 ## Repository structure
 
-```text
+~~~text
 .
 ├── api/
 │   └── index.js
 ├── docs/
+│   ├── PRODUCTION_SETUP.md
 │   └── qa/
 │       └── TEST_PLAN.md
+├── scripts/
+│   └── set-admin.ts
 ├── server/
 │   ├── auth.ts
 │   ├── documentParser.ts
 │   ├── groq.ts
 │   ├── rateLimit.ts
-│   ├── validation.ts
+│   ├── supabase.ts
+│   ├── usage.ts
 │   └── vercel-entry.ts
 ├── src/
 │   ├── components/
-│   │   ├── admin/
-│   │   ├── auth/
-│   │   ├── chat/
-│   │   ├── layout/
-│   │   ├── settings/
-│   │   └── ui/
 │   ├── context/
 │   ├── hooks/
 │   ├── lib/
+│   │   ├── api.ts
+│   │   └── supabase.ts
 │   └── types/
+├── supabase/
+│   └── migrations/
+│       └── 202612290001_initial_schema.sql
 ├── tests/
 ├── .env.example
-├── firestore.rules
-├── storage.rules
 ├── package.json
 ├── server.ts
 ├── vite.config.ts
-└── vitest.config.ts
-```
+└── vercel.json
+~~~
 
 ## Prerequisites
 
-- Node.js 22.x (the root package declares Node 22).
-- npm.
-- A Firebase project with Authentication and Firestore configured.
-- A GroqCloud account and API key.
-- Git.
+- Node.js 22.x
+- npm
+- A Supabase project
+- A GroqCloud account and API key
+- Git
+
+## Supabase setup
+
+1. Create a project at https://supabase.com/.
+2. Open the project's SQL Editor.
+3. Run the complete migration in supabase/migrations/202612290001_initial_schema.sql. It creates the required tables, signup profile trigger, indexes, RLS policies, and Realtime publication membership.
+4. In Project Settings → API, copy the Project URL and publishable/anon key. Copy the service-role/secret key separately for the server only.
+5. In Authentication → URL Configuration, set the Site URL and add your local and production callback URLs to the allowed redirect URLs. For local development, use http://localhost:3000; add your deployed Vercel origin for production.
+6. In Authentication → Providers, enable Email. Enable Google only if you want the Google sign-in button to work; that provider requires its own Google OAuth client configuration and authorized redirect URI in Google Cloud Console.
+
+The database migration creates each user's profile automatically when Supabase Auth creates the account. Do not manually create profile rows for new registrations.
 
 ## Local setup
 
 1. Clone the repository:
 
-   ```bash
+   ~~~bash
    git clone https://github.com/kartik3174/PITECH-AI.git
    cd PITECH-AI
-   ```
+   ~~~
 
 2. Install dependencies:
 
-   ```bash
+   ~~~bash
    npm install
-   ```
+   ~~~
 
-3. Create a local environment file:
+3. Create your local environment file:
 
    **Windows PowerShell**
-   ```powershell
+   ~~~powershell
    Copy-Item .env.example .env
-   ```
+   ~~~
 
    **macOS / Linux**
-   ```bash
+   ~~~bash
    cp .env.example .env
-   ```
+   ~~~
 
-4. Add the required values to `.env`. Do not commit this file.
+4. Fill in the Supabase and GroqCloud values in .env. Never commit this file.
+5. Start the application:
 
-5. Start the development server:
-
-   ```bash
+   ~~~bash
    npm run dev
-   ```
+   ~~~
 
-The server script starts the Express API and mounts Vite middleware in development. The default port is 3000 unless `PORT` is set.
+The Express server mounts Vite in development. The default port is 3000 unless PORT is set.
 
 ## Environment variables
 
-The committed `.env.example` provides the GroqCloud and application URL placeholders:
+| Variable | Used by | Purpose |
+|---|---|---|
+| VITE_SUPABASE_URL | Browser | Supabase project URL |
+| VITE_SUPABASE_ANON_KEY | Browser | Public publishable/anon key; protected by RLS |
+| SUPABASE_URL | Server | Supabase project URL |
+| SUPABASE_ANON_KEY | Server | Public key used to verify access tokens |
+| SUPABASE_SERVICE_ROLE_KEY | Server only | Privileged database operations; bypasses RLS |
+| GROQ_API_KEY | Server only | GroqCloud API key |
+| GROQ_BASE_URL | Server | Groq API base URL |
+| GROQ_MODEL | Server | Groq model ID |
+| APP_URL | Deployment | Application base URL |
+| UPSTASH_REDIS_REST_URL | Optional server | Distributed rate-limit Redis URL |
+| UPSTASH_REDIS_REST_TOKEN | Optional server | Distributed rate-limit Redis token |
 
-| Variable | Purpose |
-|---|---|
-| `GROQ_API_KEY` | Secret GroqCloud API key; server-side only |
-| `GROQ_BASE_URL` | Groq API base URL |
-| `GROQ_MODEL` | Model ID available to the GroqCloud project |
-| `APP_URL` | Application URL used by deployment/configuration |
-
-Example (replace the placeholder with your own key locally):
-
-```env
-GROQ_API_KEY="YOUR_GROQ_API_KEY"
-GROQ_BASE_URL="https://api.groq.com/openai/v1"
-GROQ_MODEL="openai/gpt-oss-20b"
-APP_URL="http://localhost:3000"
-```
-
-The model ID must be enabled and available for the GroqCloud account. The server reads the API key from its environment; do not use a `VITE_` or other browser-exposed prefix for the secret.
-
-Firebase client configuration is read by the Firebase client module. Consult `src/lib/firebase.ts` and configure the Firebase values required by that module in the local environment. Server-side token verification is implemented in `server/auth.ts`; configure the Firebase Admin credentials required there for the target environment. Never place private service-account keys in source control.
+**Security:** Never add the Supabase service-role/secret key to a VITE_ variable, browser code, or source control. The browser only receives the publishable/anon key; RLS policies restrict its access.
 
 ## API endpoints
 
-The Express application in `server.ts` defines the following routes:
-
 | Method | Endpoint | Purpose |
 |---|---|---|
-| GET | `/api/health` | API health and configured default model |
-| GET | `/api/auth/verify` | Verify the authenticated Firebase user |
-| POST | `/api/chat` | Authenticated streaming chat (SSE) |
-| POST | `/api/title` | Generate a conversation title |
-| POST | `/api/documents` | Authenticated document upload and text extraction |
-| GET | `/api/conversations` | Return conversation persistence information |
-| POST | `/api/conversations` | Validate a new conversation payload |
-| PATCH | `/api/conversations/:id` | Validate conversation updates |
-| DELETE | `/api/conversations/:id` | Validate a conversation deletion request |
-| GET | `/api/usage` | Return usage persistence information |
+| GET | /api/health | API health and configured model |
+| GET | /api/auth/verify | Verify Supabase access token |
+| POST | /api/chat | Authenticated streaming chat |
+| POST | /api/title | Generate a conversation title |
+| POST | /api/documents | Authenticated document parsing |
+| GET | /api/conversations | Describe conversation persistence |
+| POST | /api/conversations | Validate a conversation payload |
+| PATCH | /api/conversations/:id | Validate conversation updates |
+| DELETE | /api/conversations/:id | Delete an owned conversation |
+| DELETE | /api/conversations/:id/messages | Clear messages from an owned conversation |
+| GET | /api/usage | Describe usage persistence |
+| GET | /api/admin/overview | Protected administrator overview |
+| PATCH | /api/admin/users/:uid/role | Grant/revoke ordinary administrator role |
 
-Protected endpoints require a Firebase ID token in the `Authorization: Bearer <token>` header. The chat route streams events such as `meta`, `delta`, `done`, and `error`.
+Protected endpoints require a Supabase access token in the Authorization: Bearer <token> header. The chat endpoint streams events such as meta, delta, done, and error.
 
-Example health check:
+## Provision the first super administrator
 
-```bash
-curl http://localhost:3000/api/health
-```
+1. Register and confirm the account in PITECH-AI.
+2. In Supabase Authentication → Users, copy the account's UUID.
+3. Configure SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY in your local .env.
+4. Run:
 
-Example authenticated chat request (replace the token with a short-lived Firebase ID token; do not publish it):
+   ~~~bash
+   npm run set-admin -- <SUPABASE_USER_UUID> --super-admin
+   ~~~
 
-```bash
-curl -N http://localhost:3000/api/chat \
-  -H "Authorization: Bearer YOUR_FIREBASE_ID_TOKEN" \
-  -H "Content-Type: application/json" \
-  -d '{
-    "message": "Explain boundary value analysis.",
-    "history": [],
-    "documents": [],
-    "mode": "chat"
-  }'
-```
+To grant an ordinary administrator:
 
-## Authentication and data persistence
+~~~bash
+npm run set-admin -- <SUPABASE_USER_UUID>
+~~~
 
-- The frontend obtains a Firebase ID token for the signed-in user.
-- Protected Express routes use Firebase Admin verification middleware.
-- Firestore access is governed by the rules in `firestore.rules`.
-- The client-side conversation hook is located at `src/hooks/useConversations.ts`.
-- Review Firestore rules before deploying and test access using separate user accounts.
+To revoke administrator access:
 
-The conversation REST routes currently validate request data and describe client-side Firestore persistence; the client SDK and Firestore rules are responsible for the actual conversation synchronization.
+~~~bash
+npm run set-admin -- <SUPABASE_USER_UUID> --revoke
+~~~
 
-## Document handling
+The service key is server-only. The administrator API does not permit users to elevate their own role or grant another super-administrator.
 
-The upload endpoint accepts supported PDF, TXT, and DOCX files. It uses an in-memory upload handler, file-size limits, filename sanitisation, file-content checks, and a document parser. Extracted text is returned to the client for use in document-aware chat requests.
+## Deployment
 
-Do not upload confidential or sensitive documents unless the deployment's data-handling and retention requirements have been reviewed.
+1. Import the repository into Vercel.
+2. Set the Vercel Build Command to npm run vercel-build (also configured in vercel.json).
+3. Add all required Supabase and GroqCloud environment variables in Vercel Project Settings.
+4. Add the production Vercel URL to Supabase Auth's allowed redirect URLs.
+5. Run the SQL migration before deploying the application.
+6. Verify email/password registration, OAuth if enabled, chat streaming, conversation persistence, document parsing, and admin access in the deployed environment.
+
+## Migrating existing Firebase data
+
+This code branch replaces Firebase with Supabase; it does not automatically transfer existing Firebase Auth users, passwords, Firestore conversations, or stored records. Existing Firebase data must be exported and imported separately. Passwords are not portable as plain text; users may need to reset their passwords or use an approved identity migration process.
 
 ## Quality checks
 
-The root `package.json` defines these scripts:
+~~~bash
+npm run lint
+npm test
+npm run build
+npm run build:api
+~~~
 
-```bash
-npm run lint       # TypeScript type-check (tsc --noEmit)
-npm test           # Vitest test suite
-npm run build      # Vite production build
-npm run lint:rules # ESLint Firestore rules configuration
-```
-
-Run the checks locally before submitting changes. This README does not claim that the checks have been run for every commit or deployment.
-
-## Deployment notes
-
-A Vercel configuration and serverless entry file are present in the repository. Before deployment:
-
-1. Configure the environment variables in the hosting provider's project settings.
-2. Set the GroqCloud key only as a server-side secret.
-3. Configure Firebase authorised domains and production Firebase settings.
-4. Review Firestore and Storage security rules.
-5. Run the build and tests.
-6. Verify the serverless route behaviour and streamed responses in the deployed environment.
-
-The local development command uses the Express server in `server.ts`; confirm the production routing configuration in `vercel.json` and `server/vercel-entry.ts` before deployment.
-
-## Security notes
-
-- Never commit `.env`, `.env.local`, API keys, Firebase service-account JSON, or private keys.
-- The repository's `.gitignore` excludes `.env*` while allowing `.env.example`.
-- Keep GroqCloud API calls on the server.
-- Keep Firebase Authentication and Firestore security rules enabled.
-- Apply rate limits and validate user input; review limits for the production hosting topology.
-- Rotate any credential that has been exposed in chat, logs, screenshots, or source control.
-
-## Current implementation notes
-
-- GroqCloud is the LLM provider referenced by the current server integration.
-- The default model is controlled by `GROQ_MODEL`; the example value is a configuration example and must be confirmed as available in your account.
-- Firebase conversation synchronisation is client-side under Firestore rules.
-- Confirm all features and tests in the actual target environment before treating them as production-verified.
+The CI workflow installs dependencies, runs TypeScript checks and tests, and builds the frontend and API. Run npm install after changing dependencies so npm refreshes package-lock.json before using npm ci in another environment.
 
 ## Internship context
 
@@ -298,4 +253,4 @@ The local development command uses the Express server in `server.ts`; confirm th
 
 ## License
 
-No open-source license is specified in the repository at the time this README was updated. All rights remain with the project owner unless a license is added.
+No open-source license is specified. All rights remain with the project owner unless a license is added.
