@@ -22,7 +22,7 @@ export function SettingsView({ conversationCount, onClearAllHistory }: SettingsV
   const { theme } = useTheme();
   const { toast } = useToast();
 
-  const [displayName, setDisplayName] = useState(profile?.displayName || user?.displayName || '');
+  const [displayName, setDisplayName] = useState(profile?.displayName || String(user?.user_metadata?.display_name || user?.user_metadata?.full_name || ''));
   const [jobTitle, setJobTitle] = useState(profile?.jobTitle || '');
   const [organization, setOrganization] = useState(profile?.organization || '');
   const [systemPrompt, setSystemPrompt] = useState(settings.systemPrompt || '');
