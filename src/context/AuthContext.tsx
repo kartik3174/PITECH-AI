@@ -3,36 +3,14 @@ import {
   useCallback,
   useContext,
   useEffect,
+  useMemo,
   useState,
   type ReactNode,
 } from 'react';
-import {
-  createUserWithEmailAndPassword,
-  onAuthStateChanged,
-  reload,
-  sendEmailVerification,
-  sendPasswordResetEmail,
-  signInWithEmailAndPassword,
-  signInWithPopup,
-  signOut,
-  updateProfile as updateFirebaseProfile,
-  type User,
-} from 'firebase/auth';
-import {
-  doc,
-  getDoc,
-  serverTimestamp,
-  setDoc,
-  updateDoc,
-} from 'firebase/firestore';
-import { auth, BOOTSTRAPPED_ADMIN_EMAIL, db, googleProvider } from '@/src/lib/firebase';
-import { handleFirestoreError, OperationType } from '@/src/lib/firestoreError';
-import { isValidSafeUrl } from '@/src/lib/utils';
-import {
-  DEFAULT_USER_SETTINGS,
-  type UserProfile,
-  type UserSettings,
-} from '@/src/types';
+import type { User } from '@supabase/supabase-js';
+import { getSupabaseClient } from '@/src/lib/supabase';
+import type { UserProfile, UserSettings } from '@/src/types';
+import { DEFAULT_USER_SETTINGS } from '@/src/types';
 import { useTheme } from './ThemeContext';
 
 interface AuthContextValue {
@@ -58,278 +36,262 @@ interface AuthContextValue {
   updateUserSettings: (partial: Partial<UserSettings>) => Promise<void>;
 }
 
+interface ProfileRow {
+  id: string;
+  email: string;
+  display_name: string;
+  photo_url: string | null;
+  role: 'user' | 'admin' | 'super_admin';
+  job_title: string | null;
+  organization: string | null;
+  settings: UserSettings | null;
+  created_at: string;
+  updated_at: string;
+}
+
 const AuthContext = createContext<AuthContextValue | null>(null);
 
-function friendlyAuthError(err: unknown): string {
-  const code = (err as { code?: string })?.code ?? '';
-  switch (code) {
-    case 'auth/popup-closed-by-user':
-      return 'Sign-in window was closed before completing.';
-    case 'auth/popup-blocked':
-      return 'Pop-up was blocked by your browser. Please allow pop-ups and try again.';
-    case 'auth/invalid-credential':
-    case 'auth/wrong-password':
-    case 'auth/user-not-found':
-      return 'Invalid email or password.';
-    case 'auth/email-already-in-use':
-      return 'An account with this email already exists.';
-    case 'auth/weak-password':
-      return 'Password should be at least 6 characters (8+ recommended).';
-    case 'auth/too-many-requests':
-      return 'Too many attempts. Please wait a few minutes and try again.';
-    case 'auth/operation-not-allowed':
-      return 'Email/password sign-in is not enabled in Firebase Console yet. Enable it under Authentication > Sign-in method, or use Google Sign-In.';
-    case 'auth/network-request-failed':
-      return 'Network error. Check your internet connection and try again.';
-    default:
-      return err instanceof Error ? err.message : 'Authentication failed. Please try again.';
+function mapProfile(row: ProfileRow): UserProfile {
+  return {
+    uid: row.id,
+    email: row.email,
+    displayName: row.display_name,
+    photoURL: row.photo_url ?? undefined,
+    role: row.role,
+    jobTitle: row.job_title ?? undefined,
+    organization: row.organization ?? undefined,
+    settings: row.settings ?? DEFAULT_USER_SETTINGS,
+    createdAt: row.created_at,
+    updatedAt: row.updated_at,
+  };
+}
+
+function authError(error: unknown): Error {
+  const message = error instanceof Error ? error.message : 'Authentication failed. Please try again.';
+  if (/invalid login credentials/i.test(message)) return new Error('Invalid email or password.');
+  if (/already registered|user already registered/i.test(message)) {
+    return new Error('An account with this email already exists.');
   }
+  if (/email not confirmed/i.test(message)) {
+    return new Error('Please verify your email address before signing in.');
+  }
+  return new Error(message);
 }
 
 export function AuthProvider({ children }: { children: ReactNode }) {
   const { setTheme } = useTheme();
   const [user, setUser] = useState<User | null>(null);
   const [profile, setProfile] = useState<UserProfile | null>(null);
-  const [isAdmin, setIsAdmin] = useState(false);
   const [authReady, setAuthReady] = useState(false);
 
-  const isBootstrappedAdmin = Boolean(
-    user && user.emailVerified && user.email === BOOTSTRAPPED_ADMIN_EMAIL
-  );
-  const needsEmailVerification = Boolean(user && !user.emailVerified);
+  const loadProfile = useCallback(async (currentUser: User) => {
+    const { data, error } = await getSupabaseClient()
+      .from('profiles')
+      .select('*')
+      .eq('id', currentUser.id)
+      .maybeSingle();
 
-  const loadOrCreateProfile = useCallback(
-    async (firebaseUser: User) => {
-      const userRef = doc(db, 'users', firebaseUser.uid);
-      const bootstrapped =
-        firebaseUser.emailVerified && firebaseUser.email === BOOTSTRAPPED_ADMIN_EMAIL;
+    if (error) throw error;
+    if (!data) {
+      throw new Error('Your profile was not created. Apply the Supabase database migration and try again.');
+    }
 
-      // Check admin status from trusted admins collection or verified bootstrap email
-      let adminFlag = bootstrapped;
-      if (!adminFlag && firebaseUser.emailVerified) {
-        try {
-          const adminDoc = await getDoc(doc(db, 'admins', firebaseUser.uid));
-          adminFlag = adminDoc.exists();
-        } catch {
-          adminFlag = false;
-        }
-      }
-      setIsAdmin(adminFlag);
-
-      try {
-        const snap = await getDoc(userRef);
-        if (snap.exists()) {
-          const data = snap.data() as UserProfile;
-          setProfile(data);
-          if (data.settings?.theme) {
-            setTheme(data.settings.theme);
-          }
-          return;
-        }
-
-        // Only write profile document when email is verified (enforced by firestore.rules)
-        if (!firebaseUser.emailVerified) {
-          setProfile({
-            uid: firebaseUser.uid,
-            displayName: (firebaseUser.displayName || firebaseUser.email?.split('@')[0] || 'User').slice(0, 120),
-            email: firebaseUser.email || '',
-            role: 'user',
-            settings: DEFAULT_USER_SETTINGS,
-          });
-          return;
-        }
-
-        const safePhoto = isValidSafeUrl(firebaseUser.photoURL ?? undefined)
-          ? firebaseUser.photoURL!.slice(0, 1000)
-          : undefined;
-
-        const displayName = (
-          firebaseUser.displayName ||
-          firebaseUser.email?.split('@')[0] ||
-          'User'
-        ).slice(0, 120);
-
-        const newProfilePayload: Record<string, unknown> = {
-          uid: firebaseUser.uid,
-          displayName,
-          email: (firebaseUser.email || '').slice(0, 254),
-          role: bootstrapped ? 'admin' : 'user',
-          settings: DEFAULT_USER_SETTINGS,
-          createdAt: serverTimestamp(),
-          updatedAt: serverTimestamp(),
-        };
-        if (safePhoto) {
-          newProfilePayload.photoURL = safePhoto;
-        }
-
-        await setDoc(userRef, newProfilePayload);
-        setProfile({
-          uid: firebaseUser.uid,
-          displayName,
-          email: firebaseUser.email || '',
-          photoURL: safePhoto,
-          role: bootstrapped ? 'admin' : 'user',
-          settings: DEFAULT_USER_SETTINGS,
-        });
-      } catch (error) {
-        if (firebaseUser.emailVerified) {
-          handleFirestoreError(error, OperationType.GET, `users/${firebaseUser.uid}`);
-        }
-      }
-    },
-    [setTheme]
-  );
+    const nextProfile = mapProfile(data as ProfileRow);
+    setProfile(nextProfile);
+    if (nextProfile.settings?.theme) setTheme(nextProfile.settings.theme);
+  }, [setTheme]);
 
   useEffect(() => {
-    const unsub = onAuthStateChanged(auth, async (nextUser) => {
-      setUser(nextUser);
-      if (nextUser) {
-        try {
-          await loadOrCreateProfile(nextUser);
-        } catch (err) {
-          console.error('Failed to sync user profile:', err);
-        }
-      } else {
-        setProfile(null);
-        setIsAdmin(false);
-      }
+    const supabase = getSupabaseClient();
+    let active = true;
+
+    void supabase.auth.getSession().then(({ data, error }) => {
+      if (!active) return;
+      if (error) console.error('Supabase session restore failed:', error.message);
+      setUser(data.session?.user ?? null);
       setAuthReady(true);
     });
-    return unsub;
-  }, [loadOrCreateProfile]);
+
+    const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
+      setUser(session?.user ?? null);
+      setAuthReady(true);
+    });
+
+    return () => {
+      active = false;
+      subscription.unsubscribe();
+    };
+  }, []);
+
+  useEffect(() => {
+    let active = true;
+
+    if (!user) {
+      setProfile(null);
+      return;
+    }
+
+    setProfile(null);
+    void loadProfile(user).catch((error: unknown) => {
+      if (active) console.error('Failed to load Supabase profile:', error);
+    });
+
+    return () => {
+      active = false;
+    };
+  }, [user, loadProfile]);
 
   const signInWithGoogle = useCallback(async () => {
     try {
-      await signInWithPopup(auth, googleProvider);
-    } catch (err) {
-      throw new Error(friendlyAuthError(err));
+      const { error } = await getSupabaseClient().auth.signInWithOAuth({
+        provider: 'google',
+        options: { redirectTo: window.location.origin },
+      });
+      if (error) throw error;
+    } catch (error) {
+      throw authError(error);
     }
   }, []);
 
   const signInWithEmail = useCallback(async (email: string, password: string) => {
     try {
-      await signInWithEmailAndPassword(auth, email.trim(), password);
-    } catch (err) {
-      throw new Error(friendlyAuthError(err));
+      const { error } = await getSupabaseClient().auth.signInWithPassword({
+        email: email.trim(),
+        password,
+      });
+      if (error) throw error;
+    } catch (error) {
+      throw authError(error);
     }
   }, []);
 
-  const registerWithEmail = useCallback(
-    async (displayName: string, email: string, password: string) => {
-      try {
-        const cred = await createUserWithEmailAndPassword(auth, email.trim(), password);
-        await updateFirebaseProfile(cred.user, { displayName: displayName.trim().slice(0, 120) });
-        await sendEmailVerification(cred.user).catch(() => { });
-      } catch (err) {
-        throw new Error(friendlyAuthError(err));
-      }
-    },
-    []
-  );
+  const registerWithEmail = useCallback(async (
+    displayName: string,
+    email: string,
+    password: string
+  ) => {
+    try {
+      const { error } = await getSupabaseClient().auth.signUp({
+        email: email.trim(),
+        password,
+        options: {
+          data: {
+            display_name: displayName.trim().slice(0, 120),
+            full_name: displayName.trim().slice(0, 120),
+          },
+          emailRedirectTo: window.location.origin,
+        },
+      });
+      if (error) throw error;
+    } catch (error) {
+      throw authError(error);
+    }
+  }, []);
 
   const requestPasswordReset = useCallback(async (email: string) => {
     try {
-      await sendPasswordResetEmail(auth, email.trim());
-    } catch (err) {
-      throw new Error(friendlyAuthError(err));
+      const { error } = await getSupabaseClient().auth.resetPasswordForEmail(email.trim(), {
+        redirectTo: window.location.origin,
+      });
+      if (error) throw error;
+    } catch (error) {
+      throw authError(error);
     }
   }, []);
 
   const resendVerificationEmail = useCallback(async () => {
-    if (!auth.currentUser) return;
-    try {
-      await sendEmailVerification(auth.currentUser);
-    } catch (err) {
-      throw new Error(friendlyAuthError(err));
-    }
-  }, []);
+    if (!user?.email) return;
+    const { error } = await getSupabaseClient().auth.resend({
+      type: 'signup',
+      email: user.email,
+      options: { emailRedirectTo: window.location.origin },
+    });
+    if (error) throw authError(error);
+  }, [user?.email]);
 
   const refreshAuthUser = useCallback(async () => {
-    if (!auth.currentUser) return;
-    await reload(auth.currentUser);
-    await auth.currentUser.getIdToken(true);
-    setUser(auth.currentUser);
-    await loadOrCreateProfile(auth.currentUser);
-  }, [loadOrCreateProfile]);
+    const { data, error } = await getSupabaseClient().auth.getUser();
+    if (error) throw error;
+    if (!data.user) throw new Error('Your session has expired. Please sign in again.');
+    setUser(data.user);
+    await loadProfile(data.user);
+  }, [loadProfile]);
 
   const logout = useCallback(async () => {
-    await signOut(auth);
+    const { error } = await getSupabaseClient().auth.signOut();
+    if (error) throw error;
   }, []);
 
-  const updateUserProfile = useCallback(
-    async (updates: { displayName: string; jobTitle?: string; organization?: string }) => {
-      if (!auth.currentUser) throw new Error('Not signed in.');
-      if (!auth.currentUser.emailVerified) {
-        throw new Error('Please verify your email address before updating your profile.');
-      }
+  const updateUserProfile = useCallback(async (updates: {
+    displayName: string;
+    jobTitle?: string;
+    organization?: string;
+  }) => {
+    const supabase = getSupabaseClient();
+    if (!user) throw new Error('Not signed in.');
+    if (!user.email_confirmed_at) {
+      throw new Error('Please verify your email address before updating your profile.');
+    }
 
-      const displayName = updates.displayName.trim().slice(0, 120);
-      const jobTitle = (updates.jobTitle ?? '').trim().slice(0, 120);
-      const organization = (updates.organization ?? '').trim().slice(0, 120);
+    const displayName = updates.displayName.trim().slice(0, 120);
+    const jobTitle = (updates.jobTitle ?? '').trim().slice(0, 120);
+    const organization = (updates.organization ?? '').trim().slice(0, 120);
 
-      await updateFirebaseProfile(auth.currentUser, { displayName }).catch(() => { });
+    const { error: authUpdateError } = await supabase.auth.updateUser({
+      data: { display_name: displayName, full_name: displayName },
+    });
+    if (authUpdateError) throw authUpdateError;
 
-      const path = `users/${auth.currentUser.uid}`;
-      try {
-        await updateDoc(doc(db, 'users', auth.currentUser.uid), {
-          displayName,
-          jobTitle,
-          organization,
-          updatedAt: serverTimestamp(),
-        });
-        setProfile((prev) =>
-          prev ? { ...prev, displayName, jobTitle, organization } : prev
-        );
-      } catch (error) {
-        handleFirestoreError(error, OperationType.UPDATE, path);
-      }
-    },
-    []
-  );
+    const { data, error } = await supabase
+      .from('profiles')
+      .update({
+        display_name: displayName,
+        job_title: jobTitle,
+        organization,
+        updated_at: new Date().toISOString(),
+      })
+      .eq('id', user.id)
+      .select('*')
+      .single();
 
-  const settings: UserSettings = {
+    if (error) throw error;
+    setProfile(mapProfile(data as ProfileRow));
+  }, [user]);
+
+  const settings: UserSettings = useMemo(() => ({
     ...DEFAULT_USER_SETTINGS,
     ...(profile?.settings ?? {}),
-  };
+  }), [profile?.settings]);
 
-  const updateUserSettings = useCallback(
-    async (partial: Partial<UserSettings>) => {
-      if (partial.theme) {
-        setTheme(partial.theme);
-      }
-      const nextSettings: UserSettings = {
-        ...DEFAULT_USER_SETTINGS,
-        ...(profile?.settings ?? {}),
-        ...partial,
-      };
-      setProfile((prev) => (prev ? { ...prev, settings: nextSettings } : prev));
+  const updateUserSettings = useCallback(async (partial: Partial<UserSettings>) => {
+    if (!user) return;
 
-      if (!auth.currentUser || !auth.currentUser.emailVerified) {
-        return;
-      }
+    const nextSettings: UserSettings = {
+      ...DEFAULT_USER_SETTINGS,
+      ...(profile?.settings ?? {}),
+      ...partial,
+    };
 
-      const path = `users/${auth.currentUser.uid}`;
-      try {
-        await updateDoc(doc(db, 'users', auth.currentUser.uid), {
-          settings: {
-            theme: nextSettings.theme,
-            notificationsEnabled: Boolean(nextSettings.notificationsEnabled),
-            sendWithEnter: Boolean(nextSettings.sendWithEnter),
-            autoTitleConversations: Boolean(nextSettings.autoTitleConversations),
-            preferredModel: nextSettings.preferredModel.slice(0, 64),
-            systemPrompt: nextSettings.systemPrompt.slice(0, 2000),
-            voiceAutoSpeak: Boolean(nextSettings.voiceAutoSpeak),
-            voiceURI: nextSettings.voiceURI.slice(0, 200),
-            speechRate: Math.min(2.0, Math.max(0.5, Number(nextSettings.speechRate) || 1.0)),
-          },
-          updatedAt: serverTimestamp(),
-        });
-      } catch (error) {
-        handleFirestoreError(error, OperationType.UPDATE, path);
-      }
-    },
-    [profile?.settings, setTheme]
-  );
+    const { data, error } = await getSupabaseClient()
+      .from('profiles')
+      .update({
+        settings: nextSettings,
+        updated_at: new Date().toISOString(),
+      })
+      .eq('id', user.id)
+      .select('*')
+      .single();
+
+    if (error) throw error;
+
+    const nextProfile = mapProfile(data as ProfileRow);
+    setProfile(nextProfile);
+    if (partial.theme) setTheme(partial.theme);
+  }, [profile?.settings, setTheme, user]);
+
+  const isAdmin = profile?.role === 'admin' || profile?.role === 'super_admin';
+  const isBootstrappedAdmin = profile?.role === 'super_admin';
+  const needsEmailVerification = Boolean(user && !user.email_confirmed_at);
 
   return (
     <AuthContext.Provider
