@@ -1,48 +1,51 @@
-# PITECH AI — QA Test Plan & Regression Documentation
+# PITECH-AI Quality Assurance Test Plan
 
-## 1. Automated Test Coverage (Executed via `npm test`)
-| Test ID | Area | Description | Priority | Status |
+## 1. Test scope
+
+Validate the React/Express application, Supabase Auth, Supabase Postgres Row Level Security, GroqCloud streaming, document parsing, and administrator controls.
+
+## 2. Test matrix
+
+| ID | Area | Test | Priority | Method |
 |---|---|---|---|---|
-| UT-01 | Server Validation | Valid chat request schema accepted | P0 | Automated (`tests/validation.test.ts`) |
-| UT-02 | Server Validation | Empty prompt and invalid model rejected | P0 | Automated (`tests/validation.test.ts`) |
-| UT-03 | Security | Path traversal characters rejected in `conversationId` | P0 | Automated (`tests/validation.test.ts`) |
-| UT-04 | File Security | Filename sanitization removes traversal & unsafe chars | P0 | Automated (`tests/validation.test.ts`) |
-| UT-05 | File Security | PDF/DOCX/TXT verified via binary magic bytes | P0 | Automated (`tests/validation.test.ts`) |
-| UT-06 | Client Validation | Login, register, forgot password, and title Zod schemas | P1 | Automated (`tests/validation.test.ts`) |
-| UT-07 | Security | `isValidSafeUrl` blocks `javascript:` and `data:` URIs | P0 | Automated (`tests/validation.test.ts`) |
-| UT-08 | Gemini Service | Multi-turn context replay & document prompt framing | P0 | Automated (`tests/gemini.test.ts`) |
-| UT-09 | Error Handling | Gemini 403/429/503/502 error mapping without key leakage | P0 | Automated (`tests/gemini.test.ts`) |
-| UT-10 | UI Components | `Logo` and `MarkdownRenderer` safe links & copy button | P1 | Automated (`tests/components.test.tsx`) |
-| SR-01 | Firestore Rules | Static security audit via `npm run lint:rules` | P0 | Automated (`eslint firestore.rules`) |
+| UT-01 | Validation | Valid/invalid chat request payloads | P0 | Automated |
+| UT-02 | Validation | PDF/TXT/DOCX file type and size checks | P0 | Automated |
+| UT-03 | Rate limiting | Enforce per-user and per-IP request limits | P0 | Automated |
+| UT-04 | Supabase Auth | Email registration, login and session restore | P0 | Manual + integration |
+| UT-05 | Supabase Auth | Email confirmation and password reset | P0 | Manual |
+| UT-06 | OAuth | Google OAuth redirect and callback (only when enabled) | P1 | Manual |
+| UT-07 | Database RLS | User A cannot read or update User B's profile | P0 | Supabase SQL/RLS test |
+| UT-08 | Database RLS | User A cannot read, update or delete User B's conversations/messages | P0 | Supabase SQL/RLS test |
+| UT-09 | Database RLS | User cannot elevate their own role | P0 | Supabase SQL/RLS test |
+| UT-10 | GroqCloud | Multi-turn context replay and document prompt framing | P0 | Automated/manual |
+| UT-11 | GroqCloud | 403/429/503/502 error mapping without key leakage | P0 | Automated |
+| UT-12 | Admin RBAC | Non-admin cannot use admin endpoints | P0 | API integration |
+| UT-13 | Admin RBAC | Admin cannot grant/revoke roles; super-admin can manage ordinary admins | P0 | API integration |
+| E2E-01 | Auth | Register, confirm email, sign in and reload | Critical | Manual |
+| E2E-02 | Chat | Send first prompt on Welcome Screen | Critical | Streamed Groq response appears and conversation saves |
+| E2E-03 | Chat | Refresh browser and reopen a saved conversation | Critical | Full message history reloads from Supabase |
+| E2E-04 | Chat Mgmt | Rename, search, clear, and delete a conversation | High | Sidebar and Postgres rows update |
+| E2E-05 | Documents | Attach PDF/TXT/DOCX and summarize | High | Server validates file and extracts text |
+| E2E-06 | Settings | Change theme, voice and profile values | Medium | Values persist across reloads |
+| E2E-07 | Admin RBAC | Sign in as non-admin and request admin view/API | Critical | UI hides view and server rejects API |
+| E2E-08 | Usage | Complete Groq request | High | Usage log appears in admin overview |
+| E2E-09 | Deployment | Test API streaming on Vercel | Critical | SSE works through deployed function |
 
-## 2. Manual & E2E Test Cases (Requires Live Browser / Accounts)
-| Test ID | Module | Steps | Expected Result | Severity |
-|---|---|---|---|---|
-| E2E-01 | Auth | Sign in with Google popup | Redirected to workspace; user profile created in `users/{uid}` | Critical |
-| E2E-02 | Auth | Enable Email/Password in Firebase Console, register & verify email | Verification banner clears after reload; writes succeed | High |
-| E2E-03 | Chat | Send first prompt on Welcome Screen | Streaming Gemini tokens appear; conversation auto-titles & saves | Critical |
-| E2E-04 | Chat | Refresh browser and click saved conversation | Full message history reloads from Firestore | Critical |
-| E2E-05 | Chat | Click **Stop** mid-stream | Stream halts immediately and partial response is preserved | High |
-| E2E-06 | Chat | Click **Regenerate** on an assistant response | New response replaces previous reply with prior context | Medium |
-| E2E-07 | Chat Mgmt | Rename, search, clear, and delete a conversation | Sidebar & Firestore update immediately | High |
-| E2E-08 | Documents | Attach PDF/TXT/DOCX, click **Summarize** | Server validates magic bytes, extracts text, Gemini summarizes | High |
-| E2E-09 | Documents | Upload spoofed `.pdf` containing plain text | Server returns HTTP 400 `INVALID_FILE_TYPE` | Critical |
-| E2E-10 | Voice | Click mic button & dictate in Chrome/Edge | Recognized text inserts into chat composer | Medium |
-| E2E-11 | Voice | Click **Read aloud** / **Pause** / **Stop audio** | Browser SpeechSynthesis plays, pauses, and stops cleanly | Low |
-| E2E-12 | Settings | Switch theme, model, speech rate, and save profile | Changes persist in Firestore across reloads | Medium |
-| E2E-13 | Admin RBAC | Sign in as non-admin and attempt admin view/read | Access denied in UI and rejected by Firestore rules | Critical |
-| E2E-14 | API Auth | Send `POST /api/chat` without Bearer token | Server returns HTTP 401 `AUTH_MISSING` | Critical |
+## 3. Security acceptance criteria
 
-## 3. Bug Report Template
-- **Bug ID**: `PITECH-BUG-XXX`
-- **Title**: Concise summary of defect
-- **Environment**: Browser, OS, Viewport, Account Role
-- **Severity / Priority**: Critical / High / Medium / Low
-- **Steps to Reproduce**: Numbered steps
-- **Expected vs Actual Result**
-- **Evidence**: Screenshot, network status, or Firestore error JSON
-- **Status**: Open / In Progress / Verified Fixed / Regression Passed
+- The browser contains only the Supabase publishable/anon key.
+- The Supabase service-role/secret key exists only in server-side environment variables.
+- RLS is enabled on profiles, conversations, messages, files, and usage_logs.
+- A user can access only their own rows.
+- Administrator roles are changed only through the protected server API or trusted provisioning script.
+- Chat API requests require a valid Supabase access token and verified email.
+- GroqCloud API keys are never sent to the browser.
+- Document uploads are size-limited, type-checked, and parsed in server memory.
 
-## 4. External Setup Checklist
-- **Email/Password Authentication**: Provisioning enables Google Sign-In by default. To enable email/password login and password reset, toggle **Email/Password** in Firebase Console → Authentication → Sign-in method.
-- **Voice Recognition**: Verify Speech-to-Text manually in Chrome or Edge with microphone permission allowed.
+## 4. Execution notes
+
+- Apply the Supabase migration before running integration tests.
+- Create at least two ordinary test accounts and one super-administrator account.
+- Test row access using authenticated clients, not only the service-role key (which bypasses RLS).
+- Use a separate staging Supabase project for test data.
+- Capture screenshots, HTTP status codes, and relevant sanitized logs as evidence.
