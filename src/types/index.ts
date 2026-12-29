@@ -1,6 +1,4 @@
-import type { Timestamp } from 'firebase/firestore';
-
-export type UserRole = 'user' | 'admin';
+export type UserRole = 'user' | 'admin' | 'super_admin';
 export type ThemeMode = 'light' | 'dark' | 'system';
 export type AppView = 'chat' | 'settings' | 'admin';
 export type ChatMode = 'chat' | 'summarize' | 'key_points' | 'explain';
@@ -38,8 +36,8 @@ export interface UserProfile {
   jobTitle?: string;
   organization?: string;
   settings?: UserSettings;
-  createdAt?: Timestamp;
-  updatedAt?: Timestamp;
+  createdAt?: string | Date;
+  updatedAt?: string | Date;
 }
 
 export interface Conversation {
@@ -49,8 +47,8 @@ export interface Conversation {
   model: string;
   messageCount: number;
   lastMessagePreview: string;
-  createdAt?: Timestamp;
-  updatedAt?: Timestamp;
+  createdAt?: string | Date;
+  updatedAt?: string | Date;
 }
 
 export interface AttachmentMeta {
@@ -77,7 +75,7 @@ export interface ChatMessage {
   content: string;
   model?: string;
   attachments?: AttachmentMeta[];
-  createdAt?: Timestamp;
+  createdAt?: string | Date;
   pending?: boolean;
   error?: string;
 }
@@ -85,14 +83,15 @@ export interface ChatMessage {
 export interface UsageLog {
   id: string;
   uid: string;
+  provider?: string;
   model: string;
   tokenCount: number;
   promptTokens?: number;
   completionTokens?: number;
   latencyMs?: number;
-  status: 'success' | 'error';
+  status: 'success' | 'error' | 'cancelled';
   errorCode?: string;
-  timestamp?: Timestamp;
+  timestamp?: string | Date;
 }
 
 export interface StoredFileRecord {
@@ -105,5 +104,5 @@ export interface StoredFileRecord {
   sizeBytes: number;
   storagePath: string;
   extractedText?: string;
-  uploadedAt?: Timestamp;
+  uploadedAt?: string | Date;
 }
