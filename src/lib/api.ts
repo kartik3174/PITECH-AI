@@ -1,15 +1,26 @@
-import { auth } from './firebase';
+import { getSupabaseClient } from './supabase';
 import type { ChatMode, UploadedDocument } from '@/src/types';
 
 async function getBearerHeader(): Promise<Record<string, string>> {
-  const user = auth.currentUser;
-  if (!user) {
-    throw new Error('Please sign in to continue.');
+  const { data, error } = await getSupabaseClient().auth.getSession();
+  if (error) throw error;
+  const token = data.session?.access_token;
+  if (!token) throw new Error('Please sign in to continue.');
+  return { Authorization: 'Bearer ' + token };
+}
+
+export async function apiRequest<T>(path: string, init: RequestInit = {}): Promise<T> {
+  const headers = new Headers(init.headers);
+  const authHeaders = await getBearerHeader();
+  for (const [name, value] of Object.entries(authHeaders)) headers.set(name, value);
+  if (init.body && !headers.has('Content-Type') && !(init.body instanceof FormData)) {
+    headers.set('Content-Type', 'application/json');
   }
-  const token = await user.getIdToken();
-  return {
-    Authorization: `Bearer ${token}`,
-  };
+
+  const response = await fetch(path, { ...init, headers });
+  const payload = await response.json().catch(() => ({})) as { error?: string } & T;
+  if (!response.ok) throw new Error(payload.error || 'Request failed (' + response.status + ').');
+  return payload;
 }
 
 export interface StreamChatParams {
@@ -37,10 +48,7 @@ export async function streamChatCompletion(params: StreamChatParams): Promise<St
   const authHeader = await getBearerHeader();
   const response = await fetch('/api/chat', {
     method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-      ...authHeader,
-    },
+    headers: { 'Content-Type': 'application/json', ...authHeader },
     signal: params.signal,
     body: JSON.stringify({
       conversationId: params.conversationId,
@@ -59,19 +67,17 @@ export async function streamChatCompletion(params: StreamChatParams): Promise<St
   });
 
   if (!response.ok) {
-    let message = `Request failed (${response.status}).`;
+    let message = 'Request failed (' + response.status + ').';
     try {
       const errBody = (await response.json()) as { error?: string };
       if (errBody?.error) message = errBody.error;
     } catch {
-      // ignore non-JSON body
+      // Ignore non-JSON error bodies.
     }
     throw new Error(message);
   }
 
-  if (!response.body) {
-    throw new Error('Streaming response body is unavailable.');
-  }
+  if (!response.body) throw new Error('Streaming response body is unavailable.');
 
   const reader = response.body.getReader();
   const decoder = new TextDecoder();
@@ -83,11 +89,8 @@ export async function streamChatCompletion(params: StreamChatParams): Promise<St
     let eventName = 'message';
     let dataLine = '';
     for (const line of lines) {
-      if (line.startsWith('event:')) {
-        eventName = line.slice(6).trim();
-      } else if (line.startsWith('data:')) {
-        dataLine += line.slice(5).trim();
-      }
+      if (line.startsWith('event:')) eventName = line.slice(6).trim();
+      else if (line.startsWith('data:')) dataLine += line.slice(5).trim();
     }
     if (!dataLine) return;
 
@@ -106,7 +109,7 @@ export async function streamChatCompletion(params: StreamChatParams): Promise<St
     } else if (eventName === 'delta' && typeof parsed.text === 'string') {
       params.onDelta(parsed.text);
     } else if (eventName === 'error') {
-      throw new Error(String(parsed.error ?? 'GroqCloud streaming error occurred.'));
+      throw new Error(String(parsed.error ?? 'AI streaming error occurred.'));
     } else if (eventName === 'done') {
       donePayload = {
         model: String(parsed.model ?? 'groq'),
@@ -124,44 +127,25 @@ export async function streamChatCompletion(params: StreamChatParams): Promise<St
     buffer += decoder.decode(value, { stream: true });
     const parts = buffer.split('\n\n');
     buffer = parts.pop() ?? '';
-    for (const part of parts) {
-      if (part.trim()) {
-        processBlock(part);
-      }
-    }
+    for (const part of parts) if (part.trim()) processBlock(part);
   }
+  if (buffer.trim()) processBlock(buffer);
 
-  if (buffer.trim()) {
-    processBlock(buffer);
-  }
-
-  return (
-    donePayload ?? {
-      model: params.model ?? 'groq',
-      latencyMs: 0,
-      promptTokens: 0,
-      completionTokens: 0,
-      tokenCount: 0,
-    }
-  );
+  return donePayload ?? {
+    model: params.model ?? 'groq',
+    latencyMs: 0,
+    promptTokens: 0,
+    completionTokens: 0,
+    tokenCount: 0,
+  };
 }
 
-export async function generateConversationTitle(
-  message: string,
-  model?: string
-): Promise<string | null> {
+export async function generateConversationTitle(message: string, model?: string): Promise<string | null> {
   try {
-    const authHeader = await getBearerHeader();
-    const res = await fetch('/api/title', {
+    const data = await apiRequest<{ title?: string }>('/api/title', {
       method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        ...authHeader,
-      },
       body: JSON.stringify({ message, model }),
     });
-    if (!res.ok) return null;
-    const data = (await res.json()) as { title?: string };
     return typeof data.title === 'string' && data.title.trim() ? data.title.trim() : null;
   } catch {
     return null;
@@ -169,22 +153,7 @@ export async function generateConversationTitle(
 }
 
 export async function uploadAndParseDocument(file: File): Promise<UploadedDocument> {
-  const authHeader = await getBearerHeader();
   const formData = new FormData();
   formData.append('file', file);
-
-  const res = await fetch('/api/documents', {
-    method: 'POST',
-    headers: {
-      ...authHeader,
-    },
-    body: formData,
-  });
-
-  const data = (await res.json().catch(() => ({}))) as Partial<UploadedDocument> & { error?: string };
-  if (!res.ok) {
-    throw new Error(data.error || `Document upload failed (${res.status}).`);
-  }
-
-  return data as UploadedDocument;
+  return apiRequest<UploadedDocument>('/api/documents', { method: 'POST', body: formData });
 }
