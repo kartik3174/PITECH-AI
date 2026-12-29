@@ -33,7 +33,8 @@ create table if not exists public.conversations (
   message_count integer not null default 0 check (message_count between 0 and 10000),
   last_message_preview text not null default '' check (char_length(last_message_preview) <= 240),
   created_at timestamptz not null default now(),
-  updated_at timestamptz not null default now()
+  updated_at timestamptz not null default now(),
+  constraint conversations_uid_id_unique unique (uid, id)
 );
 
 create index if not exists conversations_uid_updated_at_idx
@@ -42,7 +43,7 @@ create index if not exists conversations_uid_updated_at_idx
 create table if not exists public.messages (
   id text primary key,
   uid uuid not null references auth.users(id) on delete cascade,
-  conversation_id text not null references public.conversations(id) on delete cascade,
+  conversation_id text not null,
   role text not null check (role in ('user', 'assistant')),
   content text not null check (char_length(content) between 1 and 100000),
   model text,
@@ -282,13 +283,31 @@ create policy "files_select_own"
 drop policy if exists "files_insert_own" on public.files;
 create policy "files_insert_own"
   on public.files for insert to authenticated
-  with check (uid = (select auth.uid()));
+  with check (
+    uid = (select auth.uid())
+    and (
+      conversation_id is null
+      or exists (
+        select 1 from public.conversations c
+        where c.id = files.conversation_id and c.uid = (select auth.uid())
+      )
+    )
+  );
 
 drop policy if exists "files_update_own" on public.files;
 create policy "files_update_own"
   on public.files for update to authenticated
   using (uid = (select auth.uid()))
-  with check (uid = (select auth.uid()));
+  with check (
+    uid = (select auth.uid())
+    and (
+      conversation_id is null
+      or exists (
+        select 1 from public.conversations c
+        where c.id = files.conversation_id and c.uid = (select auth.uid())
+      )
+    )
+  );
 
 drop policy if exists "files_delete_own" on public.files;
 create policy "files_delete_own"
