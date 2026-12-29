@@ -22,17 +22,17 @@ import {
   registerFormSchema,
 } from '@/src/lib/validation';
 
-type AuthMode = 'login' | 'register' | 'forgot';
+type AuthMode = 'login' | 'register' | 'forgot' | 'reset';
 
 const BACKDROP_IMAGE = '/src/assets/images/auth_workspace_backdrop_1797778961796.jpg';
 const GOOGLE_SIGN_IN_ENABLED = import.meta.env.VITE_ENABLE_GOOGLE_SIGN_IN === 'true';
 
 export function AuthScreen() {
-  const { signInWithGoogle, signInWithEmail, registerWithEmail, requestPasswordReset } = useAuth();
+  const { signInWithGoogle, signInWithEmail, registerWithEmail, requestPasswordReset, updatePassword, recoveryMode, user } = useAuth();
   const { resolvedTheme, toggleTheme } = useTheme();
   const { toast } = useToast();
 
-  const [mode, setMode] = useState<AuthMode>('login');
+  const [mode, setMode] = useState<AuthMode>(recoveryMode ? 'reset' : 'login');
   const [displayName, setDisplayName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -108,6 +108,31 @@ export function AuthScreen() {
         });
       } catch (err) {
         setError(err instanceof Error ? err.message : 'Unable to create account.');
+      } finally {
+        setSubmitting(false);
+      }
+      return;
+    }
+
+    if (mode === 'reset') {
+      if (password.length < 8) {
+        setError('Password must contain at least 8 characters.');
+        return;
+      }
+      if (password !== confirmPassword) {
+        setError('Passwords do not match.');
+        return;
+      }
+
+      setSubmitting(true);
+      try {
+        await updatePassword(password);
+        setPassword('');
+        setConfirmPassword('');
+        switchMode('login');
+        setSuccessNotice('Your password has been updated. Sign in using your new password.');
+      } catch (err) {
+        setError(err instanceof Error ? err.message : 'Unable to update password.');
       } finally {
         setSubmitting(false);
       }
@@ -215,15 +240,17 @@ export function AuthScreen() {
                 {mode === 'login' && 'Welcome back'}
                 {mode === 'register' && 'Create your account'}
                 {mode === 'forgot' && 'Reset password'}
+                {mode === 'reset' && 'Choose a new password'}
               </h2>
               <p className="mt-1.5 text-sm text-slate-500 dark:text-slate-400">
                 {mode === 'login' && 'Sign in to continue to your intelligent workspace.'}
                 {mode === 'register' && 'Start building and researching with PITECH-AI.'}
                 {mode === 'forgot' && 'Enter your email to receive a password reset link.'}
+                {mode === 'reset' && 'Enter and confirm your new password.'}
               </p>
             </div>
 
-            {mode !== 'forgot' && GOOGLE_SIGN_IN_ENABLED && (
+            {mode !== 'forgot' && mode !== 'reset' && GOOGLE_SIGN_IN_ENABLED && (
               <>
                 <button
                   type="button"
@@ -303,7 +330,8 @@ export function AuthScreen() {
                 </div>
               )}
 
-              <div>
+              {mode !== 'reset' && (
+                <div>
                 <label htmlFor="auth-email" className="mb-1.5 block text-xs font-medium text-slate-700 dark:text-slate-300">
                   Email address
                 </label>
@@ -320,6 +348,7 @@ export function AuthScreen() {
                   />
                 </div>
               </div>
+              )}
 
               {mode !== 'forgot' && (
                 <div>
@@ -360,7 +389,7 @@ export function AuthScreen() {
                 </div>
               )}
 
-              {mode === 'register' && (
+              {(mode === 'register' || mode === 'reset') && (
                 <div>
                   <label htmlFor="auth-confirm" className="mb-1.5 block text-xs font-medium text-slate-700 dark:text-slate-300">
                     Confirm password
@@ -393,6 +422,7 @@ export function AuthScreen() {
                       {mode === 'login' && 'Sign in'}
                       {mode === 'register' && 'Create account'}
                       {mode === 'forgot' && 'Send reset link'}
+                      {mode === 'reset' && 'Update password'}
                     </span>
                     <ArrowRight className="h-4 w-4" />
                   </>
