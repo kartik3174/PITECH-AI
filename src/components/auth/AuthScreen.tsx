@@ -28,7 +28,7 @@ const BACKDROP_IMAGE = '/src/assets/images/auth_workspace_backdrop_1797778961796
 const GOOGLE_SIGN_IN_ENABLED = import.meta.env.VITE_ENABLE_GOOGLE_SIGN_IN === 'true';
 
 export function AuthScreen() {
-  const { signInWithGoogle, signInWithEmail, registerWithEmail, requestPasswordReset, updatePassword, recoveryMode, user } = useAuth();
+  const { signInWithGoogle, signInWithEmail, registerWithEmail, requestPasswordReset, updatePassword, recoveryMode } = useAuth();
   const { resolvedTheme, toggleTheme } = useTheme();
   const { toast } = useToast();
 
