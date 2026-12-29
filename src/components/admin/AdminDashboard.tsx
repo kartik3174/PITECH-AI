@@ -65,7 +65,7 @@ export function AdminDashboard() {
     }
     const dayMap = new Map(days.map((d) => [d.key, d]));
     for (const log of usageLogs) {
-      const dt = log.timestamp ? new Date(log.timestamp) : null;
+      const dt = log.timestamp instanceof Date ? log.timestamp : log.timestamp ? new Date(log.timestamp) : null;
       if (!dt) continue;
       const bucket = dayMap.get(dt.toISOString().slice(0, 10));
       if (bucket) bucket.count += 1;
@@ -284,7 +284,7 @@ export function AdminDashboard() {
                 <tbody className="divide-y divide-slate-100 dark:divide-slate-800/70">
                   {users.map((u) => {
                     const rowIsAdmin = adminUids.has(u.uid) || u.role !== 'user';
-                    const isSelf = u.uid === user?.uid;
+                    const isSelf = u.uid === user?.id;
                     return (
                       <tr key={u.uid} className="hover:bg-slate-50 dark:hover:bg-slate-800/35">
                         <td className="py-3 pr-4 font-medium text-slate-900 dark:text-slate-100">
