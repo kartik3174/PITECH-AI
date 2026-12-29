@@ -21,10 +21,12 @@ interface AuthContextValue {
   isAdmin: boolean;
   isBootstrappedAdmin: boolean;
   needsEmailVerification: boolean;
+  recoveryMode: boolean;
   signInWithGoogle: () => Promise<void>;
   signInWithEmail: (email: string, password: string) => Promise<void>;
   registerWithEmail: (displayName: string, email: string, password: string) => Promise<void>;
   requestPasswordReset: (email: string) => Promise<void>;
+  updatePassword: (password: string) => Promise<void>;
   resendVerificationEmail: () => Promise<void>;
   refreshAuthUser: () => Promise<void>;
   logout: () => Promise<void>;
@@ -83,6 +85,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
   const [profile, setProfile] = useState<UserProfile | null>(null);
   const [authReady, setAuthReady] = useState(false);
+  const [recoveryMode, setRecoveryMode] = useState(false);
 
   const loadProfile = useCallback(async (currentUser: User) => {
     const { data, error } = await getSupabaseClient()
@@ -112,7 +115,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       setAuthReady(true);
     });
 
-    const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
+    const { data: { subscription } } = supabase.auth.onAuthStateChange((event, session) => {
+      if (event === 'PASSWORD_RECOVERY') setRecoveryMode(true);
+      if (event === 'SIGNED_OUT') setRecoveryMode(false);
       setUser(session?.user ?? null);
       setAuthReady(true);
     });
@@ -197,6 +202,17 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     } catch (error) {
       throw authError(error);
     }
+  }, []);
+
+  const updatePassword = useCallback(async (password: string) => {
+    const supabase = getSupabaseClient();
+    const { error } = await supabase.auth.updateUser({ password });
+    if (error) throw authError(error);
+
+    // Close the recovery session so the user signs in with the new password.
+    const { error: signOutError } = await supabase.auth.signOut();
+    if (signOutError) throw authError(signOutError);
+    setRecoveryMode(false);
   }, []);
 
   const resendVerificationEmail = useCallback(async () => {
@@ -303,10 +319,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         isAdmin,
         isBootstrappedAdmin,
         needsEmailVerification,
+        recoveryMode,
         signInWithGoogle,
         signInWithEmail,
         registerWithEmail,
         requestPasswordReset,
+        updatePassword,
         resendVerificationEmail,
         refreshAuthUser,
         logout,
