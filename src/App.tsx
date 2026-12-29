@@ -19,6 +19,7 @@ function WorkspaceShell() {
     authReady,
     isAdmin,
     needsEmailVerification,
+    recoveryMode,
     resendVerificationEmail,
     refreshAuthUser,
   } = useAuth();
@@ -47,6 +48,10 @@ function WorkspaceShell() {
         </div>
       </div>
     );
+  }
+
+  if (recoveryMode) {
+    return <AuthScreen />;
   }
 
   if (!user) {
