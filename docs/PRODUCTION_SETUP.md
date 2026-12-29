@@ -15,6 +15,7 @@ Set these values in .env locally and in Vercel Project Settings → Environment 
 
 - VITE_SUPABASE_URL — Supabase project URL, browser-visible.
 - VITE_SUPABASE_ANON_KEY — publishable/anon key, browser-visible and protected by RLS.
+- VITE_ENABLE_GOOGLE_SIGN_IN — set to false for email/password only; set true only after configuring Google OAuth in Supabase and Google Cloud.
 - SUPABASE_URL — Supabase project URL for the server.
 - SUPABASE_ANON_KEY — publishable/anon key used by the server for access-token verification.
 - SUPABASE_SERVICE_ROLE_KEY — server-only privileged key; never expose it to the browser or commit it.
