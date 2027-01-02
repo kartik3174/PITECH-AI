@@ -79,15 +79,15 @@ export function Sidebar({
     setEditingTitle('');
   };
 
-  const displayName = profile?.displayName || user?.displayName || user?.email?.split('@')[0] || 'User';
+  const displayName = profile?.displayName || String(user?.user_metadata?.display_name || user?.user_metadata?.full_name || user?.email?.split('@')[0] || 'User');
   const initials = displayName
     .split(/\s+/)
     .map((p) => p[0])
     .join('')
     .slice(0, 2)
     .toUpperCase();
-  const avatarUrl = isValidSafeUrl(profile?.photoURL || user?.photoURL || undefined)
-    ? (profile?.photoURL || user?.photoURL || undefined)
+  const avatarUrl = isValidSafeUrl(profile?.photoURL || String(user?.user_metadata?.avatar_url || '') || undefined)
+    ? (profile?.photoURL || String(user?.user_metadata?.avatar_url || '') || undefined)
     : undefined;
 
   return (

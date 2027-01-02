@@ -1,20 +1,8 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import {
-  collection,
-  deleteDoc,
-  doc,
-  getDocs,
-  limit,
-  query,
-  serverTimestamp,
-  setDoc,
-  updateDoc,
-} from 'firebase/firestore';
 import { RefreshCw, ShieldAlert } from 'lucide-react';
 import { useAuth } from '@/src/context/AuthContext';
 import { useToast } from '@/src/context/ToastContext';
-import { db } from '@/src/lib/firebase';
-import { handleFirestoreError, OperationType } from '@/src/lib/firestoreError';
+import { apiRequest } from '@/src/lib/api';
 import { formatTimestamp } from '@/src/lib/utils';
 import type { UsageLog, UserProfile } from '@/src/types';
 
@@ -32,30 +20,25 @@ export function AdminDashboard() {
     if (!isAdmin) return;
     setLoading(true);
     try {
-      const [usersSnap, usageSnap, adminsSnap] = await Promise.all([
-        getDocs(querySafe('users')),
-        getDocs(querySafe('usage')),
-        getDocs(querySafe('admins')),
-      ]);
+      const result = await apiRequest<{
+        users: UserProfile[];
+        usageLogs: UsageLog[];
+        adminUids: string[];
+      }>('/api/admin/overview');
 
-      setUsers(usersSnap.docs.map((d) => d.data() as UserProfile));
-      const logs = usageSnap.docs.map((d) => ({
-        id: d.id,
-        ...(d.data() as Omit<UsageLog, 'id'>),
-      }));
-      logs.sort((a, b) => {
-        const ta = a.timestamp?.toMillis?.() ?? 0;
-        const tb = b.timestamp?.toMillis?.() ?? 0;
-        return tb - ta;
-      });
-      setUsageLogs(logs);
-      setAdminUids(new Set(adminsSnap.docs.map((d) => d.id)));
+      setUsers(result.users);
+      setUsageLogs(result.usageLogs);
+      setAdminUids(new Set(result.adminUids));
     } catch (error) {
-      handleFirestoreError(error, OperationType.LIST, 'admin_dashboard');
+      toast({
+        title: 'Could not load admin data',
+        description: error instanceof Error ? error.message : 'Unable to load dashboard data.',
+        variant: 'error',
+      });
     } finally {
       setLoading(false);
     }
-  }, [isAdmin]);
+  }, [isAdmin, toast]);
 
   useEffect(() => {
     void loadData();
@@ -82,7 +65,7 @@ export function AdminDashboard() {
     }
     const dayMap = new Map(days.map((d) => [d.key, d]));
     for (const log of usageLogs) {
-      const dt = log.timestamp?.toDate?.();
+      const dt = log.timestamp instanceof Date ? log.timestamp : log.timestamp ? new Date(log.timestamp) : null;
       if (!dt) continue;
       const bucket = dayMap.get(dt.toISOString().slice(0, 10));
       if (bucket) bucket.count += 1;
@@ -113,35 +96,25 @@ export function AdminDashboard() {
   }, [users, usageLogs]);
 
   const handleToggleAdminRole = async (target: UserProfile) => {
-    if (!isBootstrappedAdmin || !user || target.uid === user.uid) return;
+    if (!isBootstrappedAdmin || !user || target.uid === user.id || target.role === 'super_admin') return;
     setBusyUid(target.uid);
-    const currentlyAdmin = adminUids.has(target.uid) || target.role === 'admin';
+    const currentlyAdmin = adminUids.has(target.uid) || target.role !== 'user';
     try {
-      if (currentlyAdmin) {
-        await deleteDoc(doc(db, 'admins', target.uid));
-        await updateDoc(doc(db, 'users', target.uid), {
-          role: 'user',
-          updatedAt: serverTimestamp(),
-        });
-        toast({ title: `Removed admin role from ${target.displayName}`, variant: 'info' });
-      } else {
-        await setDoc(doc(db, 'admins', target.uid), {
-          uid: target.uid,
-          email: target.email,
-          grantedBy: user.uid,
-          createdAt: serverTimestamp(),
-        });
-        await updateDoc(doc(db, 'users', target.uid), {
-          role: 'admin',
-          updatedAt: serverTimestamp(),
-        });
-        toast({ title: `Granted admin role to ${target.displayName}`, variant: 'success' });
-      }
+      await apiRequest('/api/admin/users/' + encodeURIComponent(target.uid) + '/role', {
+        method: 'PATCH',
+        body: JSON.stringify({ role: currentlyAdmin ? 'user' : 'admin' }),
+      });
+      toast({
+        title: currentlyAdmin
+          ? 'Removed admin role from ' + target.displayName
+          : 'Granted admin role to ' + target.displayName,
+        variant: currentlyAdmin ? 'info' : 'success',
+      });
       await loadData();
     } catch (err) {
       toast({
         title: 'Role update failed',
-        description: err instanceof Error ? err.message : 'Insufficient permissions.',
+        description: err instanceof Error ? err.message : 'Unable to update administrator role.',
         variant: 'error',
       });
     } finally {
@@ -178,7 +151,7 @@ export function AdminDashboard() {
               Admin Dashboard
             </h1>
             <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
-              Platform-level user counts, Gemini API usage, and error monitoring. Private user conversations are never exposed.
+              Platform-level user counts, GroqCloud API usage, and error monitoring. Private user conversations are never exposed.
             </p>
           </div>
           <button
@@ -283,7 +256,7 @@ export function AdminDashboard() {
                 User management
               </h2>
               <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
-                Role changes are enforced by Firestore Security Rules and restricted to the primary administrator.
+                Role changes are enforced by server-side Supabase authorization and restricted to the super administrator.
               </p>
             </div>
           </div>
@@ -310,8 +283,8 @@ export function AdminDashboard() {
                 </thead>
                 <tbody className="divide-y divide-slate-100 dark:divide-slate-800/70">
                   {users.map((u) => {
-                    const rowIsAdmin = adminUids.has(u.uid) || u.role === 'admin';
-                    const isSelf = u.uid === user?.uid;
+                    const rowIsAdmin = adminUids.has(u.uid) || u.role !== 'user';
+                    const isSelf = u.uid === user?.id || u.role === 'super_admin';
                     return (
                       <tr key={u.uid} className="hover:bg-slate-50 dark:hover:bg-slate-800/35">
                         <td className="py-3 pr-4 font-medium text-slate-900 dark:text-slate-100">
@@ -398,10 +371,6 @@ export function AdminDashboard() {
       </div>
     </div>
   );
-}
-
-function querySafe(name: 'users' | 'usage' | 'admins') {
-  return query(collection(db, name), limit(200));
 }
 
 function MetricCard({

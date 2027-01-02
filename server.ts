@@ -4,7 +4,7 @@ import multer from 'multer';
 import path from 'node:path';
 import fs from 'node:fs';
 import crypto from 'node:crypto';
-import { requireAuth, requireVerifiedAuth } from './server/auth.ts';
+import { requireAdmin, requireAuth, requireSuperAdmin, requireVerifiedAuth } from './server/auth.ts';
 import { parseDocumentBuffer } from './server/documentParser.ts';
 import {
   BASE_SYSTEM_INSTRUCTION,
@@ -16,7 +16,7 @@ import {
 } from './server/groq.ts';
 import { createRateLimiter } from './server/rateLimit.ts';
 import { recordServerUsage } from './server/usage.ts';
-import { getFirestore } from 'firebase-admin/firestore';
+import { getSupabaseAdminClient } from './server/supabase.ts';
 import {
   chatRequestSchema,
   createConversationSchema,
@@ -304,10 +304,10 @@ export function createApp() {
   // Authenticated REST validation endpoints documenting client-side Firestore Rules persistence
   app.get('/api/conversations', requireAuth, apiLimiter, (req, res) => {
     res.json({
-      persistence: 'firestore-client-rules',
+      persistence: 'supabase-postgres-rls',
       collection: 'conversations',
       uid: req.authUser!.uid,
-      message: 'Conversations are synced directly from Cloud Firestore under owner-enforced security rules.',
+      message: 'Conversations are stored in Supabase Postgres and protected by owner-scoped Row Level Security.',
     });
   });
 
@@ -319,7 +319,7 @@ export function createApp() {
     }
     res.status(200).json({
       validated: true,
-      persistence: 'firestore-client-rules',
+      persistence: 'supabase-postgres-rls',
       uid: req.authUser!.uid,
       conversation: parsed.data,
     });
@@ -338,34 +338,186 @@ export function createApp() {
     }
     res.json({
       validated: true,
-      persistence: 'firestore-client-rules',
+      persistence: 'supabase-postgres-rls',
       uid: req.authUser!.uid,
       id,
       updates: parsed.data,
     });
   });
 
-  app.delete('/api/conversations/:id', requireAuth, apiLimiter, (req, res) => {
-    const id = req.params.id;
-    if (!/^[a-zA-Z0-9_-]{1,128}$/.test(id)) {
-      res.status(400).json({ error: 'Invalid conversation ID.', code: 'INVALID_ID' });
-      return;
-    }
+  app.get('/api/usage', requireAuth, apiLimiter, (req, res) => {
     res.json({
-      validated: true,
-      persistence: 'firestore-client-rules',
+      persistence: 'supabase-postgres-rls',
+      collection: 'usage',
       uid: req.authUser!.uid,
-      id,
+      message: 'Usage metrics are stored in Supabase Postgres and protected by Row Level Security.',
     });
   });
 
-  app.get('/api/usage', requireAuth, apiLimiter, (req, res) => {
-    res.json({
-      persistence: 'firestore-client-rules',
-      collection: 'usage',
-      uid: req.authUser!.uid,
-      message: 'Usage metrics are queried directly from Cloud Firestore under owner/admin security rules.',
-    });
+  // Delete a conversation's messages while retaining the conversation.
+  app.delete('/api/conversations/:id/messages', requireVerifiedAuth, apiLimiter, async (req: Request, res: Response) => {
+    const conversationId = String(req.params.id || '').trim();
+    const uid = req.authUser!.uid;
+    const supabase = getSupabaseAdminClient();
+
+    try {
+      const { data: conversation, error: lookupError } = await supabase
+        .from('conversations')
+        .select('id')
+        .eq('id', conversationId)
+        .eq('uid', uid)
+        .maybeSingle();
+
+      if (lookupError) throw lookupError;
+      if (!conversation) {
+        res.status(404).json({ error: 'Conversation not found.', code: 'NOT_FOUND' });
+        return;
+      }
+
+      const { error: deleteError } = await supabase
+        .from('messages')
+        .delete()
+        .eq('conversation_id', conversationId)
+        .eq('uid', uid);
+      if (deleteError) throw deleteError;
+
+      const { error: updateError } = await supabase
+        .from('conversations')
+        .update({
+          message_count: 0,
+          last_message_preview: '',
+          updated_at: new Date().toISOString(),
+        })
+        .eq('id', conversationId)
+        .eq('uid', uid);
+      if (updateError) throw updateError;
+
+      res.json({ ok: true });
+    } catch (error) {
+      console.error('Failed to clear conversation messages:', error instanceof Error ? error.message : error);
+      res.status(500).json({ error: 'Failed to clear messages.', code: 'CLEAR_FAILED' });
+    }
+  });
+
+  // Delete a conversation; message rows are removed by the database foreign key.
+  app.delete('/api/conversations/:id', requireVerifiedAuth, apiLimiter, async (req: Request, res: Response) => {
+    const conversationId = String(req.params.id || '').trim();
+    const uid = req.authUser!.uid;
+
+    try {
+      const { error } = await getSupabaseAdminClient()
+        .from('conversations')
+        .delete()
+        .eq('id', conversationId)
+        .eq('uid', uid);
+
+      if (error) throw error;
+      res.json({ ok: true });
+    } catch (error) {
+      console.error('Failed to delete conversation:', error instanceof Error ? error.message : error);
+      res.status(500).json({ error: 'Failed to delete conversation.', code: 'DELETE_FAILED' });
+    }
+  });
+
+  // Administrator overview is read only and requires an administrator profile.
+  app.get('/api/admin/overview', requireAdmin, apiLimiter, async (_req: Request, res: Response) => {
+    try {
+      const supabase = getSupabaseAdminClient();
+      const [profilesResult, usageResult] = await Promise.all([
+        supabase.from('profiles').select('*').order('created_at', { ascending: false }).limit(200),
+        supabase.from('usage_logs').select('*').order('timestamp', { ascending: false }).limit(500),
+      ]);
+
+      if (profilesResult.error) throw profilesResult.error;
+      if (usageResult.error) throw usageResult.error;
+
+      const profiles = (profilesResult.data ?? []).map((row) => ({
+        uid: row.id,
+        email: row.email,
+        displayName: row.display_name,
+        photoURL: row.photo_url ?? undefined,
+        role: row.role,
+        jobTitle: row.job_title ?? undefined,
+        organization: row.organization ?? undefined,
+        settings: row.settings,
+        createdAt: row.created_at,
+        updatedAt: row.updated_at,
+      }));
+
+      const usageLogs = (usageResult.data ?? []).map((row) => ({
+        id: row.id,
+        uid: row.uid,
+        provider: row.provider,
+        model: row.model,
+        tokenCount: row.token_count,
+        promptTokens: row.prompt_tokens,
+        completionTokens: row.completion_tokens,
+        latencyMs: row.latency_ms,
+        status: row.status,
+        errorCode: row.error_code ?? undefined,
+        timestamp: row.timestamp,
+      }));
+
+      res.json({
+        users: profiles,
+        usageLogs,
+        adminUids: profiles.filter((profile) => profile.role !== 'user').map((profile) => profile.uid),
+      });
+    } catch (error) {
+      console.error('Failed to load admin overview:', error instanceof Error ? error.message : error);
+      res.status(500).json({ error: 'Unable to load administrator dashboard.', code: 'ADMIN_OVERVIEW_FAILED' });
+    }
+  });
+
+  // Only a super administrator can grant or revoke ordinary administrator access.
+  app.patch('/api/admin/users/:uid/role', requireSuperAdmin, apiLimiter, async (req: Request, res: Response) => {
+    const targetUid = String(req.params.uid || '').trim();
+    const role = req.body?.role;
+
+    if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(targetUid)) {
+      res.status(400).json({ error: 'Invalid user ID.', code: 'INVALID_USER_ID' });
+      return;
+    }
+    if (targetUid === req.authUser!.uid) {
+      res.status(400).json({ error: 'You cannot change your own administrator role.', code: 'SELF_ROLE_CHANGE' });
+      return;
+    }
+    if (role !== 'user' && role !== 'admin') {
+      res.status(400).json({ error: 'Role must be either user or admin.', code: 'INVALID_ROLE' });
+      return;
+    }
+
+    try {
+      const supabase = getSupabaseAdminClient();
+      const { data: target, error: lookupError } = await supabase
+        .from('profiles')
+        .select('role')
+        .eq('id', targetUid)
+        .maybeSingle();
+
+      if (lookupError) throw lookupError;
+      if (!target) {
+        res.status(404).json({ error: 'User profile not found.', code: 'USER_NOT_FOUND' });
+        return;
+      }
+      if (target.role === 'super_admin') {
+        res.status(403).json({ error: 'A super-administrator role cannot be changed through this endpoint.', code: 'SUPER_ADMIN_PROTECTED' });
+        return;
+      }
+
+      const { data, error } = await supabase
+        .from('profiles')
+        .update({ role, updated_at: new Date().toISOString() })
+        .eq('id', targetUid)
+        .select('id, role')
+        .single();
+
+      if (error) throw error;
+      res.json({ ok: true, uid: data.id, role: data.role });
+    } catch (error) {
+      console.error('Failed to update administrator role:', error instanceof Error ? error.message : error);
+      res.status(500).json({ error: 'Unable to update administrator role.', code: 'ROLE_UPDATE_FAILED' });
+    }
   });
 
   // Unknown API route handler
@@ -373,49 +525,7 @@ export function createApp() {
     res.status(404).json({ error: 'API endpoint not found.', code: 'NOT_FOUND' });
   });
 
-  app.delete('/api/conversations/:id/messages', requireVerifiedAuth, async (req: Request, res: Response) => {
-    const convId = String(req.params.id || '').trim();
-    const uid = req.authUser!.uid;
-    try {
-      const db = getFirestore();
-      const convRef = db.collection('conversations').doc(convId);
-      const convSnap = await convRef.get();
-      if (!convSnap.exists || convSnap.data()?.uid !== uid) {
-        res.status(403).json({ error: 'Forbidden', code: 'FORBIDDEN' });
-        return;
-      }
-      const msgsRef = convRef.collection('messages');
-      while (true) {
-        const snap = await msgsRef.limit(400).get();
-        if (snap.empty) break;
-        const batch = db.batch();
-        snap.docs.forEach((d) => batch.delete(d.ref));
-        await batch.commit();
-      }
-      await convRef.update({ messageCount: 0, lastMessagePreview: '' });
-      res.json({ ok: true });
-    } catch {
-      res.status(500).json({ error: 'Failed to clear messages.', code: 'CLEAR_FAILED' });
-    }
-  });
 
-  app.delete('/api/conversations/:id', requireVerifiedAuth, async (req: Request, res: Response) => {
-    const convId = String(req.params.id || '').trim();
-    const uid = req.authUser!.uid;
-    try {
-      const db = getFirestore();
-      const convRef = db.collection('conversations').doc(convId);
-      const convSnap = await convRef.get();
-      if (!convSnap.exists || convSnap.data()?.uid !== uid) {
-        res.status(403).json({ error: 'Forbidden', code: 'FORBIDDEN' });
-        return;
-      }
-      await db.recursiveDelete(convRef);
-      res.json({ ok: true });
-    } catch {
-      res.status(500).json({ error: 'Failed to delete conversation.', code: 'DELETE_FAILED' });
-    }
-  });
 
   // Centralized error handler (never leaks stack traces to clients)
   app.use((err: Error, _req: Request, res: Response, _next: NextFunction) => {

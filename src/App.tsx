@@ -19,6 +19,7 @@ function WorkspaceShell() {
     authReady,
     isAdmin,
     needsEmailVerification,
+    recoveryMode,
     resendVerificationEmail,
     refreshAuthUser,
   } = useAuth();
@@ -47,6 +48,10 @@ function WorkspaceShell() {
         </div>
       </div>
     );
+  }
+
+  if (recoveryMode) {
+    return <AuthScreen />;
   }
 
   if (!user) {
@@ -111,7 +116,7 @@ function WorkspaceShell() {
           <div className="w-10" aria-hidden="true" />
         </header>
 
-        {/* Email Verification Banner (required by Firestore security rules for writes) */}
+        {/* Email Verification Banner (required for verified Supabase operations) */}
         {needsEmailVerification && (
           <div
             role="alert"

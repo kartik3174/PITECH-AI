@@ -1,6 +1,5 @@
 import crypto from 'node:crypto';
-import { getApps } from 'firebase-admin/app';
-import { FieldValue, getFirestore } from 'firebase-admin/firestore';
+import { getSupabaseAdminClient } from './supabase';
 
 export interface ServerUsageRecord {
   uid: string;
@@ -16,16 +15,23 @@ export interface ServerUsageRecord {
 }
 
 export async function recordServerUsage(entry: ServerUsageRecord): Promise<void> {
-  if (!getApps().length) return;
   try {
-    const db = getFirestore();
-    const requestId = crypto.randomUUID();
-    await db.collection('usage_logs').doc(requestId).set({
-      ...entry,
-      requestId,
-      timestamp: FieldValue.serverTimestamp(),
+    const { error } = await getSupabaseAdminClient().from('usage_logs').insert({
+      id: crypto.randomUUID(),
+      uid: entry.uid,
+      provider: entry.provider,
+      model: entry.model,
+      prompt_tokens: entry.promptTokens,
+      completion_tokens: entry.completionTokens,
+      token_count: entry.totalTokens,
+      latency_ms: entry.latencyMs,
+      status: entry.status,
+      usage_source: entry.usageSource,
+      error_code: entry.errorCode ?? null,
+      timestamp: new Date().toISOString(),
     });
-  } catch (err) {
-    console.error('[PITECH AI Usage Log Error]', err instanceof Error ? err.message : 'unknown');
+    if (error) throw error;
+  } catch (error) {
+    console.error('[PITECH AI Usage Log Error]', error instanceof Error ? error.message : 'unknown');
   }
 }

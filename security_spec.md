@@ -1,23 +1,55 @@
-# PITECH AI — Firestore Security Specification
+# PITECH-AI — Supabase Security Specification
 
-## 1. Data Invariants
-1. **Identity & Privilege Escalation**: Regular users may only create their own `/users/{uid}` profile with `role == 'user'`. They can never set `role == 'admin'` or create/delete documents in `/admins/{uid}`. Admin privileges derive strictly from the verified bootstrap email (`kartiksinghrajpoot2000@gmail.com` with `email_verified == true`) or membership in `/admins/{uid}`.
-2. **PII Isolation**: `/users/{uid}` contains email and profile information and is readable only by its owner (`request.auth.uid == uid`) or an admin (`isAdmin()`).
-3. **Private Conversations**: `/conversations/{conversationId}` and all nested `/messages/{messageId}` are strictly accessible only to the conversation owner (`uid == request.auth.uid`). Even administrators cannot list or read other users' private conversation content.
-4. **Master Gate Sync**: Every read, list, create, and delete inside `/conversations/{conversationId}/messages/{messageId}` verifies the parent conversation's existence and `uid == request.auth.uid`.
-5. **Immutable Audit Logs**: `/usage/{usageId}` entries can be created by the verified caller for their own `uid` with `timestamp == request.time`, and can never be updated or deleted from client SDKs.
-6. **Strict Boundaries & Temporal Integrity**: All document IDs match `^[a-zA-Z0-9_\-]+$` and are `<= 128` chars. All string fields enforce `.size()` bounds. All `createdAt`, `updatedAt`, `uploadedAt`, and `timestamp` fields enforce `== request.time`.
+## 1. Authentication
 
-## 2. The "Dirty Dozen" Attack Payloads
-1. **Self-Assigned Admin on Signup**: `POST /users/u1` with `{ role: "admin", ... }` -> DENIED
-2. **Role Escalation Update**: `PATCH /users/u1` with `{ role: "admin" }` -> DENIED
-3. **Spoofed Admin Email**: `request.auth.token.email = "kartiksinghrajpoot2000@gmail.com"`, `email_verified = false` -> DENIED
-4. **Cross-User Profile Read (PII Leak)**: `u2` reads `/users/u1` -> DENIED
-5. **Cross-User Conversation Read**: `u2` reads `/conversations/c1` (owned by `u1`) -> DENIED
-6. **Cross-User Conversation List Without Filter**: `u2` lists `/conversations` without `where('uid', '==', 'u2')` -> DENIED
-7. **Orphan Message Write**: `u1` creates `/conversations/missing/messages/m1` -> DENIED
-8. **Shadow Field Injection**: `u1` creates `/conversations/c1` with extra `{ isVerified: true }` -> DENIED
-9. **ID Poisoning**: `u1` creates `/conversations/` + `'a'.repeat(500)` -> DENIED
-10. **Forged Timestamp**: `u1` creates `/conversations/c1` with `createdAt: "2020-01-01"` -> DENIED
-11. **Message Content Tampering**: `u1` updates `/conversations/c1/messages/m1` -> DENIED
-12. **Usage Log Forgery / Deletion**: `u1` deletes `/usage/log1` or creates `/usage/log1` with `uid: "u2"` -> DENIED
+Supabase Auth issues access tokens for authenticated users. The Express API verifies each bearer token through Supabase Auth and attaches the trusted user ID, email, verification state, and display name to the request.
+
+Protected chat and destructive endpoints require a verified email address. Administrator endpoints additionally check the user's role from the server-side profiles table.
+
+## 2. Browser/server key separation
+
+- Browser: Supabase project URL and publishable/anon key only.
+- Server: Supabase URL, publishable/anon key for access-token validation, and service-role/secret key for privileged operations.
+- Never expose the service-role/secret key through a VITE_ variable, client bundle, source control, screenshots, or logs.
+
+The service-role key bypasses Row Level Security and is only used in trusted server modules and the administrator provisioning script.
+
+## 3. Row Level Security
+
+RLS is enabled for all application tables:
+
+| Table | Owner permissions | Administrator permissions |
+|---|---|---|
+| profiles | Read/update own row; cannot change own role | Read all profiles |
+| conversations | Read/insert/update/delete own rows | No browser bypass; server admin key only |
+| messages | Read/insert/update/delete messages belonging to own conversations | No browser bypass; server admin key only |
+| files | Read/insert/update/delete own metadata | No browser bypass; server admin key only |
+| usage_logs | Read own usage rows | Read through protected admin API |
+
+Message policies require both the message UID and parent conversation owner to match the authenticated user. File metadata policies also verify that an optional conversation belongs to the same user.
+
+## 4. Role management
+
+- New profiles are created by a security-definer trigger attached to auth.users.
+- New profiles always receive the user role.
+- Users cannot insert arbitrary profiles or change their own role.
+- A super-administrator is provisioned using the server-side set-admin script.
+- The protected admin API allows a super-administrator to grant or revoke ordinary administrator roles.
+- The API refuses self-role changes and does not allow a user to assign the super_admin role to another account.
+
+## 5. Application/API controls
+
+- Chat and admin APIs require Supabase access tokens.
+- Chat and destructive endpoints require verified email.
+- Server-side rate limits and Zod request validation are retained.
+- File upload type, signature and size are checked before document parsing.
+- GroqCloud requests remain server-side.
+- Usage telemetry is written by the server and read by administrators through the protected API.
+
+## 6. Operational requirements
+
+- Apply and review the SQL migration in a dedicated Supabase project before production.
+- Test RLS using two normal accounts.
+- Keep secrets in local environment files and deployment secret settings.
+- Rotate any credential accidentally exposed in source control or logs.
+- Do not use the service-role key for browser or end-user operations.

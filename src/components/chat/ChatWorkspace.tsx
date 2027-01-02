@@ -284,7 +284,7 @@ export function ChatWorkspace({
     if (regenerateFromIndex === undefined) {
       const userMsg: ChatMessage = {
         id: tempUserId,
-        uid: user.uid,
+        uid: user.id,
         conversationId,
         role: 'user',
         content: promptText,
@@ -292,7 +292,7 @@ export function ChatWorkspace({
       };
       const assistantPlaceholder: ChatMessage = {
         id: tempAssistantId,
-        uid: user.uid,
+        uid: user.id,
         conversationId,
         role: 'assistant',
         content: '',
@@ -327,7 +327,7 @@ export function ChatWorkspace({
         ...prev.slice(0, regenerateFromIndex),
         {
           id: tempAssistantId,
-          uid: user.uid,
+          uid: user.id,
           conversationId,
           role: 'assistant',
           content: '',
