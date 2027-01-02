@@ -9,10 +9,16 @@ function getProjectUrl(): string {
   return url;
 }
 
-/** Anon/publishable client used only to verify caller access tokens. */
+/** Publishable client used only to verify caller access tokens. */
 export function getSupabasePublicClient(): SupabaseClient {
-  const key = process.env.SUPABASE_ANON_KEY?.trim() || process.env.VITE_SUPABASE_ANON_KEY?.trim();
-  if (!key) throw new Error('SUPABASE_ANON_KEY is not configured on the server.');
+  const key =
+    process.env.SUPABASE_PUBLISHABLE_KEY?.trim() ||
+    process.env.SUPABASE_ANON_KEY?.trim() ||
+    process.env.VITE_SUPABASE_PUBLISHABLE_KEY?.trim() ||
+    process.env.VITE_SUPABASE_ANON_KEY?.trim(); // legacy compatibility
+  if (!key) {
+    throw new Error('SUPABASE_PUBLISHABLE_KEY is not configured on the server.');
+  }
 
   if (!publicClient) {
     publicClient = createClient(getProjectUrl(), key, {
@@ -23,12 +29,14 @@ export function getSupabasePublicClient(): SupabaseClient {
 }
 
 /**
- * Server-only administrative client. The service-role/secret key bypasses RLS
- * and must never be exposed to browser code or a VITE_ environment variable.
+ * Server-only privileged client. Secret keys bypass RLS and must never be
+ * exposed to browser code or stored in any VITE_ environment variable.
  */
 export function getSupabaseAdminClient(): SupabaseClient {
-  const key = process.env.SUPABASE_SERVICE_ROLE_KEY?.trim() || process.env.SUPABASE_SECRET_KEY?.trim();
-  if (!key) throw new Error('Set SUPABASE_SERVICE_ROLE_KEY (or SUPABASE_SECRET_KEY) on the server.');
+  const key =
+    process.env.SUPABASE_SECRET_KEY?.trim() ||
+    process.env.SUPABASE_SERVICE_ROLE_KEY?.trim(); // legacy compatibility
+  if (!key) throw new Error('SUPABASE_SECRET_KEY is not configured on the server.');
 
   if (!adminClient) {
     adminClient = createClient(getProjectUrl(), key, {
