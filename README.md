@@ -161,11 +161,11 @@ The Express server mounts Vite in development. The default port is 3000 unless P
 | Variable | Used by | Purpose |
 |---|---|---|
 | VITE_SUPABASE_URL | Browser | Supabase project URL |
-| VITE_SUPABASE_ANON_KEY | Browser | Public publishable/anon key; protected by RLS |
+| VITE_SUPABASE_PUBLISHABLE_KEY | Browser | Public publishable/anon key; protected by RLS |
 | VITE_ENABLE_GOOGLE_SIGN_IN | Browser | Optional Google OAuth button; defaults to false |
 | SUPABASE_URL | Server | Supabase project URL |
-| SUPABASE_ANON_KEY | Server | Public key used to verify access tokens |
-| SUPABASE_SERVICE_ROLE_KEY | Server only | Privileged database operations; bypasses RLS |
+| SUPABASE_PUBLISHABLE_KEY | Server | Public key used to verify access tokens |
+| SUPABASE_SECRET_KEY | Server only | Privileged database operations; bypasses RLS |
 | GROQ_API_KEY | Server only | GroqCloud API key |
 | GROQ_BASE_URL | Server | Groq API base URL |
 | GROQ_MODEL | Server | Groq model ID |
@@ -199,7 +199,7 @@ Protected endpoints require a Supabase access token in the Authorization: Bearer
 
 1. Register and confirm the account in PITECH-AI.
 2. In Supabase Authentication → Users, copy the account's UUID.
-3. Configure SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY in your local .env.
+3. Configure SUPABASE_URL and SUPABASE_SECRET_KEY in your local .env.
 4. Run:
 
    ~~~bash
