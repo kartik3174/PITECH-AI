@@ -14,11 +14,11 @@ The migration creates profiles automatically from new Supabase Auth users. It al
 Set these values in .env locally and in Vercel Project Settings → Environment Variables:
 
 - VITE_SUPABASE_URL — Supabase project URL, browser-visible.
-- VITE_SUPABASE_ANON_KEY — publishable/anon key, browser-visible and protected by RLS.
+- VITE_SUPABASE_PUBLISHABLE_KEY — publishable/anon key, browser-visible and protected by RLS.
 - VITE_ENABLE_GOOGLE_SIGN_IN — set to false for email/password only; set true only after configuring Google OAuth in Supabase and Google Cloud.
 - SUPABASE_URL — Supabase project URL for the server.
-- SUPABASE_ANON_KEY — publishable/anon key used by the server for access-token verification.
-- SUPABASE_SERVICE_ROLE_KEY — server-only privileged key; never expose it to the browser or commit it.
+- SUPABASE_PUBLISHABLE_KEY — publishable/anon key used by the server for access-token verification.
+- SUPABASE_SECRET_KEY — server-only privileged key; never expose it to the browser or commit it.
 - GROQ_API_KEY — GroqCloud API key.
 - GROQ_BASE_URL — usually https://api.groq.com/openai/v1.
 - GROQ_MODEL — an enabled Groq model ID.
@@ -31,7 +31,7 @@ Do not prefix the service-role key with VITE_. Browser code must never receive t
 
 1. Register an account in the application and verify its email.
 2. Copy the matching UUID from Supabase Authentication → Users.
-3. Ensure SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY are configured in the local .env.
+3. Ensure SUPABASE_URL and SUPABASE_SECRET_KEY are configured in the local .env.
 4. Run:
 
 ~~~bash
